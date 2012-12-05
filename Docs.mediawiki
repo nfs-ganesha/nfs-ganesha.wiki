@@ -1,20 +1,14 @@
 ***[[Compiling| Compiling Compiling NFS-GANESHA]]
-***[[Admin| NFS-GANESHA Admin Guide]]
 ***[[StatsSNMP| Getting NFS-GANESHA's stats via SNMP]]
 ***[[Xattrd| Using Extended Attributes ghost directory]]
 ***[[RPCSEC_GSS| Using RPCSEC_GSS with NFS-GANESHA]]
 ***[[IPv6| Using IPv6 with NFS-GANESHA]]
 ***[[Referral| Using NFSv4 referral in NFS-GANESHA]]
-***[[nfsidmap| Using libnfsidmap for uid/gid resolution]]
-***[[dynfsal| Using the "Dynamic FSAL" feature for using more than one FSAL in a single NFS-Ganesha instance]]
 ***[[9p| Using 9P as a filesystem protocol]]
 
  Detailed documentation for exporting:
-***[[POSIX| a POSIX filesystem]]
 ***[[XFSLUSTRE| a XFS or LUSTRE filesystem]]
 ***[[VFS| a VFS based filesystem]]
-***[[SNMP| a SNMP tree]]
-***[[FUSE| any FUSE-bound filesystem]]
 ***[[PROXY| another NFSv4 server (as a proxy server)]]
 ***[[ZFS| the content of ZFS's pools]]
 
