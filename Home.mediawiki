@@ -1,3 +1,9 @@
-Welcome to the nfs-ganesha wiki!
+= NFS-Ganesha Wiki = 
 
-This is a work in progress
+== TARBALLS/DISTRIBUTIONS ==
+
+== SYSADM AREA == 
+
+== SYSDEV AREA ==
+
+== Phone Conferences's minutes ==
