@@ -6,7 +6,7 @@
 ***[[Referral| Using NFSv4 referral in NFS-GANESHA]]
 ***[[9p| Using 9P as a filesystem protocol]]
 
- Detailed documentation for exporting:
+Detailed documentation for exporting:
 ***[[XFSLUSTRE| a XFS or LUSTRE filesystem]]
 ***[[VFS| a VFS based filesystem]]
 ***[[PROXY| another NFSv4 server (as a proxy server)]]
