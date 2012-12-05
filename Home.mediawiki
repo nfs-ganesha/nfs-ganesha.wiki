@@ -55,7 +55,7 @@ Using various features.
 *[[Referral| Using NFSv4 referral in NFS-GANESHA]]
 *[[9p| Using 9P as a filesystem protocol]]
 
-=== Detailed documentation about available backends's export configuration ==
+=== Detailed documentation about available backends's export configuration ===
 *[[XFSLUSTRE| How to export a XFS or LUSTRE filesystem]]
 *[[VFS| How to export a VFS based filesystem]]
 *[[PROXY| How to access a remote NFSv4 server (as a proxy server)]]
@@ -66,6 +66,7 @@ Documentation in PDF Format
 
 == SYSDEV AREA ==
 This area is dedicated to developers who want to use NFS-Ganesha or contribute to the product.
+*[http://nfs-ganesha.github.com/nfs-ganesha/ Internal documentation for NFS-Ganesha 1.4 (doxygen generated)
 
 === Everything you ever wanted to know about Ganesha's development, but were afraid to ask ===
 (Well... Let's put here development guidelines, non-regression process, coding style rules and Boaz's Git Kung Fu)
