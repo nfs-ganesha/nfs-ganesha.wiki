@@ -1,4 +1,3 @@
-
 ***[[Compiling| Compiling Compiling NFS-GANESHA]]
 ***[[Admin| NFS-GANESHA Admin Guide]]
 ***[[StatsSNMP| Getting NFS-GANESHA's stats via SNMP]]
@@ -22,7 +21,3 @@
 Documentation in PDF Format
 
 ***[http://nfs-ganesha.sourceforge.net/files/nfs-ganesha-ols2007.pdf Article about NFS-GANESHA from OLS2007]
-***[http://nfs-ganesha.sourceforge.net/files/nfs-ganesha-adminguide.pdf GANESHA's adminguide]
-***[http://nfs-ganesha.sourceforge.net/files/nfs-ganeshell-userguide.pdf GANESHELL's userguide]
-***[http://nfs-ganesha.sourceforge.net/files/nfs-ganesha-ganestat.pdf GANESTAT's userguide]
-***[http://nfs-ganesha.sourceforge.net/files/nfs-ganesha-convert_fh.pdf GANESHA's ConvertFH tool]
