@@ -44,8 +44,23 @@ Latest downloaded Ganesha releases (hosted by SourceForge.net)
 
 == SYSADM AREA == 
 This area is dedicated to system administrators who want to use NFS-Ganesha. Various information about installing and configuring the product can be found here
+Using various features.
+*[[Compiling| Compiling Compiling NFS-GANESHA]]
+*[[StatsSNMP| Getting NFS-GANESHA's stats via SNMP]]
+*[[Xattrd| Using Extended Attributes ghost directory]]
+*[[RPCSEC_GSS| Using RPCSEC_GSS with NFS-GANESHA]]
+*[[IPv6| Using IPv6 with NFS-GANESHA]]
+*[[Referral| Using NFSv4 referral in NFS-GANESHA]]
+*[[9p| Using 9P as a filesystem protocol]]
 
-*[[Docs| Documentation about compiling and configuring NFS-GANESHA]]
+Detailed documentation for exporting:
+*[[XFSLUSTRE| a XFS or LUSTRE filesystem]]
+*[[VFS| a VFS based filesystem]]
+*[[PROXY| another NFSv4 server (as a proxy server)]]
+*[[ZFS| the content of ZFS's pools]]
+
+Documentation in PDF Format
+*[http://nfs-ganesha.sourceforge.net/files/nfs-ganesha-ols2007.pdf Article about NFS-GANESHA from OLS2007]
 
 == SYSDEV AREA ==
 This area is dedicated to developers who want to use NFS-Ganesha or contribute to the product.
@@ -72,6 +87,8 @@ This list contains formerly available features that were removed due to lack of 
 A weekly phone conference takes place every Thursday at 8:30AM PST. 
 Developers involved in the Ganesha community meet at this time and discuss about development's status and futures features.
 Minutes to these phone call can be found here.
+
+Jim's is up to you now ;-) 
 
   
 === Useful Links ===
