@@ -50,15 +50,28 @@ This area is dedicated to system administrators who want to use NFS-Ganesha. Var
 == SYSDEV AREA ==
 This area is dedicated to developers who want to use NFS-Ganesha or contribute to the product.
 
+=== Everything you ever wanted to know about Ganesha's development, but were afraid to ask ===
+(Well... Let's put here development guidelines, non-regression process, coding style rules and Boaz's Git Kung Fu)
 
+=== Current features ===
+* (this list will contain currently implemented Ganesha features)
 
+=== Wanted features ===
+* (This list will contain wanted features)
+
+=== Under development features ===
+* (this list will contain features under development, telling who is doing what)
+
+=== Deprecated features ===
+This list contains formerly available features that were removed due to lack of use
+* NFSv2 support
+* FSAL_SNMP (which made it possible to browse SNMP data as a "FS tree")
+* (others... To be completed)
 
 == Phone Conferences's minutes ==
 A weekly phone conference takes place every Thursday at 8:30AM PST. 
 Developers involved in the Ganesha community meet at this time and discuss about development's status and futures features.
 Minutes to these phone call can be found here.
-
-
 
   
 === Useful Links ===
