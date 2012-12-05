@@ -7,3 +7,6 @@
 == SYSDEV AREA ==
 
 == Phone Conferences's minutes ==
+A weekly phone conference takes place every Thursday at 8:30AM PST. 
+Developers involved in the Ganesha community meet at this time and discuss about development's status and futures features.
+Minutes to these phone call can be found here.
