@@ -45,6 +45,8 @@ Latest downloaded Ganesha releases (hosted by SourceForge.net)
 == SYSADM AREA == 
 This area is dedicated to system administrators who want to use NFS-Ganesha. Various information about installing and configuring the product can be found here
 Using various features.
+
+=== HOWtos about compilation and activation of various features ===
 *[[Compiling| Compiling Compiling NFS-GANESHA]]
 *[[StatsSNMP| Getting NFS-GANESHA's stats via SNMP]]
 *[[Xattrd| Using Extended Attributes ghost directory]]
@@ -53,11 +55,11 @@ Using various features.
 *[[Referral| Using NFSv4 referral in NFS-GANESHA]]
 *[[9p| Using 9P as a filesystem protocol]]
 
-Detailed documentation for exporting:
-*[[XFSLUSTRE| a XFS or LUSTRE filesystem]]
-*[[VFS| a VFS based filesystem]]
-*[[PROXY| another NFSv4 server (as a proxy server)]]
-*[[ZFS| the content of ZFS's pools]]
+=== Detailed documentation about available backends's export configuration ==
+*[[XFSLUSTRE| How to export a XFS or LUSTRE filesystem]]
+*[[VFS| How to export a VFS based filesystem]]
+*[[PROXY| How to access a remote NFSv4 server (as a proxy server)]]
+*[[ZFS| How to export the content of ZFS's tanks]]
 
 Documentation in PDF Format
 *[http://nfs-ganesha.sourceforge.net/files/nfs-ganesha-ols2007.pdf Article about NFS-GANESHA from OLS2007]
