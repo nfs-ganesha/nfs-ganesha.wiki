@@ -12,6 +12,10 @@
 ### testing results
 [Results of testing from working group](https://github.com/nfs-ganesha/nfs-ganesha/wiki/testing-results)
 
+## Test machine descriptions
+
+kickstart scripts
+
 ## How to run specific tests
 
 ### Running NFS-Ganesha regression tests
