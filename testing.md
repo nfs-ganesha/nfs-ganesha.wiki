@@ -10,7 +10,7 @@
 ### Criteria
 
 ### testing results
-[[testing-results| Results from the working group]]
+[Ihttps://github.com/nfs-ganesha/nfs-ganesha/wiki/testing-results][Results of testing from working group]
 
 ## How to run specific tests
 
