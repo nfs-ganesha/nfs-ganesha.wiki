@@ -1,3 +1,14 @@
+## Regression test results
+
+| FSAL        | Pass    | Fail  |
+| ----------- |------:| -----:|
+| GPFS        | ?           | ?  | 
+| VFS         |            |       | 
+| PROXY       |            |       | 
+| XFS         |            |       | 
+| CEPH        |            |       | 
+| LUSTRE      |            |       | 
+
 ## cthon04 NFSv3 test results
 
 | FSAL        | NFSv3 Pass    |NFSv3 Fail  | NFSv4 Pass  | NFSv4 Fail |
