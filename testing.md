@@ -14,7 +14,7 @@
 
 ## Test machine descriptions
 
-kickstart scripts
+kickstart scripts, rhel6, bsd, solaris, etc.   packages and version
 
 ## How to run specific tests
 
