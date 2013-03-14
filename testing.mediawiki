@@ -1,3 +1,14 @@
+== QA Process ==
+''' Working group: '''
+
+* Hooshang Dadgari<hdadgari@panasas.com>  from Panasas
+
+* Philippe Deniel <philippe.deniel@cea.fr> from CEA
+
+* Jeremy Bongio <jbongio@linux.vnet.ibm.com> from IBM
+
+== How to run specific tests ==
+
 === Running NFS-Ganesha regression tests ===
  <nowiki>
 
