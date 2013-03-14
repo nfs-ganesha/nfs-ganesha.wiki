@@ -1,13 +1,14 @@
 
-
 == QA Process ==
-''' Working group: '''
+=== Working group: ===
 
 * '''Hooshang Dadgari''' <hdadgari a panasas.com>  from Panasas
 
 * '''Philippe Deniel''' <philippe.deniel a cea.fr> from CEA
 
 * '''Jeremy Bongio''' <jbongio a linux.vnet.ibm.com> from IBM
+
+=== Criteria ===
 
 === testing results ===
 [[testing-results| Results from the working group]]
