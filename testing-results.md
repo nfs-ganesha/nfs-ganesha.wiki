@@ -1,11 +1,10 @@
-
 ## Pynfs test results ##
 
-| FSAL        | Asked         | Pass  | Fail  | Skipped |
+| FSAL        | Asked (of 643)| Pass  | Fail  | Skipped |
 | ----------- |:-------------:| -----:| -----:| -------:|
-| GPFS        | right-aligned | 492   | 63    | 8       |
-| VFS         | centered      |       |       |         |
-| PROXY       | are neat      |       |       |         |
-| XFS         | are neat      |       |       |         |
-| CEPH        | are neat      |       |       |         |
-| LUSTRE      | are neat      |       |       |         |
+| GPFS        | 565           | 492   | 63    | 8       |
+| VFS         | 565           |       |       |         |
+| PROXY       | 565           |       |       |         |
+| XFS         | 565           |       |       |         |
+| CEPH        | 565           |       |       |         |
+| LUSTRE      | 565           |       |       |         |
