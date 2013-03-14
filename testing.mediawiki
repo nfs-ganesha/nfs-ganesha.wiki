@@ -1,5 +1,5 @@
 == Results ==
-[[testing/results| Results from the working group]
+[[testing-results| Results from the working group]]
 
 == QA Process ==
 ''' Working group: '''
