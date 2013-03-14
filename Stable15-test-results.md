@@ -1,13 +1,13 @@
 ## Regression test results
 
-| FSAL        | Pass    | Fail  | Top sha1 |
-| ----------- |------:| -----:| ---------------------:|
-| GPFS        | ?           | ?  | a1a8740  |
-| VFS         |            |       |  a1a8740 |
-| PROXY       |            |       |  a1a8740 |
-| XFS         |            |       |  a1a8740 |
-| CEPH        |            |       |  a1a8740 |
-| LUSTRE      |            |       |  a1a8740 |
+| FSAL        | OS config |Pass    | Fail  | Top sha1 |
+| ----------- |--------:|------:| -----:| ---------------------:|
+| GPFS        | rhel63 |?           | ?  | a1a8740  |
+| VFS         | |            |       |  a1a8740 |
+| PROXY       |  |           |       |  a1a8740 |
+| XFS         |  |           |       |  a1a8740 |
+| CEPH        |  |           |       |  a1a8740 |
+| LUSTRE      | |            |       |  a1a8740 |
 
 ## cthon04 NFSv3 test results
 
