@@ -1,5 +1,5 @@
-== QA Process ==
-=== Working group: ===
+## QA Process
+### Working group:
 
 * **Hooshang Dadgari** <hdadgari a panasas.com>  from Panasas
 
@@ -7,16 +7,16 @@
 
 * **Jeremy Bongio** <jbongio a linux.vnet.ibm.com> from IBM
 
-=== Criteria ===
+### Criteria
 
-=== testing results ===
+### testing results
 [[testing-results| Results from the working group]]
 
-== How to run specific tests ==
+## How to run specific tests
 
-=== Running NFS-Ganesha regression tests ===
+### Running NFS-Ganesha regression tests
 
-=== Running cthon04 (nfsv3/4 with root/nonroot) ===
+### Running cthon04 (nfsv3/4 with root/nonroot)
 
 ---
 git clone http://fedorapeople.org/gitrepos/steved/public_git/cthon04.git
@@ -27,14 +27,14 @@ sudo ./runcthon --server ${SERVER} --serverdir $HOSTFS/hudson/root/$NODE_NAME --
 ./runcthon --server ${SERVER} --serverdir $HOSTFS/hudson/root/$NODE_NAME --onlyv4 --noudp
 ---
 
-=== Running cthon04 with kerberos (will test krb5/krb5i/krb5p with nfsv3/4 and root/nonroot) ===
+### Running cthon04 with kerberos (will test krb5/krb5i/krb5p with nfsv3/4 and root/nonroot)
 ---
 sudo ./runcthon --server ${SERVER} --serverdir $HOSTFS/hudson/root/$NODE_NAME --onlyv3 --onlykrb5 --noudp
 ./runcthon --server ${SERVER} --serverdir $HOSTFS/hudson/root/$NODE_NAME --onlyv3 --onlykrb5 --noudp
 sudo ./runcthon --server ${SERVER} --serverdir $HOSTFS/hudson/root/$NODE_NAME --onlyv4 --onlykrb5 --noudp
 ./runcthon --server ${SERVER} --serverdir $HOSTFS/hudson/root/$NODE_NAME --onlyv4 --onlykrb5 --noudp
 ---
-=== Running cthon04 with solaris ===
+### Running cthon04 with solaris
 ---
 git clone http://fedorapeople.org/gitrepos/steved/public_git/cthon04.git cthon04_solaris
 cd cthon04_solaris
@@ -44,7 +44,7 @@ sudo ./runcthon --server $SERVER --serverdir $HOSTFS/hudson/root/$NODE_NAME --on
 ./runcthon --server $SERVER --serverdir $HOSTFS/hudson/root/$NODE_NAME --onlyv4 --noudp
 ---
 
-=== Running pynfs ===
+### Running pynfs
 ---
 git clone git://git.linux-nfs.org/projects/bfields/pynfs.git
 cd pynfs
@@ -53,4 +53,4 @@ cd nfs4.0
 sudo python testserver.py $SERVER:$HOSTFS --maketree all &> /tmp/pynfs4.0/root-results
 ---
 
-=== Running Oracle 11g dNFS tests ===
+### Running Oracle 11g dNFS tests
