@@ -10,7 +10,7 @@
 ### Criteria
 
 ### testing results
-[Results of testing from working group](https://github.com/nfs-ganesha/nfs-ganesha/wiki/testing-results)
+[Upstream next test results from working group](https://github.com/nfs-ganesha/nfs-ganesha/wiki/upstream-next-test-results)
 
 ## Test machine descriptions
 
