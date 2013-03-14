@@ -1,11 +1,11 @@
 ## QA Process
 ### Working group:
 
-* **Hooshang Dadgari** <hdadgari a panasas.com>  from Panasas
+* **Hooshang Dadgari** hdadgari a panasas.com  from Panasas
 
-* **Philippe Deniel** <philippe.deniel a cea.fr> from CEA
+* **Philippe Deniel** philippe.deniel a cea.fr from CEA
 
-* **Jeremy Bongio** <jbongio a linux.vnet.ibm.com> from IBM
+* **Jeremy Bongio** jbongio a linux.vnet.ibm.com from IBM
 
 ### Criteria
 
