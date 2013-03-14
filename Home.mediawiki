@@ -3,7 +3,7 @@
 Welcome to NFS-Ganesha Wiki
 
 == IRC ==
-```freenode  #ganesha```
+freenode  #ganesha
 
 == TARBALLS/DISTRIBUTIONS ==
 
