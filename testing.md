@@ -26,9 +26,9 @@
 | name        | used by FSALs  | link to config |
 | --------------------- | ---------:| ------:|
 | rhel63        | GPFS,       |  [config](https://github.com/nfs-ganesha/nfs-ganesha/wiki/rhel63-config) |
+| BSD        |   | [config](https://github.com/nfs-ganesha/nfs-ganesha/wiki/bsd-config)  |
+| Solaris        |   | [config](https://github.com/nfs-ganesha/nfs-ganesha/wiki/solaris-config)  |
 |         |   |   |
-|  BSD       |   |   |
-|  Solaris       |   |   |
 
 kickstart scripts, rhel6, bsd, solaris, etc.   packages and version
 
