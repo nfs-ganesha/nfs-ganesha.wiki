@@ -93,6 +93,9 @@ Minutes to these phone call can be found here.
 
 Jim's is up to you now ;-) 
 
+== Testing ==
+[[testing| tests, criteria, results, etc.]]
+
 == Useful Links ==
 *[http://sourceforge.net/projects/nfs-ganesha Sourceforge project's page]
 *[http://www.linux.com/feature/153789 Article about NFS-GANESHA on linux.com]
