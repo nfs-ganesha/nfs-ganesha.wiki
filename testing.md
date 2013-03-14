@@ -12,10 +12,10 @@
 ### testing results
 
 
-| Branch        | General health  | tests link |
-| --------------------- | ---------:| ------:|
-| lieb/next        | rough       |  [tests](https://github.com/nfs-ganesha/nfs-ganesha/wiki/next-test-results) |
-| phdeniel/stable_1_5_x          |  good     |  [tests](https://github.com/nfs-ganesha/nfs-ganesha/wiki/stable15-test-results) |
+| Branch        | General health  | repos link | tests link |
+| --------------------- | ---------:| ------:|------:|
+| lieb/next        | rough       | [link](https://github.com/lieb/nfs-ganesha/tree/next) | [tests](https://github.com/nfs-ganesha/nfs-ganesha/wiki/next-test-results) |
+| phdeniel/stable_1_5_x          |  good     |[link](https://github.com/phdeniel/nfs-ganesha/tree/stable_1_5_x) | [tests](https://github.com/nfs-ganesha/nfs-ganesha/wiki/stable15-test-results) |
 
 ## Ganesha configuration
 
