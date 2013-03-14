@@ -17,7 +17,16 @@
 | lieb/next        | rough       |  [tests](https://github.com/nfs-ganesha/nfs-ganesha/wiki/next-test-results) |
 | phdeniel/stable_1_5_x          |  good     |  [tests](https://github.com/nfs-ganesha/nfs-ganesha/wiki/stable15-test-results) |
 
-## Test machine descriptions
+## Ganesha configuration
+
+[config](https://github.com/nfs-ganesha/nfs-ganesha/wiki/ganesha-config)
+
+## Machine configuration
+
+| name        | used by FSALs  | link to config |
+| --------------------- | ---------:| ------:|
+| rhel63        | rough       |  [config](https://github.com/nfs-ganesha/nfs-ganesha/wiki/rhel63-config) |
+|         |   |   |
 
 kickstart scripts, rhel6, bsd, solaris, etc.   packages and version
 
