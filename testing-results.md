@@ -1,7 +1,7 @@
 ## Regression test results
 
 | FSAL        | Pass    | Fail  | Top sha1 |
-| ----------- |------:| -----:|
+| ----------- |------:| -----:| ---------------------:|
 | GPFS        | ?           | ?  |  16fdac9d23f3317a6 |
 | VFS         |            |       |  16fdac9d23f3317a6 |
 | PROXY       |            |       |  16fdac9d23f3317a6 |
