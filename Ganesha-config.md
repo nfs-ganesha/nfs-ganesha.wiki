@@ -88,4 +88,28 @@ NFSv4_ClientId_Cache
 NFS_KRB5
 {
 }
+XPORT
+{
+  Export_Id = 77 ;
+  FSAL="GPFS";
+  Path = "/ibm/gpfs0";
+  Root_Access = "*";
+  RW_Access = "*";
+  Pseudo = "/ibm/gpfs0";
+  Anonymous_uid = -2 ;
+  Anonymous_gid = -2 ;
+  Make_All_Users_Anonymous = FALSE;
+  NFS_Protocols = "3,4" ;
+  Transport_Protocols = "UDP,TCP" ;
+  SecType = "sys,krb5,krb5i,krb5p";
+  MaxRead = 32768;
+  MaxWrite = 32768;
+  Filesystem_id = 192.168 ;
+  Cache_Data =  FALSE;
+  Tag = "gpfs0";
+  Use_NFS_Commit = TRUE;
+  Use_Ganesha_Write_Buffer = FALSE;
+  Use_FSAL_UP = TRUE;
+  FSAL_UP_Type = "DUMB";
+}
 ```
