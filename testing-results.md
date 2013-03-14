@@ -2,12 +2,12 @@
 
 | FSAL        | NFSv3 Pass    |NFSv3 Fail  | NFSv4 Pass  | NFSv4 Fail |
 | ----------- |-------------:| -----:| -----:| -------:|
-| GPFS        | 565           | 492   | 63    | 8       |
-| VFS         | 565           |       |       |         |
-| PROXY       | 565           |       |       |         |
-| XFS         | 565           |       |       |         |
-| CEPH        | 565           |       |       |         |
-| LUSTRE      | 565           |       |       |         |
+| GPFS        | b,g,s           | l   | b,g,s    | l       |
+| VFS         |            |       |       |         |
+| PROXY       |            |       |       |         |
+| XFS         |            |       |       |         |
+| CEPH        |            |       |       |         |
+| LUSTRE      |            |       |       |         |
 
 ## Pynfs test results
 
