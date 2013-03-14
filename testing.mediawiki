@@ -1,6 +1,5 @@
 
 
-
 == QA Process ==
 ''' Working group: '''
 
@@ -10,7 +9,8 @@
 
 * '''Jeremy Bongio''' <jbongio a linux.vnet.ibm.com> from IBM
 
-=== [[testing-results| Results from the working group]] ===
+=== testing results ===
+[[testing-results| Results from the working group]]
 
 == How to run specific tests ==
 
