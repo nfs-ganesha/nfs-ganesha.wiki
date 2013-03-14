@@ -30,3 +30,14 @@
 | XFS         | 565           |       |       |         | 16fdac9d23f3317a6 |
 | CEPH        | 565           |       |       |         | 16fdac9d23f3317a6 |
 | LUSTRE      | 565           |       |       |         | 16fdac9d23f3317a6 |
+
+## dNFS test results
+
+| FSAL        | Pass    | Top sha1 |
+| ----------- |------:| ---------------------:|
+| GPFS        | ?           | 16fdac9d23f3317a6 |
+| VFS         |            | 16fdac9d23f3317a6 |
+| PROXY       |            | 16fdac9d23f3317a6 |
+| XFS         |            | 16fdac9d23f3317a6 |
+| CEPH        |            | 16fdac9d23f3317a6 |
+| LUSTRE      |            | 16fdac9d23f3317a6 |
