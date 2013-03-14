@@ -88,7 +88,7 @@ NFSv4_ClientId_Cache
 NFS_KRB5
 {
 }
-XPORT
+EXPORT
 {
   Export_Id = 77 ;
   FSAL="GPFS";
