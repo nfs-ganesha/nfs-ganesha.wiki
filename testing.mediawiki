@@ -1,3 +1,6 @@
+== Results ==
+[[testing/results| Results from the working group]
+
 == QA Process ==
 ''' Working group: '''
 
@@ -6,6 +9,8 @@
 * '''Philippe Deniel''' <philippe.deniel a cea.fr> from CEA
 
 * '''Jeremy Bongio''' <jbongio a linux.vnet.ibm.com> from IBM
+
+
 
 == How to run specific tests ==
 
