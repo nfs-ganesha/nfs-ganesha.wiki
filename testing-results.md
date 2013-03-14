@@ -1,32 +1,32 @@
 ## Regression test results
 
-| FSAL        | Pass    | Fail  |
+| FSAL        | Pass    | Fail  | Top sha1 |
 | ----------- |------:| -----:|
-| GPFS        | ?           | ?  | 
-| VFS         |            |       | 
-| PROXY       |            |       | 
-| XFS         |            |       | 
-| CEPH        |            |       | 
-| LUSTRE      |            |       | 
+| GPFS        | ?           | ?  |  16fdac9d23f3317a6 |
+| VFS         |            |       |  16fdac9d23f3317a6 |
+| PROXY       |            |       |  16fdac9d23f3317a6 |
+| XFS         |            |       |  16fdac9d23f3317a6 |
+| CEPH        |            |       |  16fdac9d23f3317a6 |
+| LUSTRE      |            |       |  16fdac9d23f3317a6 |
 
 ## cthon04 NFSv3 test results
 
-| FSAL        | NFSv3 Pass    |NFSv3 Fail  | NFSv4 Pass  | NFSv4 Fail |
-| ----------- |-------------:| -----:| -----:| -------:|
-| GPFS        | b,g,s           | l   | b,g,s    | l       |
-| VFS         |            |       |       |         |
-| PROXY       |            |       |       |         |
-| XFS         |            |       |       |         |
-| CEPH        |            |       |       |         |
-| LUSTRE      |            |       |       |         |
+| FSAL        | NFSv3 Pass    |NFSv3 Fail  | NFSv4 Pass  | NFSv4 Fail | Top sha1 |
+| ----------- |-------------:| -----:| -----:| -------:| ---------:| ---------------------:|
+| GPFS        | b,g,s           | l   | b,g,s    | l       | 16fdac9d23f3317a6 |
+| VFS         |            |       |       |         | 16fdac9d23f3317a6 |
+| PROXY       |            |       |       |         | 16fdac9d23f3317a6 |
+| XFS         |            |       |       |         | 16fdac9d23f3317a6 |
+| CEPH        |            |       |       |         | 16fdac9d23f3317a6 |
+| LUSTRE      |            |       |       |         | 16fdac9d23f3317a6 |
 
 ## Pynfs test results
 
-| FSAL        | Asked (of 643)| Pass  | Fail  | Skipped |
-| ----------- |-------------:| -----:| -----:| -------:|
-| GPFS        | 565           | 492   | 63    | 8       |
-| VFS         | 565           |       |       |         |
-| PROXY       | 565           |       |       |         |
-| XFS         | 565           |       |       |         |
-| CEPH        | 565           |       |       |         |
-| LUSTRE      | 565           |       |       |         |
+| FSAL        | Asked (of 643)| Pass  | Fail  | Skipped | Top sha1 |
+| ----------- |-------------:| -----:| -----:| -------:| ---------------------:|
+| GPFS        | 565           | 492   | 63    | 8       | 16fdac9d23f3317a6 |
+| VFS         | 565           |       |       |         | 16fdac9d23f3317a6 |
+| PROXY       | 565           |       |       |         | 16fdac9d23f3317a6 |
+| XFS         | 565           |       |       |         | 16fdac9d23f3317a6 |
+| CEPH        | 565           |       |       |         | 16fdac9d23f3317a6 |
+| LUSTRE      | 565           |       |       |         | 16fdac9d23f3317a6 |
