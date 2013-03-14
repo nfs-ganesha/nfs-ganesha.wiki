@@ -25,7 +25,7 @@
 
 | name        | used by FSALs  | link to config |
 | --------------------- | ---------:| ------:|
-| rhel63        | rough       |  [config](https://github.com/nfs-ganesha/nfs-ganesha/wiki/rhel63-config) |
+| rhel63        | GPFS,       |  [config](https://github.com/nfs-ganesha/nfs-ganesha/wiki/rhel63-config) |
 |         |   |   |
 
 kickstart scripts, rhel6, bsd, solaris, etc.   packages and version
