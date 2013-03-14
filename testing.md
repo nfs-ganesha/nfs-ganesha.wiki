@@ -27,6 +27,8 @@
 | --------------------- | ---------:| ------:|
 | rhel63        | GPFS,       |  [config](https://github.com/nfs-ganesha/nfs-ganesha/wiki/rhel63-config) |
 |         |   |   |
+|  BSD       |   |   |
+|  Solaris       |   |   |
 
 kickstart scripts, rhel6, bsd, solaris, etc.   packages and version
 
