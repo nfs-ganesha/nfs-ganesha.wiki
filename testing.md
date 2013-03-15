@@ -61,7 +61,7 @@ git clone http://github.com/phdeniel/sigmund.git
 ### Running cthon04 (nfsv3/4 with root/nonroot)
 
 ```no-highlight
-git clone http://fedorapeople.org/gitrepos/steved/public_git/cthon04.git
+git clone https://github.com/bongiojp/cthon04.git
 cd cthon04
 sudo ./runcthon --server ${SERVER} --serverdir $HOSTFS/hudson/root/$NODE_NAME --onlyv3 --noudp
 ./runcthon --server ${SERVER} --serverdir $HOSTFS/hudson/root/$NODE_NAME --onlyv3 --noudp
@@ -71,6 +71,8 @@ sudo ./runcthon --server ${SERVER} --serverdir $HOSTFS/hudson/root/$NODE_NAME --
 
 ### Running cthon04 with kerberos (will test krb5/krb5i/krb5p with nfsv3/4 and root/nonroot)
 ```no-highlight
+git clone https://github.com/bongiojp/cthon04.git
+cd cthon04
 sudo ./runcthon --server ${SERVER} --serverdir $HOSTFS/hudson/root/$NODE_NAME --onlyv3 --onlykrb5 --noudp
 ./runcthon --server ${SERVER} --serverdir $HOSTFS/hudson/root/$NODE_NAME --onlyv3 --onlykrb5 --noudp
 sudo ./runcthon --server ${SERVER} --serverdir $HOSTFS/hudson/root/$NODE_NAME --onlyv4 --onlykrb5 --noudp
@@ -78,9 +80,9 @@ sudo ./runcthon --server ${SERVER} --serverdir $HOSTFS/hudson/root/$NODE_NAME --
 ```
 ### Running cthon04 with solaris
 ```no-highlight
-# TODO: update this with a new github repos with the config in place for solaris ... I just haven't pushed it to github yet.
-git clone http://fedorapeople.org/gitrepos/steved/public_git/cthon04.git cthon04_solaris
-cd cthon04_solaris
+git clone https://github.com/bongiojp/cthon04.git
+cd cthon04
+git checkout --track remotes/origin/solaris
 sudo ./runcthon --server $SERVER --serverdir $HOSTFS/hudson/root/$NODE_NAME --onlyv3 --noudp
 ./runcthon --server $SERVER --serverdir $HOSTFS/hudson/root/$NODE_NAME --onlyv3 --noudp
 sudo ./runcthon --server $SERVER --serverdir $HOSTFS/hudson/root/$NODE_NAME --onlyv4 --noudp
