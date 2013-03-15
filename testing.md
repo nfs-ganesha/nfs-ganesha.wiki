@@ -2,13 +2,28 @@
 ### Working group:
 
 * **Hooshang Dadgari** hdadgari@panasas.com  from Panasas
-   * FSALs responsible for: 
+   * FSALs responsible for testing: 
 * **Philippe Deniel** philippe.deniel@cea.fr from CEA
-   * FSALs responsible for: 
+   * FSALs responsible for testing: 
 * **Jeremy Bongio** jbongio@linux.vnet.ibm.com from IBM
-   * FSALs responsible for: GPFS, VFS
+   * FSALs responsible for testing: GPFS, VFS
 
 ### Criteria
+
+
+In order for a next release candidate to be acceptable the following tests must pass:
+1. cthon04 with nfsv3/4, udp/tcp, krb5/i/p   with the solaris client, linux knfs client, and dNFS client.
+2. pynfs nfs4.0 with less then 15 fails of 565 tests run.
+3. all Ganesha regression tests must pass on nfsv3/4.
+
+The FSALs to be tested:
+ * GPFS
+ * VFS
+ * LUSTRE
+ * PROXY
+ * CEPH
+ * XFS
+ * ZFS
 
 ### testing results
 
