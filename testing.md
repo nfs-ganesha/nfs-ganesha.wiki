@@ -53,12 +53,9 @@ kickstart scripts, rhel6, bsd, solaris, etc.   packages and version
 ### Running NFS-Ganesha regression tests
 ```no-highlight
 # mount an export from ganesha
-mount -t nfs .....
-git clone git://github.com/lieb/nfs-ganesha.git
-cd nfs-ganesha
-git checkout -b remotes/origin/next
-cd share/non_regression_tests/thomasthon
-./runtests.sg <dir in mount point>
+mount -t nfs <ganesha_host>:/export/dir  /mnt/sigmund
+git clone http://github.com/phdeniel/sigmund.git
+./sigmund/run_tests.sh
 ```
 
 ### Running cthon04 (nfsv3/4 with root/nonroot)
