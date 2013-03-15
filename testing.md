@@ -81,6 +81,7 @@ sudo ./runcthon --server ${SERVER} --serverdir $HOSTFS/hudson/root/$NODE_NAME --
 ```
 ### Running cthon04 with solaris
 ```no-highlight
+# TODO: update this with a new github repos with the config in place for solaris ... I just haven't pushed it to github yet.
 git clone http://fedorapeople.org/gitrepos/steved/public_git/cthon04.git cthon04_solaris
 cd cthon04_solaris
 sudo ./runcthon --server $SERVER --serverdir $HOSTFS/hudson/root/$NODE_NAME --onlyv3 --noudp
