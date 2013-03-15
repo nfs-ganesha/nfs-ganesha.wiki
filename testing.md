@@ -96,6 +96,7 @@ cd pynfs
 yes | python setup.py build
 cd nfs4.0
 sudo python testserver.py $SERVER:$HOSTFS --maketree all &> /tmp/pynfs4.0/root-results
+# in the future ganesha/src/scripts/test_pynfs will have a script to run that chooses which tests to run.
 ```
 
 ### Running Oracle 11g dNFS tests
