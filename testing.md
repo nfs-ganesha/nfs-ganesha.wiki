@@ -55,7 +55,7 @@ kickstart scripts, rhel6, bsd, solaris, etc.   packages and version
 # mount an export from ganesha
 mount -t nfs <ganesha_host>:/export/dir  /mnt/sigmund
 git clone http://github.com/phdeniel/sigmund.git
-./sigmund/run_tests.sh
+./sigmund/run_test.sh
 ```
 
 ### Running cthon04 (nfsv3/4 with root/nonroot)
