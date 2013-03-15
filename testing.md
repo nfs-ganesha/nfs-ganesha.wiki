@@ -1,11 +1,12 @@
 ## QA Process
 ### Working group:
 
-* **Hooshang Dadgari** hdadgari a panasas.com  from Panasas
-
-* **Philippe Deniel** philippe.deniel a cea.fr from CEA
-
-* **Jeremy Bongio** jbongio a linux.vnet.ibm.com from IBM
+* **Hooshang Dadgari** hdadgari@panasas.com  from Panasas
+   * FSALs responsible for: 
+* **Philippe Deniel** philippe.deniel@cea.fr from CEA
+   * FSALs responsible for: 
+* **Jeremy Bongio** jbongio@linux.vnet.ibm.com from IBM
+   * FSALs responsible for: GPFS, VFS
 
 ### Criteria
 
