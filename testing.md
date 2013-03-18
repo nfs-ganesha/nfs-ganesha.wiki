@@ -2,7 +2,7 @@
 ### Working group:
 
 * **Hooshang Dadgari** hdadgari@panasas.com  from Panasas
-   * FSALs responsible for testing: 
+   * FSALs responsible for testing: VFS, PNFS, XFS
 * **Philippe Deniel** philippe.deniel@cea.fr from CEA
    * FSALs responsible for testing: 
 * **Jeremy Bongio** jbongio@linux.vnet.ibm.com from IBM
