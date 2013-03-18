@@ -56,6 +56,12 @@ kickstart scripts, rhel6, bsd, solaris, etc.   packages and version
 mount -t nfs <ganesha_host>:/export/dir  /mnt/sigmund
 git clone http://github.com/phdeniel/sigmund.git
 ./sigmund/run_test.sh
+
+# Running Sigmund's tests in a "quiet" way
+./sigmund/run_test.sh -q
+
+# Running Sigmund's tests with JUint/XML output in /tmp
+./sigmund/run_test.sh -j
 ```
 
 ### Running cthon04 (nfsv3/4 with root/nonroot)
