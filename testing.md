@@ -63,6 +63,7 @@ git clone http://github.com/phdeniel/sigmund.git
 # Running Sigmund's tests with JUint/XML output in /tmp
 ./sigmund/run_test.sh -j
 ```
+More information is available here (on Sigmund's wiki) : [Sigmund's wiki](http://github.com/phdeniel/sigmund/wiki/Using-Sigmund)
 
 ### Running cthon04 (nfsv3/4 with root/nonroot)
 
