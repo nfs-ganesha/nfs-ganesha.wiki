@@ -17,6 +17,7 @@ In order for a next release candidate to be acceptable the following tests must 
  3. all Ganesha regression tests must pass on nfsv3/4.
 
 The FSALs to be tested:
+ * PNFS
  * GPFS
  * VFS
  * LUSTRE
