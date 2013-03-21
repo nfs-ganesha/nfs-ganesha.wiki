@@ -43,26 +43,20 @@ First, it's useful to have a job that makes all clients/servers pull a single re
 
 ![configuration matrix](https://raw.github.com/bongiojp/ganesha_jenkins/master/pics/distributescriptsjob_configurationmatrix.png)
 
-![Choosing git repository to test and poll](https://raw.github.com/bongiojp/ganesha_jenkins/master/pics/distributescriptsjob_buildtriggers.png)
+![](https://raw.github.com/bongiojp/ganesha_jenkins/master/pics/distributescriptsjob_buildtriggers.png)
 
-![Choosing git repository to test and poll](https://raw.github.com/bongiojp/ganesha_jenkins/master/pics/distributescriptsjob_build.png)
+![](https://raw.github.com/bongiojp/ganesha_jenkins/master/pics/distributescriptsjob_build.png)
 
 #### Job to build Ganesha on servers ####
 
-![Choosing git repository to test and poll](https://raw.github.com/bongiojp/ganesha_jenkins/master/pics/distributescriptsjob_sourcecodemanagement.png)
+![](https://raw.github.com/bongiojp/ganesha_jenkins/master/pics/buildganeshajob_sourcecodemanagement.png)
 
-![Choosing git repository to test and poll](https://raw.github.com/bongiojp/ganesha_jenkins/master/pics/distributescriptsjob_sourcecodemanagement.png)
+![](https://raw.github.com/bongiojp/ganesha_jenkins/master/pics/buildganeshajob_buildtriggers.png)
 
-![Choosing git repository to test and poll](https://raw.github.com/bongiojp/ganesha_jenkins/master/pics/distributescriptsjob_sourcecodemanagement.png)
-
-![Choosing git repository to test and poll](https://raw.github.com/bongiojp/ganesha_jenkins/master/pics/distributescriptsjob_sourcecodemanagement.png)
+![](https://raw.github.com/bongiojp/ganesha_jenkins/master/pics/buildganeshajob_build.png)
 
 #### Job to run tests with servers ####
 
-![Choosing git repository to test and poll](https://raw.github.com/bongiojp/ganesha_jenkins/master/pics/distributescriptsjob_sourcecodemanagement.png)
-
-![Choosing git repository to test and poll](https://raw.github.com/bongiojp/ganesha_jenkins/master/pics/distributescriptsjob_sourcecodemanagement.png)
-
-![Choosing git repository to test and poll](https://raw.github.com/bongiojp/ganesha_jenkins/master/pics/distributescriptsjob_sourcecodemanagement.png)
-
-![Choosing git repository to test and poll](https://raw.github.com/bongiojp/ganesha_jenkins/master/pics/distributescriptsjob_sourcecodemanagement.png)
+![](https://raw.github.com/bongiojp/ganesha_jenkins/master/pics/testjob_configmatrix.png)
+![](https://raw.github.com/bongiojp/ganesha_jenkins/master/pics/testjob_build.png)
+![](https://raw.github.com/bongiojp/ganesha_jenkins/master/pics/testjob_post-buildactions.png)
