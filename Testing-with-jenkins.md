@@ -18,10 +18,10 @@ First install plugins, then add VM clients, then create jobs which will run scri
 ### Add VMs to list of known machines ###
 
 To add a new node:
-1. click these "Manage Jenkins" -> "Manage Nodes" -> "New Node"
-2. Add a node name which will be displayed in jenkins to identify that VM and choose
+ 1. click these "Manage Jenkins" -> "Manage Nodes" -> "New Node"
+ 2. Add a node name which will be displayed in jenkins to identify that VM and choose
    "Slave virtual computer running on a virtualization platform (via libvirt)"
-3. Fill out the fields similar to this:
+ 3. Fill out the fields similar to this:
 
 ![List of VM clients already added](https://raw.github.com/bongiojp/ganesha_jenkins/master/pics/addclient_p3.png "Configuration of a VM client")
 
