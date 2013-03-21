@@ -25,12 +25,24 @@ To add a new node:
    "Slave virtual computer running on a virtualization platform (via libvirt)"
  3. Fill out the fields similar to this and then repeat steps 1-4 for every VM you want to use:
 
-![List of VM clients already added](https://raw.github.com/bongiojp/ganesha_jenkins/master/pics/addclient_p3.png "Configuration of a VM client")
+![Configuring a new VM client](https://raw.github.com/bongiojp/ganesha_jenkins/master/pics/addclient_p3.png "Configuration of a VM client")
 
 Here is the list of VM clients I've been using. Keep in mind the terms sonas13 and sonas20 are incorrect. sonas13 tests the ibm_next branch. sonas20 tests the ganesha 2.0 bulid with GPFS.
 ![List of VM clients already added](https://raw.github.com/bongiojp/ganesha_jenkins/master/pics/addclient_p1.png "Registered clients")
 
 ### Setting up new jobs ###
 
+Most jobs should be created as muliconfiguration jobs. This way you can choose which VMs the script will run on.
+
+![Choosing a multiconfiguration job](https://raw.github.com/bongiojp/ganesha_jenkins/master/pics/creatingmatrixjob.png)
+
+#### Job to distribute build script ####
 First, it's useful to have a job that makes all clients/servers pull a single repository that contains useful scripts.
+
+![Choosing git repository to test and poll](https://raw.github.com/bongiojp/ganesha_jenkins/master/pics/distributescriptsjob_sourcecodemanagement.png)
+
+#### Job to build Ganesha on servers ####
+
+#### Job to run tests with servers ####
+
 
