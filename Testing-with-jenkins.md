@@ -16,7 +16,7 @@ First install plugins, then add VM clients, then create jobs which will run scri
 * Libvirt Slaves Plugin - This enables jenkins to start/stop VMs and ssh to them to start the jenkins client.
 
 ### Add VMs to list of known machines ###
-![List of VM clients already added](https://github.com/bongiojp/ganesha_jenkins/blob/master/pics/addclient_p1.png "Registered clients")
+![List of VM clients already added](https://raw.github.com/bongiojp/ganesha_jenkins/master/pics/addclient_p1.png "Registered clients")
 
 ### Setting up new jobs ###
 
