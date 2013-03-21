@@ -1,0 +1,25 @@
+## Installing ##
+
+Download latest (version > 1.500) from front page of http://jenkins-ci.org/
+
+In my experience updating from one version to another through an installed jenkins instance is a disaster.
+
+I think this was a simple process. If not we can add instructions.
+
+## Configuring ##
+
+First install plugins, then add VM clients, then create jobs which will run scripts on the clients.
+
+### Plugins to install ###
+
+* Git Plugin - This will allow us to poll git repositories and 
+* Libvirt Slaves Plugin - This enables jenkins to start/stop VMs and ssh to them to start the jenkins client.
+
+### Add VMs to list of known machines ###
+
+### Setting up new jobs ###
+
+First, it's useful to have a job that makes all clients/servers pull a single repository that contains useful scripts.
+
+## The jobs I (Jeremy) have been using ##
+
