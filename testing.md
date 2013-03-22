@@ -4,9 +4,11 @@
 * **Hooshang Dadgari** hdadgari@panasas.com  from Panasas
    * FSALs responsible for testing: VFS, PNFS, XFS
 * **Philippe Deniel** philippe.deniel@cea.fr from CEA
-   * FSALs responsible for testing: 
+   * FSALs responsible for testing: LUSTRE, 9P
 * **Jeremy Bongio** jbongio@linux.vnet.ibm.com from IBM
    * FSALs responsible for testing: GPFS, VFS
+
+ZFS, CEPH, PROXY, 
 
 ### Criteria
 
@@ -18,6 +20,7 @@ In order for a next release candidate to be acceptable the following tests must 
 
 The FSALs to be tested:
  * PNFS
+ * 9P
  * GPFS
  * VFS
  * LUSTRE
