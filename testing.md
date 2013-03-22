@@ -8,7 +8,7 @@
 * **Jeremy Bongio** jbongio@linux.vnet.ibm.com from IBM
    * FSALs responsible for testing: GPFS, VFS
 
-ZFS, CEPH, PROXY, 
+ZFS, CEPH, PROXY ???
 
 ### Criteria
 
