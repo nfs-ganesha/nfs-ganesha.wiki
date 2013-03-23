@@ -4,7 +4,7 @@ Tarballs of Ganesha releases (hosted by SourceForge.net).
 == Current Release ==
 This is the actively supported release.  It is primarily used by IBM.
 More current stable bugfix versions can be found on the '''1.5.x''' branch
-of the [https://github.com/nfs-ganesha/nfs-ganesha.git|Ganesha git repo].
+of the [https://github.com/nfs-ganesha/nfs-ganesha.git Ganesha git repo].
 
 * [http://sourceforge.net/projects/nfs-ganesha/files/nfs-ganesha/1.5.0 NFS-GANESHA v 1.5.0]
 ** TIRPC library was significantly refurbished with bi-directional RPC support (required for NFSv4.1 backchannels)
