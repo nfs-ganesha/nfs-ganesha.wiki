@@ -13,7 +13,9 @@ NFS Ganesha supports the following protocols and versions
 NFS || 2,3 || UDP/TCP || needs external rpc.bind
 |-
 MNT || 1,2 || UDP/TCP || client support only (no showmount)
+|-
 NFS || 4 || TCP || No pNFS
+|-
 NLM || 4 || UDP/TCP || integrated with V4.0 locks
 |-
 9P || 9P 2000 || TCP || Plan 9 v2000 remote access protocol
