@@ -20,17 +20,17 @@ for production use.
 == Source Code Availability ==
 Our supported releases are available as tarball downloads.
 See the [[Downloads|Download Page]] for details.
-Our official development tree is maintained on [[https://github.com/nfs-ganesha/nfs-ganesha.git|nfs-ganesha]].
+Our official development tree is maintained on [https://github.com/nfs-ganesha/nfs-ganesha.git Github nfs-ganesha].
 See the [[Developers|Developer Area]] for details.
 
 == Documentation ==
 User and developer information can be found [[Docs|here]].
 
 == Contacting Us ==
-The community maintains an active, open IRC channel on [[http://freenode.net| Freenode #ganesha]].  Most of
+The community maintains an active, open IRC channel on [http://freenode.net Freenode #ganesha].  Most of
 our developers keep in touch on this channel.
 
-We also maintain an email list on [[mailto://nfs-ganesha-devel@lists.sourceforge.net| SourceForge]].  Release
+We also maintain an email list on [mailto://nfs-ganesha-devel@lists.sourceforge.net SourceForge].  Release
 announcements, technical discussions, and user questions are handled here.
 
 == Other Useful Links ==
