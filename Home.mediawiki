@@ -1,69 +1,41 @@
 = NFS-Ganesha Wiki = 
 
 Welcome to NFS-Ganesha Wiki
+----
+Nfs-genesha is a user-mode file server for NFS (v3, 4.0,4.1 pNFS) and for 9P from the Plan9 operating system.
+It can support all these protocols concurrently.
 
-== IRC ==
-freenode  #ganesha
+This is an Open Source project with an active community of both company sponsored and independent developers.
+This Wiki is the primary location for all current information about the project and its software releases.
 
-== TARBALLS/DISTRIBUTIONS ==
+== Releases ==
+Our current release is [[Version15|Version 1.5]].  It is being used by one of our contributing companies in their
+product.  It is appropriate if your interest is in a stable, tested server.
+
+Our next release, identified as [[Version20|Version 2.0]] is coming to the end of its development cycle and we expect
+to start publishing release candidates soon.  It is appropriate if you are in the evaluation phase of a
+deployment/product or you just wish to experiment with our latest technology.  It is not appropriate
+for production use.
+
+== Source Code Availability ==
 Our supported releases are available as tarball downloads.
 See the [[Downloads|Download Page]] for details.
+Our official development tree is maintained on [[https://github.com/nfs-ganesha/nfs-ganesha.git|Github nfs-ganesha]].
+See the [[Developers|Developer Area]] for details.
 
-== SYSADM AREA == 
-This area is dedicated to system administrators who want to use NFS-Ganesha. Various information about installing and configuring the product can be found here
-Using various features.
+== Documentation ==
+User and developer information can be found [[Docs|here]].
 
-=== HOWtos about compilation and activation of various features ===
-*[[Compiling| Compiling Compiling NFS-GANESHA]]
-*[[StatsSNMP| Getting NFS-GANESHA's stats via SNMP]]
-*[[Xattrd| Using Extended Attributes ghost directory]]
-*[[RPCSEC_GSS| Using RPCSEC_GSS with NFS-GANESHA]]
-*[[IPv6| Using IPv6 with NFS-GANESHA]]
-*[[Referral| Using NFSv4 referral in NFS-GANESHA]]
-*[[9p| Using 9P as a filesystem protocol]]
+== Contacting Us ==
+The community maintains an active, open IRC channel on [[http://freenode.net| Freenode #ganesha]].  Most of
+our developers keep in touch on this channel.
 
-=== Detailed documentation about available backends's export configuration ===
-*[[XFSLUSTRE| How to export a XFS or LUSTRE filesystem]]
-*[[VFS| How to export a VFS based filesystem]]
-*[[PROXY| How to access a remote NFSv4 server (as a proxy server)]]
-*[[ZFS| How to export the content of ZFS's tanks]]
+We also maintain an email list on [[mailto://nfs-ganesha-devel@lists.sourceforge.net| SourceForge]].  Release
+announcements, technical discussions, and user questions are handled here.
 
-Documentation in PDF Format
-*[http://nfs-ganesha.sourceforge.net/files/nfs-ganesha-ols2007.pdf Article about NFS-GANESHA from OLS2007]
+== Other Useful Links ==
+Some of these links are approaching obsolete but they are still of interest.
 
-== SYSDEV AREA ==
-This area is dedicated to developers who want to use NFS-Ganesha or contribute to the product.
-*[http://nfs-ganesha.github.com/nfs-ganesha/ Internal documentation for NFS-Ganesha 1.4 (doxygen generated)
-
-=== Everything you ever wanted to know about Ganesha's development, but were afraid to ask ===
-(Well... Let's put here development guidelines, non-regression process, coding style rules and Boaz's Git Kung Fu)
-
-=== Current features ===
-* (this list will contain currently implemented Ganesha features)
-
-=== Wanted features ===
-* (This list will contain wanted features)
-
-=== Under development features ===
-* (this list will contain features under development, telling who is doing what)
-
-=== Deprecated features ===
-This list contains formerly available features that were removed due to lack of use
-* NFSv2 support
-* FSAL_SNMP (which made it possible to browse SNMP data as a "FS tree")
-* (others... To be completed)
-
-== Phone Conferences's minutes ==
-A weekly phone conference takes place every Thursday at 8:30AM PST. 
-Developers involved in the Ganesha community meet at this time and discuss about development's status and futures features.
-Minutes to these phone call can be found here.
-
-Jim's is up to you now ;-) 
-
-== Testing ==
-[[testing| tests, criteria, results, etc.]]
-
-== Useful Links ==
 *[http://sourceforge.net/projects/nfs-ganesha Sourceforge project's page]
 *[http://www.linux.com/feature/153789 Article about NFS-GANESHA on linux.com]
 *[http://nfs-ganesha.git.sourceforge.net/ NFS-GANESHA GitWeb (hosted by SourceForge)]

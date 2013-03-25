@@ -1,0 +1,9 @@
+= Version 2.0 =
+Version 2.0 is the current development release.
+
+=== Deprecated features ===
+This list contains formerly available features that were removed due to lack of use
+* NFSv2 support
+* FSAL_SNMP (which made it possible to browse SNMP data as a "FS tree")
+* (others... To be completed)
+

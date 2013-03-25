@@ -1,4 +1,16 @@
-Using various features.
+= Documentation =
+These documentation links are separated by release because there have been significant
+changes to the server during the current development cycle.
+We do our best to keep things current but please note the release version so as to get
+the correct information for your installation.
+
+== Version 2.0 ==
+This version is in active development and is not considered stable enough for
+production use.  Its documentation is still incomplete.
+
+== Version 1.5 ==
+The following pages are valid for version 1.5.x and earlier.
+
 *[[Compiling| Compiling Compiling NFS-GANESHA]]
 *[[StatsSNMP| Getting NFS-GANESHA's stats via SNMP]]
 *[[Xattrd| Using Extended Attributes ghost directory]]
