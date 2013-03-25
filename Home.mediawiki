@@ -20,7 +20,7 @@ for production use.
 == Source Code Availability ==
 Our supported releases are available as tarball downloads.
 See the [[Downloads|Download Page]] for details.
-Our official development tree is maintained on [[https://github.com/nfs-ganesha/nfs-ganesha.git|Github nfs-ganesha]].
+Our official development tree is maintained on [[https://github.com/nfs-ganesha/nfs-ganesha.git|nfs-ganesha]].
 See the [[Developers|Developer Area]] for details.
 
 == Documentation ==
