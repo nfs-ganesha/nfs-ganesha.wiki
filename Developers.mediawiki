@@ -1,4 +1,4 @@
-= NFS-Ganesha Developer Area ==
+= NFS-Ganesha Developer Area =
 
 This is where to go for developer information. Learn how to build, test,
 and contribute to the project here.
@@ -20,12 +20,12 @@ This is an active project and we are feeling the growing pains of an expanding
 developer community.  The server is also being embedded in commercial products.
 As a result, our process is becoming more formal.
 Our workflow is blatantly stolen from the Linux kernel community.  They are very
-good at it and have had 20+ years to get it (almost) right.  The steps are:
+good at it and have had 20+ years to get it (mostly) right.  The steps are:
 
 # The submitter writes some new code or fix some old code...
 
-# Send a pull request to [[mailto:////nfs-ganesha-devel@lists.sourceforge.net|
-The mailing list]].
+# Send a pull request to [mailto://nfs-ganesha-devel@lists.sourceforge.net
+The mailing list].
 
 # The maintainer(s) for the particular subsystem reviews the change.
 
@@ -39,14 +39,14 @@ source tree.
 
 # The release manager pushes periodic updates to the master repository on Github.
 
-## Every push has a named, annotated tag which contains a comment describing the
+## Every update push has a named, annotated tag which contains a comment describing the
 total merge.
 
 ## Both the branch and tag are pushed to the master repository.
 
 ## An announcement containing the short log and annotation comment along with
 more detailed comments (as appropriate) is sent to the
-[[mailto:////nfs-ganesha-devel@lists.sourceforge.net|Mailing List]]
+[mailto://nfs-ganesha-devel@lists.sourceforge.net Mailing List]
 
 # Rinse and Repeat.
 
@@ -70,25 +70,45 @@ were picked because they have contributed to the project the most in these
 particular areas.  Their review and suggestions are important.
 
 {|
-! Subsystem || Maintainer !! Email
+! Subsystem
+! Maintainer
+! Email
 |-
-Cache Inode, CEPH FSAL, pNFS | Adam Emerson | aemerson at linuxbox.com
+| Cache Inode, CEPH FSAL, pNFS
+| Adam Emerson
+| aemerson at linuxbox.com
 |-
-DRC/TIRPC | Matt Benjamin | matt at linuxbox.com
+| DRC/TIRPC
+| Matt Benjamin
+| matt at linuxbox.com
 |-
-SAL/locks | Frank Filz | ffilz at us.ibm.com
+| SAL/locks
+| Frank Filz
+| ffilz at us.ibm.com
 |-
-Vers 1.5.x | Jujjuri Venkateswararao | jvrao at linux.vnet.ibm.com
+| Anything Vers 1.5.x
+| Jujjuri Venkateswararao (1.5 release manager)
+| jvrao at linux.vnet.ibm.com
 |-
-FreeBSD, VFS FSAL | Sachin Bhamare | sbhamare at panasas.com
+| FreeBSD, VFS FSAL
+| Sachin Bhamare
+| sbhamare at panasas.com
 |-
-9P, LUSTRE FSAL, ZFS FSAL | Philippe Deniel | philippe.deniel at cea.fr>
+| 9P protocol, LUSTRE FSAL, ZFS FSAL
+| Philippe Deniel
+| philippe.deniel at cea.fr>
 |-
-VFS pNFS | Boaz Harrosh | bharrosh at panasas.com
+| VFS pNFS
+| Boaz Harrosh
+| bharrosh at panasas.com
 |-
-GPFS FSAL and pNFS | Marc Eshel | eshel at us.ibm.com
+| GPFS FSAL and pNFS
+| Marc Eshel
+| eshel at us.ibm.com
 |-
-PROXY FSAL | Max Matveev | makc at gmx.co.uk
+| PROXY FSAL
+| Max Matveev
+| makc at gmx.co.uk
 |}
 
 = Miscellaneous Details =
@@ -98,8 +118,6 @@ A weekly phone conference takes place every Thursday at 8:30AM PST.
 Developers involved in the Ganesha community meet at this time and
 discuss about development's status and futures features.
 Minutes to these phone call can be found here.
-
-Jim's is up to you now ;-) 
 
 == Testing ==
 [[testing| tests, criteria, results, etc.]]
