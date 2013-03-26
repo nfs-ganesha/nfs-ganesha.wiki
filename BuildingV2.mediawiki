@@ -12,9 +12,8 @@ for previous versions.
 == Getting the Source ==
 New users can set up a working directory with the command:
 
- <nowiki>
-$ cd dir/for/git/repos
-$ git clone --recursive git://github.com/nfs-ganesha.git
+ <nowiki>$ cd dir/for/git/repos
+ $ git clone --recursive git://github.com/nfs-ganesha.git
 </nowiki>
 
 The <code>--recursive</code> option tells ''git'' to clone all the
@@ -29,14 +28,11 @@ You must initialize the submodule after clone if you did not use the
 update or checking out a new branch.
 Go to the root of your repository and enter:
 
- <nowiki>
-$ git submodule update --init
+ <nowiki>$ git submodule update --init
 </nowiki>
 
 ;NOTE
-: The current HEAD of the ntirpc directory is a
-piece of tracked state.  Please do not commit a change to the state
-unintentionally.
+: The current HEAD of the ntirpc directory is a piece of tracked state.  Please do not commit a change to the state unintentionally.
 
 == Configuring the Build ==
 Cmake can and does prefer to build out- of-source.  In other words,
@@ -45,19 +41,17 @@ The Makefiles are created by Cmake in the build tree, the objects and
 targets are in the build tree but the source is referenced "over
 there".  For example, in a Ganesha build, we would do:
 
- <nowiki>
-$ cd some-build-sandbox
-$ rm -rf build_dir; mkdir build_dir
-$ cd build_dir
-$ cmake ~/git/nfs-ganesha/src
+ <nowiki>$ cd some-build-sandbox
+ $ rm -rf build_dir; mkdir build_dir
+ $ cd build_dir
+ $ cmake ~/git/nfs-ganesha/src
 </nowiki>
 
 The build directory is now populated with all the necessary ''Makefile'' bits
 for the target.  You can now do the compile/build:
 
-<nowiki>
-$ make
-$ make install
+ <nowiki>$ make
+ $ make install
 </nowiki>
 
 This gets the build completely away from where the git repo is. Note
@@ -77,15 +71,9 @@ only have to do the full configuration step once.
 Unlike autotools where the build and source are in the same tree, having a
 separate build area allows you to do a couple of thing safely.
 
-* You can delete the whole build tree at any time.  Simply repeat the
-configuration step and you get it all back.  Your source is safely
-somewhere else.  Be aware of which window/terminal you are in before
-doing an "rm -rf" however.  Yes, I did that once so now I have the
-windows on separate monitors...
+* You can delete the whole build tree at any time.  Simply repeat the configuration step and you get it ll back.  Your source is safely somewhere else.  Be aware of which window/terminal you are in before doing an ''rm -rf'' however.  Yes, I did that once so now I have the windows on separate monitors...
 
-* You can easily build multiple configurations.  Simply create one build
-directory, enter it, and run Cmake with one set of parameters.  Repeat
-in another build directory with a different set of parameters.  Nice.
+* You can easily build multiple configurations.  Simply create one build directory, enter it, and run make with one set of parameters.  Repeat in another build directory with a different set of parameters.  Nice.
 
 == Modifying the Configuration ==
 Cmake allows the setting of configuration parameters from the command line.
@@ -93,9 +81,8 @@ You would use this in a similar way to how autotools works.
 
 You can discover what you can tweak by doing the following:
 
- <nowiki>
-$ mkdir tweaktest; cd tweaktest
-$ cmake -i ~/git/nfs-ganesha/src
+ <nowiki>$ mkdir tweaktest; cd tweaktest
+ $ cmake -i ~/git/nfs-ganesha/src
 </nowiki>
 
 This will enter you into a "wizard" configuration (no fancy GUI stuff).
@@ -103,31 +90,24 @@ Simply step through the configuration and note what knobs and switches
 are available and what their defaults are.  After this, you can explicitly
 change parameters from the command line.  For example:
 
- <nowiki>
-$ mkdir mybuild; cd mybuild
-$ cmake -D_USE_9P=OFF -D_HANDLE_MAPPING=ON -DALLOCATOR=tcmalloc \
+ <nowiki>$ mkdir mybuild; cd mybuild
+ $ cmake -D_USE_9P=OFF -D_HANDLE_MAPPING=ON -DALLOCATOR=tcmalloc \
     ~/git/nfs-ganesha/src
 </nowiki>
 
-This will disable a 9P build, use handle mapping in the PROXY fsal and
-pick the tcmalloc allocator.
+This will disable a 9P build, use handle mapping in the PROXY fsal and pick the tcmalloc allocator.
 
 There are two other variables of interest:
 
 ; CMAKE_BUILD_TYPE
-: This is a global setting for the type of build.  See the Cmake documentation
-for what this means.  I have added a "Maintainer" type which forces strict
-compiles.  It is what I intend to use on builds.
+: This is a global setting for the type of build.  See the Cmake documentation for what this means.  I have added a ''Maintainer'' type which forces strict compiles.  It is what I intend to use on builds.
 
 ; BUILD_CONFIG
-: This setting triggers the loading of a file in src/cmake/build_configurations.
-This is useful for having a "canned" configuration.  There is only one
-file currently in use which will turn on every option available.
+: This setting triggers the loading of a file in ''src/cmake/build_configurations''. This is useful for having a canned configuration.  There is only one file currently in use which will turn on every option available.
 
 Put these together and you get the build I use for merge testing:
 
- <nowiki>
-$ cmake -DCMAKE_BUILD_TYPE=Maintainer -DBUILD_CONFIG=everything \
+ <nowiki>$ cmake -DCMAKE_BUILD_TYPE=Maintainer -DBUILD_CONFIG=everything \
     ~/git/nfs-ganesha/src
 </nowiki>
 
