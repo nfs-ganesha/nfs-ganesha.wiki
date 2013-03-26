@@ -74,11 +74,11 @@ particular areas.  Their review and suggestions are important.
 ! Maintainer
 ! Email
 |-
-| Cache Inode, CEPH FSAL, pNFS
+| Cache Inode, CEPH FSAL, pNFS, LRU
 | Adam Emerson
 | aemerson at linuxbox.com
 |-
-| DRC/TIRPC
+| DRC/TIRPC, LRU
 | Matt Benjamin
 | matt at linuxbox.com
 |-
