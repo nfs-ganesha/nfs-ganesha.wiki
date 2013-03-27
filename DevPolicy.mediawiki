@@ -126,7 +126,7 @@ Doing a periodic ''remote update'' gives a reasonable look into what is in every
 * The merge result is built with ''Maintainer'' build type to get a strict compile and an ''everything'' build configuration to leave no compilation unit unturned.
 * A reasonable amount of testing is done.
 ** pynfs with the ''all'' option is run for NFSv4 validation.
-** Two mounts, one NFSv3 and the other NFSv4, are used for the ''git clone'' test.  This test is a clone followed by some checkouts followed by a recursive ''rm'' of the clone.  ''Git'' is a good breaker of filesystems...
+** Two mounts, one NFSv3 and the other NFSv4, are used for the ''git clone'' test.  This test is a clone followed by some checkouts followed by a recursive ''rm -rf'' of the clone.  ''Git'' is a good breaker of filesystems...
 ** The merge passes if both clone tests pass
 * The branch is tagged
 ** The name is of the form: '''pre-2.0-dev_XX''' where XX starts at '1'.
@@ -181,7 +181,7 @@ Where companies are maintaining their own issue trackers for products that inclu
 * Open an issue on the Github issue tracker.  The person who can best produce the fix would likely not work at that company or might have a valuable insight that can help the person at that company who is assigned the issue.
 * Consult the NFS Ganesha issue tracker when they get issue reports from their customers.  Often, someone else has already found and fixed the problem.
 * Set up a reference or comment in their internal company tracker to the related issue(s) on the NFS Ganesha tracker.
-* Use the commit ids (SHA1) from the official tree instead of the commit ids from a local ''git'' or other source manager.  Remember, these SHA1s can change when they are merged.  See [[#Bugfix Workflow]] for how to manage bugfix merges.
+* Use the commit ids (SHA1) from the official tree instead of the commit ids from a local ''git'' or other source manager.  Remember, these SHA1s can change when they are merged.  See Bugfix Workflow for how to manage bugfix merges.
 == Mixing Support and Development ==
 We all know the fate and lot of developers.  we will not go into the angst and whatnot of our existence here.  What we do need to cover is how bugs get fixed where there is active development, release support, and stable branch maintenance involved.
 
@@ -270,23 +270,24 @@ There are a few simple rules for preparing a good patch.
 # One issue, one commit.
 # Don't mix whitespace (formatting) fixes with logic fixes.
 # If the fix is multiple commits, one should logically flow into the next.
-# Your patch(es) must be bi-sect'able.  See [[#Logical Flow and Bisecting]] below.
+# Your patch(es) must be bisectable.
 # A good commit comment has the following:
 ## No line is longer than 80 chars.  Yes, your editor does nice word wrapping and formatting. Don't expect your reviewer to have the same.
-## The first line is a consise, relevant statement.  That is what we see first.
+## The first line is a concise, relevant statement.  That is what we see first.
 ## Leave the second line blank.  This makes lots of tools happ(ier).
 ## Not all comments are crisp one liners.  Say more rather than less.
 ## If you cherry picked, use <code>-x</code> so we know where to look for the original.
 ## Leave a blank line after the body of your commit.
 ## Always, always end the patch with your SoB.  The <code>-s</code> will do this for you.
-# If you are sending the patch via email, there is a whole infrastructure in ''git'' for this.
+# If you are sending the patch via email,
+## There is a whole infrastructure in ''git'' for this.
 ## Spend some time researching how kernel maintainers do it.  Do what they do.
-## Format the patch with ''git format-patch''.  An inline diff makes the person you are asking to accept your work do extra work.
+## Format the patch with ''git format-patch''.  An inline diff makes the person you are asking to accept your work do extra work to turn your fix into a good patch.
 ## Send a "cover letter" email introducing your patch.
 ## Turn '''''OFF''''' all the fancy formatting in your email composer.  Send plain UTF-8 text.
-## If you send a single patch, don't send it as an attachment.  Inline it. Git looks for ''format-patch'' text.
+## If you send a single patch, don't send it as an attachment.  Inline it. The git tools know how to look for ''format-patch'' text embedded in an email but not in attachments (which can do nasty things).
 # Your pull request should address only one issue.  If you have a batch of things, do separate pull requests.  Remember, they may be directed to different reviewers.
-# Don't feel bad if your patch is rejected.  It is not personal, they are just busy.
+# Don't feel bad if your patch is rejected.  It is not personal, they are just busy and want to get things correct for everyone.
 
 ; Some Comfort
 : My first patches to the Linux kernel staging tree got kicked back multiple times until I got GKH's process right.  Once I learned the drill, all was well.  Greg is a great guy.
@@ -295,7 +296,7 @@ There are a few simple rules for preparing a good patch.
 This may be a new concept to developers who have grown up with more centralized source management.
 In those environments, the style gravitates toward large, aggregated changes.
 ''Submits'' are a big deal involving lots of process and bug tracker activity.
-The result is often one massive commit at the end of the development/bugfix.
+The result is often one massive commit at the end of the development/bugfix task.
 
 That behaviour is discouraged in a distributed, particularly a ''git'' environment.
 Merging from multiple developers happens all the time and massive "changesets" are difficult to digest.
@@ -341,7 +342,7 @@ Once a patch is accepted by the maintainer, it is mostly automatic from there.
 # The maintainer will review the patch and reply back to the submitter.  This may be multiple steps to get the patch in shape.
 # The maintainer will cherry pick the patch into his/her "next" branch (name not significant) with their SoB attached.
 # The maintainer will test their "next" tree before pushing for inclusion.  Broken patches return to the submitter.
-# There should be a "soak" period in which the aggregated commits in this branch get built and tested prior to being pushed upstream.
+# There should be a "soak" period in which the aggregated commits in this branch get built and tested prior to being pushed upstream.  This also gives an opportunity for "re-do" before it gets further upstream.
 # The release manager will only accept pull requests from the maintainers for code in their subsystems.
 # These pulls will be merged into the "next" candidate and tested.  Any conflicts or breakage will be worked out with the maintainer.
 
@@ -353,7 +354,7 @@ Our goal here is good review and solid testing.
 The primary path for pull requests is the mailing list.
 The patch itself can be either pushed to a branch and referenced in the pull request or
 it can be included in the email.
-Patches by email should be done per the [[#Patch Submission Guidelines]].
+Patches by email should be done per the Patch Submission Guidelines.
 
 === Why RFC Pushes are Good ===
 Some new code ideas are simple, elegant and drop right in.
@@ -367,7 +368,7 @@ We discuss it in an email thread or chat about it on IRC.
 Once things settle down or if there are no objections, it becomes a normal pull request.
 
 === The Sign Off ===
-The [[#Patch Submission Guidelines]] call for sign-offs.
+The Patch Submission Guidelines call for sign-offs.
 The extra point to make here is that maintainer sign-offs make the merge and update process easier.
 Signed off patches have had more than just one developer looking at and testing it which increases
 the confidence that it will merge successfully and, more importantly, work.
@@ -392,7 +393,7 @@ the cherry-pick at this point.
 Subsystem maintainers should use a cherry-pick for patches that they accept.
 This preserves the provenance and keeps the aggregated pull request cleaner.
 
-Release manaqers can use merges if they are fast-forward merges or cleanly rebase.
+Release managers can use merges if they are fast-forward merges or cleanly rebase.
 If the merge is messy, it is probably best that it either be returned for cleanup or
 cherry-picked.
 
