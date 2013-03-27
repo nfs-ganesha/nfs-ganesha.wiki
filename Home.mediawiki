@@ -8,7 +8,7 @@ It can support all these protocols concurrently.
 This is an Open Source project with an active community of both company sponsored and independent developers.
 This Wiki is the primary location for all current information about the project and its software releases.
 
-== Releases ==
+== Release Status ==
 Our current release is [[Version15|Version 1.5]].  It is being used by one of our contributing companies in their
 product.  It is appropriate if your interest is in a stable, tested server.
 
@@ -20,8 +20,15 @@ for production use.
 == Source Code Availability ==
 Our supported releases are available as tarball downloads.
 See the [[Downloads|Download Page]] for details.
+
+We (obviously) use ''git'' for our source management.
 Our official development tree is maintained on [https://github.com/nfs-ganesha/nfs-ganesha.git Github nfs-ganesha].
+Individual developers have their own git repositories, most of them on Github, for publishing their changes to the community.
 See the [[Developers|Developer Area]] for details.
+
+== Development Policies ==
+As our user base and development community have expanded, we have had to put some order to how we develop, release, and support our work.
+Our [[DevPolicy|Development Policies]] page describes how we go about our busines, developing Open Source software.
 
 == Documentation ==
 User and developer information can be found [[Docs|here]].
