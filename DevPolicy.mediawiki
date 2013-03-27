@@ -208,9 +208,8 @@ release and find a very dark cave full of nightmares.
 The correct answer take a little more time and coordination but it pays off
 quickly in timely support.  The short form flow is:
 
-* Identify the problem and then poke about in NFS Ganesha's issue tracker and the '''next''' development branch.  Who knows.  You may find that it is already
-fixed, at which point, you are done.  Pull the patch(es) and make your customer happy.
-* If you get this far, let's assume you or someone in the community may have a fix.
+* Identify the problem and then poke about in NFS Ganesha's issue tracker and the '''next''' development branch.  Who knows.  You may find that it is already fixed, at which point, you are (almost) done.  Pull the patch(es) and make your customer happy.
+* If you get this far, let's assume you found the patch on '''next''' or someone in the community may have a fix.
 * Open a issue on the NFS Ganesha issue tracker.  Include the proposed patch. This is best in the form of a pull request from your repo.
 * The patch gets reviewed, tested, and merged to '''next'''.
 * The commit from '''next''' gets merged and pushed to the appropriate stable branch(s).
@@ -225,7 +224,7 @@ ready to strike in the new code.  If the fix is committed here first, it won't p
 The answer to the second question is that the patch should '''''always''''' be done and tested in the '''next''' branch.
 This is where active development happens and this is where it will get the most attention.
 If the patch is made in the context of the '''next''' branch it may
-also reveal other issues that might be missed of the work was confined
+also reveal other issues that might be missed if the work was confined
 to a stable tree, or worse, a local branch of a active private repository.
 The world of bugs is bigger than one customer base or one particular use case.
 
@@ -298,7 +297,7 @@ In those environments, the style gravitates toward large, aggregated changes.
 ''Submits'' are a big deal involving lots of process and bug tracker activity.
 The result is often one massive commit at the end of the development/bugfix.
 
-That behavior is discouraged in a distributed, particularly ''git'' environment.
+That behaviour is discouraged in a distributed, particularly a ''git'' environment.
 Merging from multiple developers happens all the time and massive "changesets" are difficult to digest.
 If problems are found later, it is difficult to do anything other than revert the whole thing.
 Therefore, we encourage small, digestible commits as described above.
@@ -308,7 +307,7 @@ This looks like the following:
 
 * The first commits adds a bit of new functionality.  So far, all it does is build correctly.
 * The next set of commits connect it to the rest of the code.
-* The enabling commits folloow.  At this point, it is "turned on"
+* The enabling commits follow.  At this point, it is "turned on"
 
 Each of these commits really stands by itself.
 The first is harmless - it just builds.
@@ -324,11 +323,12 @@ and start looking for the bug.  If we build at the middle point, test, and it wo
 first part of the series is "good".
 If we continue this process, eventually we get to a point where the bug appears and the commit is "bad".
 If we observed the small, one issue, simple rule, the bug is plain to see.
+There is even a ''git'' command tailored to this.
 
 == Maintainer Review ==
 The good news is the NFS Ganesha project is very active and growing.
 But what comes with growth is growing pains.  Putting together an update is a lot of work.
-The project is already to the point where few know people really know all of the code.
+The project is already to the point where few developers really know all of the code.
 This is where subsystem maintainers and code review come in.
 
 The [[Developers|Developer Area]] explains this further and contains a table of the current maintainers
@@ -357,7 +357,7 @@ Patches by email should be done per the [[#Patch Submission Guidelines]].
 
 === Why RFC Pushes are Good ===
 Some new code ideas are simple, elegant and drop right in.
-Others are complicated, break a lot of things before they are complete.
+Others are complicated, break a lot of things, or have a few false starts before they are complete.
 New features or changes that have impact across subsystems should start off
 as an RFC branch.
 
@@ -369,7 +369,7 @@ Once things settle down or if there are no objections, it becomes a normal pull 
 === The Sign Off ===
 The [[#Patch Submission Guidelines]] call for sign-offs.
 The extra point to make here is that maintainer sign-offs make the merge and update process easier.
-Signed off patches have had more than just developer looking at and testing it which increases
+Signed off patches have had more than just one developer looking at and testing it which increases
 the confidence that it will merge successfully and, more importantly, work.
 
 Anyone in the pipeline can add a sign-off.  The git tools will add your sign-off for you.
