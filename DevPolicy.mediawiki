@@ -15,7 +15,7 @@ controls that allows ''fetch'' access to anyone but restricts ''push'' access
 to the developers designated as release manager(s).  This group of developers
 are members of the ''owners'' group in the ''nfs-ganesha'' Github organization.
 Each branch has its own release manager who, by convention and agreement,
- has sole control of that branch.
+has sole control of that branch.
 
 == Branches and Tags ==
 Branches and tags mean different things to different people depending on
@@ -30,7 +30,7 @@ First a word about tags.  ''Git'' has three types of tags and we use them
 in very specific ways.
 
 ; Simple Tags
-: These are references to commits in a repository.  They are very handy for finding things or marking a spot.  This is a people readable convenience which is much more "user friendly" than a 40 character SHA1, what it really points to.  We do not use this type of tag for code management.
+: These are references to commits in a repository.  They are very handy for finding things or marking a spot.  This is a people readable convenience which is much more "user friendly" than a 40 character SHA1, what it really points to.  We do not use this type of tag for code management but they are very useful for finding things in a working repository.
 
 ; Annotated Tag Objects
 : This type of tag is a repository object, not just a local reference.  This type of tag is used to mark release points in the repository.  The tag always has an comment which describes what the tag is for.
@@ -41,17 +41,17 @@ in very specific ways.
 === Tags are Official ===
 We are very specific about how we use branches and tags.  In ''git'', a branch can be more fluid than in other source management systems.  They can be merged, renamed, and can even disappear.  We use branches to categorize and track work but we do not depend on them for release management.
 
-On the other hand, tags point to a unique and exact history or chain of commits that make up the state of the source tree regardless of what the branch it is on is currently called or how that history got assembled.  In the simple case, the tag can and does point to a single chain all the way back to the beginning of development.
+On the other hand, tags point to a unique and exact history or chain of commits that make up the state of the source tree regardless of what the branch it is on, what it is currently called, or how that history got assembled.  In the simple case, the tag can and does point to a single chain all the way back to the beginning of development.
 
 === Official Branches ===
 We manage three types of branches in the official repository.
 ==== Stable Releases ====
 All official, stable releases are located on the '''master''' branch.
-Each release point is tagged with a signed tag that names the release
+Each release point is tagged with a signed tag that names the release.
 
 A release tag is named as '''Vmajor.minor.patch''' where '''major''' is a
 monotonically increasing number that is incremented whenever the new release
-significantly changes the functionality in the server.  The '''minor'' number
+significantly changes the functionality in the server.  The '''minor''' number
 is incremented for all other releases.
 It is reset to 0 (zero) whenever the '''major''' number is incremented.
 For example, the tag '''V2.0.0''' marks the next major change and release after '''V1.5.0'''.
@@ -70,7 +70,7 @@ See below for the tagging conventions used on the '''next''' branch.
 ==== Support Branches ====
 Support branches will be created to maintain a separate stream of support changes.
 The branch is taken from the '''master''' branch at the release tag.
-This makes the release tag from '''master''', i.e. '''V2.0.0'' the first
+This makes the release tag from '''master''', i.e. '''V2.0.0''' the first
 tagged release on the support branch.
 Each subsequent bugfix release on this branch increments the '''patch'''
 number.
@@ -95,7 +95,7 @@ All new development starts in the '''next''' branch.
 The release manager is responsible for merging pull requests from the
 developer community and publishing updates into the '''next'''.
 
-The release manager may designate another developer to review and aggregate
+The release manager may designate other developers to review and aggregate
 commits.
 This is a quality control and workload leveling  measure common in active
 and growing Open Source projects and NFS Ganesha has reached that point.
@@ -105,7 +105,7 @@ workflow on the Linux kernel workflow (because it works).
 The '''next''' branch is periodically updated so that developers can rebase
 their work close to the the next merge point.  The next section describes
 how that cycle is managed.
-  
+
 == New Feature Development ==
 This is (or can be) a place of both planned and unplanned chaos.
 The goal of this part of the cycle is to get working new code in so it
@@ -157,11 +157,12 @@ The details:
 ** The testers (company QA groups) pull the branch and test it with their pre-agreed tests and publish the results to the mailing list and wiki.
 ** Test failures are triaged and assigned to developers for fixing.
 ** Unless there is serious breakage, the release candidate is passed.  Serious regressions/bugs are the first priority for the next candidate round.
-* Once the testing and triage is complete, the update is pushed to '''next'''.
-** The tag is now named '''pre-2.0-RCxx where xx starts with 0 (zero).
+* Once the testing,triage is complete and agreed, the update is pushed to '''next'''.
+** The tag is now named '''pre-2.0-RCxx''' where xx starts with 0 (zero).
 ** The announcement process is the same except that test and triage status is added to the summary.
 
-This process continues until the the subsystem maintainers and the testers agree that the release is stable.  The decision is base on the reality that perfection should not be the enemy of works-well.
+This process continues until the the subsystem maintainers and the testers agree that the release is stable.  The decision is based on the reality that perfection should not be the enemy of works-well.
+It is also better to push a candidate with regressions so that developers have a stable base to use for developing the fix on than to hold the candidate while someone tries to fix things.
 
 == Finalizing the Release ==
 The end of the release candidate cycle triggers the work required to publish a release.
@@ -173,14 +174,14 @@ Github provides an issue tracker as part of its web presence.  We will use it as
 
 * It will not be used during the new development cycle.  The mailing list, concall and other means and documents are better suited for that activity.
 * It will be used during the release candidate cycle to track testing.  All issues must be resolved, either with a fix or by explicit deferral before finalizing the release.
-* It will be used to track issues with anything on the '''master''' branch, i.e. official, supported releases.  The issue is updated at each stage including which branches get the fix.  This includes all relevant active branches.
+* It will be used to track issues with anything on the '''master''' branch or actively supported stable branches, i.e. official, supported releases.  The issue is updated at each stage including which branches get the fix.  This includes all relevant active branches.
 
 Where companies are maintaining their own issue trackers for products that include NFS Ganesha, it is strongly recommended that they:
 
 * Open an issue on the Github issue tracker.  The person who can best produce the fix would likely not work at that company or might have a valuable insight that can help the person at that company who is assigned the issue.
 * Consult the NFS Ganesha issue tracker when they get issue reports from their customers.  Often, someone else has already found and fixed the problem.
 * Set up a reference or comment in their internal company tracker to the related issue(s) on the NFS Ganesha tracker.
-* Use the commit ids (SHA1) from the official tree instead of the commit ids fromm a local ''git'' or other source manager.  Remember, these SHA1s can change when they are merged.  See [[#Bugfix Workflow]] for how to manage bugfix merges.
+* Use the commit ids (SHA1) from the official tree instead of the commit ids from a local ''git'' or other source manager.  Remember, these SHA1s can change when they are merged.  See [[#Bugfix Workflow]] for how to manage bugfix merges.
 == Mixing Support and Development ==
 We all know the fate and lot of developers.  we will not go into the angst and whatnot of our existence here.  What we do need to cover is how bugs get fixed where there is active development, release support, and stable branch maintenance involved.
 
