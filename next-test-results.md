@@ -9,7 +9,7 @@ https://github.com/lieb/nfs-ganesha/tree/next
 | VFS (panas) |  |           |       |  16fdac9d23f3317a6 |
 | 9P (CEA)    |  |            |       |  16fdac9d23f3317a6 |
 | XFS (panas) |  |            |       |  16fdac9d23f3317a6 |
-| PNFS (panas |  |            |       |  16fdac9d23f3317a6 |
+| PNFS (panas)|  |            |       |  16fdac9d23f3317a6 |
 | LUSTRE (CEA)|  |            |       |  16fdac9d23f3317a6 |
 
 ## cthon04 NFSv3 test results
