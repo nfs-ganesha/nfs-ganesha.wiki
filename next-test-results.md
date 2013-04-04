@@ -4,12 +4,13 @@ https://github.com/lieb/nfs-ganesha/tree/next
 
 | FSAL        | OS Config | Pass    | Fail  | Top sha1 |
 | ----------- |--------:|------:| -----:| ---------------------:|
-| GPFS        | rhel63 | ?           | ?  |  16fdac9d23f3317a6 |
-| VFS         |  |           |       |  16fdac9d23f3317a6 |
-| PROXY       |  |            |       |  16fdac9d23f3317a6 |
-| XFS         |  |            |       |  16fdac9d23f3317a6 |
-| CEPH        |  |            |       |  16fdac9d23f3317a6 |
-| LUSTRE      |  |            |       |  16fdac9d23f3317a6 |
+| GPFS (ibm)  | rhel63 | ?           | ?  |  16fdac9d23f3317a6 |
+| VFS (ibm)   |  |           |       |  16fdac9d23f3317a6 |
+| VFS (panas) |  |           |       |  16fdac9d23f3317a6 |
+| 9P (CEA)    |  |            |       |  16fdac9d23f3317a6 |
+| XFS (panas) |  |            |       |  16fdac9d23f3317a6 |
+| PNFS (panas |  |            |       |  16fdac9d23f3317a6 |
+| LUSTRE (CEA)|  |            |       |  16fdac9d23f3317a6 |
 
 ## cthon04 NFSv3 test results
 
