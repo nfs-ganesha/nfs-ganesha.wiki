@@ -38,9 +38,9 @@ clients: centos5 32 bit, centos6.4 64 bit
 
 ## Pynfs test results
 
-| FSAL        | OS Config |Asked (of 643)| Pass  | Fail  | Skipped | Date |
-| ----------- |--------:|-------------:| -----:| -----:| -------:| ---------------------:|
-| GPFS        | rhel63 | 565           | 492   | 63    | 8       |  |
+| FSAL        | OS Config |Asked (of 643)| Pass  | Fail  | Warning| Skipped | Date |
+| ----------- |--------:|-------------:| -----:| -----:| -----:| -------:| ---------------------:|
+| GPFS        | rhel63 | 565           | 504   | 55    | 2    | 8       | 4/17/2013 |
 | VFS         |  | 565           |       |       |         |  |
 | PROXY       |  | 565           |       |       |         |  |
 | XFS         |  | 565           |       |       |         |  |
