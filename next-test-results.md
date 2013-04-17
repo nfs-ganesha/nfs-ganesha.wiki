@@ -1,6 +1,7 @@
-https://github.com/lieb/nfs-ganesha/tree/next
+https://github.com/nfs-ganesha/nfs-ganesha/tree/next
+
 ## Sigmund test results
-clients:
+clients: centos5 32 bit, centos6.4 64 bit
 
 | FSAL        | OS Config | Pass    | Fail  | date |
 | ----------- |--------:|------:| -----:| ---------------------:|
