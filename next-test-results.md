@@ -29,12 +29,13 @@ clients: centos5 32 bit, centos6.4 64 bit
 
 | FSAL        | Server Config | NFSv3 Pass    |NFSv3 Fail  | NFSv4 Pass  | NFSv4 Fail | Date |
 | ----------- |--------:|-------------:| -----:| -----:| -------:| ---------:| ---------------------:|
-| GPFS        | rhel63  | b,g,s,l      |        | b,g,s,l        |           | 4/17/2013 |
-| VFS         |  |            |       |       |         |  |
-| PROXY       |  |            |       |       |         |  |
-| XFS         |  |            |       |       |         |  |
-| CEPH        |   |           |       |       |         |  |
-| LUSTRE      |   |           |       |       |         |  |
+| GPFS (ibm)        | rhel63  | b,g,s,l      |        | b,g,s,l        |           | 4/17/2013 |
+| VFS (ibm)        |  |            |       |       |         |  |
+| VFS (panas)        |  |            |       |       |         |  |
+| 9P (CEA)          |  |             |       |       |         | |
+| XFS (panas) |  |            |       |   |      | |
+| PNFS (panas)|  |            |       |   |      | |
+| LUSTRE (CEA)|  |            |       |   |      | |
 
 ## Pynfs test results
 
