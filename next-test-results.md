@@ -39,12 +39,8 @@ clients: centos5 32 bit, centos6.4 64 bit
 
 ## dNFS test results
 
-| FSAL        | Server Config | Pass    | Date |
+| FSAL        | Server Config | Result    | Date |
 | ----------- |--------:|------:| ---------------------:|
 | GPFS (ibm)      |rhel63  | pass           | 4/17/2013 |
-| VFS (ibm)        |  |  pass          | 4/17/2013 |
-| VFS (panas)      |  |                |          |  
-| 9P (CEA)          |  |             |       |      
-| XFS (panas) |  |            |       |   
-| PNFS (panas)|  |            |       |   
-| LUSTRE (CEA)|  |            |       |   
+| VFS (ibm)        |  |       pass          | 4/17/2013 |
+  
