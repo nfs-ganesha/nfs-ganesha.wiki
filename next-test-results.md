@@ -3,7 +3,7 @@ https://github.com/nfs-ganesha/nfs-ganesha/tree/next
 ## Sigmund test results
 clients: centos5 32 bit, centos6.4 64 bit
 
-| FSAL        | OS Config | Pass    | Fail  | Date |
+| FSAL        | Server Config | Pass    | Fail  | Date |
 | ----------- |--------:|------:| -----:| ---------------------:|
 | GPFS (ibm)  | rhel63 | ?           | ?  |   |
 | VFS (ibm)   |  |           |       |   |
@@ -15,7 +15,7 @@ clients: centos5 32 bit, centos6.4 64 bit
 
 ## Regression test results
 
-| FSAL        | OS Config | Pass    | Fail  | Date |
+| FSAL        | Server Config | Pass    | Fail  | Date |
 | ----------- |--------:|------:| -----:| ---------------------:|
 | GPFS (ibm)  | rhel63 | ?           | ?  |   |
 | VFS (ibm)   |  |           |       |   |
@@ -27,7 +27,7 @@ clients: centos5 32 bit, centos6.4 64 bit
 
 ## cthon04 NFSv3 test results
 
-| FSAL        |OS Config | NFSv3 Pass    |NFSv3 Fail  | NFSv4 Pass  | NFSv4 Fail | Date |
+| FSAL        | Server Config | NFSv3 Pass    |NFSv3 Fail  | NFSv4 Pass  | NFSv4 Fail | Date |
 | ----------- |--------:|-------------:| -----:| -----:| -------:| ---------:| ---------------------:|
 | GPFS        | rhel63  | b,g,s,l      |        | b,g,s,l        |           | 4/17/2013 |
 | VFS         |  |            |       |       |         |  |
@@ -38,7 +38,7 @@ clients: centos5 32 bit, centos6.4 64 bit
 
 ## Pynfs test results
 
-| FSAL        | OS Config |Asked (of 643)| Pass  | Fail  | Warning| Skipped | Date |
+| FSAL        | Server Config |Asked (of 643)| Pass  | Fail  | Warning| Skipped | Date |
 | ----------- |--------:|-------------:| -----:| -----:| -----:| -------:| ---------------------:|
 | GPFS        | rhel63 | 565           | 504   | 55    | 2    | 8       | 4/17/2013 |
 | VFS         |  | 565           |       |       |         |  |
@@ -49,7 +49,7 @@ clients: centos5 32 bit, centos6.4 64 bit
 
 ## dNFS test results
 
-| FSAL        |OS Config | Pass    | Date |
+| FSAL        | Server Config | Pass    | Date |
 | ----------- |--------:|------:| ---------------------:|
 | GPFS        |rhel63  | ?           |  |
 | VFS         |  |            |  |
