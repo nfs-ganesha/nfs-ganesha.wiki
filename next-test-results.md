@@ -29,7 +29,7 @@ clients: centos5 32 bit, centos6.4 64 bit
 
 | FSAL        | Server Config |Asked (of 643)| Pass  | Fail  | Warning| Skipped | Date |
 | ----------- |--------:|-------------:| -----:| -----:| -----:| -------:| ---------------------:|
-| GPFS        | rhel63 | 565           | 504   | 55    | 2    | 8       | 4/17/2013 |
+| GPFS (ibm)  | rhel63 | 565           | 504   | 55    | 2    | 8       | 4/17/2013 |
 | VFS (ibm)        |  |            |       |       |         |  |
 | VFS (panas)        |  |            |       |       |         |  |
 | 9P (CEA)          |  |             |       |       |         | |
