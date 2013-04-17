@@ -1,4 +1,16 @@
 https://github.com/lieb/nfs-ganesha/tree/next
+## Sigmund test results
+clients:
+
+| FSAL        | OS Config | Pass    | Fail  | date |
+| ----------- |--------:|------:| -----:| ---------------------:|
+| GPFS (ibm)  | rhel63 | ?           | ?  |   |
+| VFS (ibm)   |  |           |       |   |
+| VFS (panas) |  |           |       |   |
+| 9P (CEA)    |  |            |       |   |
+| XFS (panas) |  |            |       |   |
+| PNFS (panas)|  |            |       |   |
+| LUSTRE (CEA)|  |            |       |   |
 
 ## Regression test results
 
