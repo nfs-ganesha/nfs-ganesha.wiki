@@ -13,18 +13,6 @@ clients: centos5 32 bit, centos6.4 64 bit
 | PNFS (panas)|  |            |       |   |
 | LUSTRE (CEA)|  |            |       |   |
 
-## Regression test results
-
-| FSAL        | Server Config | Pass    | Fail  | Date |
-| ----------- |--------:|------:| -----:| ---------------------:|
-| GPFS (ibm)  | rhel63 | ?           | ?  |   |
-| VFS (ibm)   |  |           |       |   |
-| VFS (panas) |  |           |       |   |
-| 9P (CEA)    |  |            |       |   |
-| XFS (panas) |  |            |       |   |
-| PNFS (panas)|  |            |       |   |
-| LUSTRE (CEA)|  |            |       |   |
-
 ## cthon04 NFSv3 test results
 
 | FSAL        | Server Config | NFSv3 Pass    |NFSv3 Fail  | NFSv4 Pass  | NFSv4 Fail | Date |
@@ -42,19 +30,21 @@ clients: centos5 32 bit, centos6.4 64 bit
 | FSAL        | Server Config |Asked (of 643)| Pass  | Fail  | Warning| Skipped | Date |
 | ----------- |--------:|-------------:| -----:| -----:| -----:| -------:| ---------------------:|
 | GPFS        | rhel63 | 565           | 504   | 55    | 2    | 8       | 4/17/2013 |
-| VFS         |  | 565           |       |       |         |  |
-| PROXY       |  | 565           |       |       |         |  |
-| XFS         |  | 565           |       |       |         |  |
-| CEPH        |  | 565           |       |       |         |  |
-| LUSTRE      |   |565           |       |       |         |  |
+| VFS (ibm)        |  |            |       |       |         |  |
+| VFS (panas)        |  |            |       |       |         |  |
+| 9P (CEA)          |  |             |       |       |         | |
+| XFS (panas) |  |            |       |   |      | |
+| PNFS (panas)|  |            |       |   |      | |
+| LUSTRE (CEA)|  |            |       |   |      | |
 
 ## dNFS test results
 
 | FSAL        | Server Config | Pass    | Date |
 | ----------- |--------:|------:| ---------------------:|
-| GPFS        |rhel63  | ?           |  |
-| VFS         |  |            |  |
-| PROXY       |  |            |  |
-| XFS         |  |            |  |
-| CEPH        |   |           |  |
-| LUSTRE      |   |           |  |
+| GPFS (ibm)      |rhel63  | pass           | 4/17/2013 |
+| VFS (ibm)        |  |  pass          | 4/17/2013 |
+| VFS (panas)      |  |                |          |  
+| 9P (CEA)          |  |             |       |      
+| XFS (panas) |  |            |       |   
+| PNFS (panas)|  |            |       |   
+| LUSTRE (CEA)|  |            |       |   
