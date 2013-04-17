@@ -42,5 +42,5 @@ clients: centos5 32 bit, centos6.4 64 bit
 | FSAL        | Server Config | Result    | Date |
 | ----------- |--------:|------:| ---------------------:|
 | GPFS (ibm)      |rhel63  | pass           | 4/17/2013 |
-| VFS (ibm)        |  |       pass          | 4/17/2013 |
+| VFS (ibm)        |rhel63  |       pass          | 4/17/2013 |
   
