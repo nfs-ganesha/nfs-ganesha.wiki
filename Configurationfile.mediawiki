@@ -1,0 +1,2 @@
+= The Configuration File =
+NFS Ganesha reads a configuration file at startup which contains all the parameters to be used at runtime.
