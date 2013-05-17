@@ -1,0 +1,6 @@
+= The DBUS Interface =
+Prior to V2.0, NFS Ganesha used both SNMP and a simple TCP socket interface to export statistics.  There was no control interface other than a few UNIX legacy signals that would trigger events like a re-reading of the configuration file.  Although UNIX signals remain for some backwards compatibility, both of these management and statistics interfaces have been replaced by a DBUS server.
+
+DBUS is a system local IPC mechanism for system management and peer-to-peer application communication.  This page documents the NFS Ganesha DBUS service.  For the details and documentation for DBUS itself, see the [http://www.freedesktop.org/wiki/Software/dbus DBUS Project] site.
+
+A DBUS service is a ''path'' that contains a set of ''interfaces'', each of which has one or more ''methods''.  We have the following implemented in NFS Ganesha.
