@@ -1,9 +1,26 @@
 = Version 2.0 =
-Version 2.0 is the current development release.
+Version 2.0 is the current development release.  This effort has been almost a year of significant development in a number of areas.
+== Release Notes (preliminary) ==
+This goal of this release has been to meet the requirements of a production level server suitable for inclusion in commercial products.  To that end, the following features have been receiving the most attention in this development cycle.
 
-=== Deprecated features ===
+=== New Features ===
+* Multiple, simultaneous backend filesystem drivers, aka FSALs, as loadable modules
+* NFSv4.1 support with object and/or file layout pNFS support for clustered or distributed filesystem backends.
+* A DBUS based admin interface for control, statistics, monitoring
+* Full 9P protocol support
+* Bi-directional RPC support utilizing the new TIRPC library.
+* Significant work to improve scaling and performance.
+
+
+=== Deprecated Features ===
 This list contains formerly available features that were removed due to lack of use
-* NFSv2 support
+* NFSv2 support except properly responding to mount/unmount requests from older Linux kernels.
 * FSAL_SNMP (which made it possible to browse SNMP data as a "FS tree")
-* (others... To be completed)
+* The statistics exporter socket which has been replaced by the new DBUS interface.
 
+== Documentation ==
+The server uses file system "backend", called the File System Abstraction Layer (FSAL) to manage the low level details of the filesystems NFS Ganesha exports.  These backends are modules that are loaded at startup based on configuration file parameters.  Backend (FSAL) documentation is located in [[FSALSupport | FSAL Support]].
+
+The statistics export via SNMP or a telnet port has been replaced by a DBUS interface.  This will integrate it better with current and future Linux server environments.  See the [[DBUSinterface | DBUS Interface]] for details.
+
+With all these new features comes lots of new or changed configuration options.  See the [[ConfigurationFile | Configuration File]] for details.
