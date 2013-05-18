@@ -174,16 +174,18 @@ NFSv4.1 (pNFS) delegates I/O to transactions directly between the client and the
 
 This is the layout statistics sub-structure for each of the layout operations above.
 {|
-| Name
+! Name
 ! Type
 ! Details
 |-
 | total
 | uint64_t
 | Total layout operations
+|-
 | errors
 | uint64_t
 | cumulative number of layout errors
+|-
 | delays
 | uint64_t
 | cumulative delay time in nanoseconds
@@ -318,7 +320,7 @@ The '''ShowExports''' method takes no input arguments but does return the follow
 |}
 
 ;NOTE
-: The interface does not have a '''status''' or '''error'' field.  This is an oversight but there are really only two replies possible.  It will always return '''time''' but it can return an empty ''exports''' array which indicates that there are no exports defined in the server.
+: The interface does not have a '''status''' or '''error''' field.  This is an oversight but there are really only two replies possible.  It will always return '''time''' but it can return an empty '''exports''' array which indicates that there are no exports defined in the server.
 
 The export table is an array of structs, each of which describes the statistics state
 of the export.  There is one row per export of the following form:
