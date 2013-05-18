@@ -3,4 +3,405 @@ Prior to V2.0, NFS Ganesha used both SNMP and a simple TCP socket interface to e
 
 DBUS is a system local IPC mechanism for system management and peer-to-peer application communication.  This page documents the NFS Ganesha DBUS service.  For the details and documentation for DBUS itself, see the [http://www.freedesktop.org/wiki/Software/dbus DBUS Project] site.
 
-A DBUS service is a ''path'' that contains a set of ''interfaces'', each of which has one or more ''methods''.  We have the following implemented in NFS Ganesha.
+;NOTE
+: The ''d-feet'' tool is a very useful GUI based DBUS messaging debugger/tool.  Using it in conjunction with the documentation below makes all this much more understandable.  It is available as a package on most Linux distributions.
+
+A DBUS service is a ''bus name'' that contains a set of ''object paths''.  Each ''object path'' contains a set of ''interfaces'', each of which has one or more ''methods''.  We have the following implemented in NFS Ganesha.
+
+== Interfaces and Methods ==
+DBUS IPC is a bi-directional exchange of messages between the client and an ''interface'' on a particular ''object path'' in the service.
+
+The DBUS specification defines a set of reserved common ''interfaces'' that clients can expect from a service.  Two of these reserved interfaces are used in NFS Ganesha:
+
+;org.freedesktop.DBus.Introspectable
+: This interface has one method ''Introspect'' which returns an xml data string that describes all of the other interfaces and their methods for the particular ''object path''.  Every ''object path'' in NFS Ganesha's server provides this interface.
+
+;org.freedesktop.DBus.Properties
+: This interface is for setting and retrieving key/value pairs of properties.  NFS Ganesha currently does not supply this interface yet.  When it does, it will be used for setting configuration parameters in the running server such as log component levels.
+
+''Methods'' take one or more structured arguments and return a structured reply.  Although the DBUS specification does not specify anything for either arguments or reply contents, the NFS Ganesha implementation does structure the reply.  Every reply contains a minimum of two items.
+
+{|
+! Name
+! Type
+! Details
+|-
+| status
+| boolean
+| true if method/command succeeded, false otherwise
+|-
+| error
+| string
+| OK if status == true, a people readable error message otherwise
+|-
+| time
+| struct
+| The timestamp of the data in <code>struct timespec</code> format. (optional)
+|-
+| ...
+| stuct or array
+| data payload (optional)
+|}
+
+Only the '''status''' and '''error''' fields are mandatory.  The client is expected to use '''status''' for error checking and '''error''' for user display in GUI things like status bars.
+
+The '''time''' reply is in nanosecond resolution.  See below for how this is used for statistics calculations.  It is optional but always present for statistics reporting.
+
+;NOTE
+: The introspect does not show a name for fields below the first level.  It is a limitation in the DBUS spec.  Client programs would be able to decode the "shape" of the row from the introspect and from the DBUS message parsing but DBUS provides no further help.  The client application developer is forced to consult here, and as the final authority, the server code itself.
+
+== NFS Ganesha Services ==
+NFS Ganesha owns the '''org.ganesha.nfsd''' bus name.  Any client application or system control service connects to this bus name to access the server.
+
+The functions within the DBUS service are implemented as separate ''object paths'' dedicated to a specific subsystem of the server.  Version 2.0 supports the following paths:
+
+;/org/ganesha/nfsd/ClientMgr
+: This is used for managing and reporting statistics for clients.
+
+;/org/ganesha/nfsd/ExportMgr
+: This is used for managing and reporting statistics for file system exports.
+
+;/org/ganesha/nfsd/admin
+: This is used to administer the server itself.
+
+There is also a '''/org/ganesha/nfsd/CBSIM''' path but was only used for debugging and is not present in a production environment.  Its interfaces are also subject to change (including removal) and are not supported.
+
+=== I/O Statistics ===
+I/O statistics are reported below by client and by export use the same structures in their reply.  There are two structures, one for I/O through the server and a second for NFSv4.1 layouts.
+
+==== Basic Server I/O ====
+The following structures report I/O statistics.  This applies to all protocols.  In the NFSv4.1 case, these transfers are for reads and writes performed by the medadata server itself.  The first table describes the reply for each statistics report separated out as '''read''' and '''write''' counts.  The second table describes the statistics details for each type.
+
+{|
+! Name
+! Type
+! Details
+|-
+| status
+| boolean
+| true if there are statistics, false if there is no activity
+|-
+| error
+| string
+| "OK" or "No activity..."
+|-
+| time
+| struct
+| Timestamp in nanoseconds when sampled (now)
+|-
+| read
+| struct
+| I/O struct described below
+|-
+| write
+| struct
+| I/O struct described below
+|}
+
+This is the I/O structure.
+
+{|
+! Name
+! Type
+! Details
+|-
+| requested
+| uint64_t
+| bytes requested
+|-
+| transferred
+| uint64_t
+| actually tranferred
+|-
+| total
+| uint64_t
+| Total number of operations
+|-
+| errors
+| uint64_t
+| Number of operations that reported errors
+|-
+| latency
+| uint64_t
+| cumulative time consumed by operation in nanoseconds
+|-
+| queue wait
+| uint64_t
+| cumulative time spent in the rpc wait queue
+|}
+
+==== pNFS Operations ====
+NFSv4.1 (pNFS) delegates I/O to transactions directly between the client and the data server or OSD.  The following structure is used to report those statistics.
+
+{|
+! Name
+! Type
+! Details
+|-
+| status
+| boolean
+| true if there are statistics, false if there is no activity
+|-
+| error
+| string
+| "OK" or "No activity..."
+|-
+| time
+| struct
+| Timestamp in nanoseconds when sampled (now)
+|-
+| getdevinfo
+| struct
+| get device info operations
+|-
+| layout_get
+| struct
+| layout get operations
+|-
+| layout_commit
+| struct
+| layout commit operations
+|-
+| layout_return
+| struct
+| layout return operations
+|-
+| layout_recall
+| struct
+| layout recalls by the server
+|-
+|}
+
+This is the layout statistics sub-structure for each of the layout operations above.
+{|
+| Name
+! Type
+! Details
+|-
+| total
+| uint64_t
+| Total layout operations
+| errors
+| uint64_t
+| cumulative number of layout errors
+| delays
+| uint64_t
+| cumulative delay time in nanoseconds
+|}
+
+==== Statistics Calculations ====
+The statistics are accumulated and reported in a way that places a minimum of overhead on the server because each of these counters is in the main code path of every operation of the server.  All counters and timers are cumulative from the start time of the server and use the atomic operations so that any individual counter is thread safe.  However, this does not guarantee that all the counters in a set are guaranteed to be atomic relative to each other.  This is not really an issue however because a single increment or added time one way or another is a minor error when calculating rates.
+
+All the counters are cumulative from the start of the server. All the counters are also unsigned 64 bit integers, including the count of nanoseconds.  Internal times are an unsigned 64 bit count of nanoseconds since server start which should be more than enough given that 65 bits of nanosecond precision will not be needed for at least 584 years.  Every DBUS reply also contains a timestamp of nanosecond resolution.  Rates are calculated by subtracting and old count from the new count and dividing the result by the interval caculated as the difference between the old timestamp and the new one followed by the usual normalization math to calculate ops/bytes per (second, minute, day, century).
+
+The '''last time''' value is significantly different from the '''time''' value in statistics reply.  It is just a timestamp recorded by the server whenever a particular counter set is updated.  Its primary use is to simply record the last time when the server executed an operation of that type for either a particular client on a particular export.
+
+=== /org/ganesha/nfsd/ClientMgr ===
+The client manager is responsible for the client list in the server.  Clients are referenced by IP address.  IPv4 and IPv6 addresses are managed separately even in the case where a client may be accessing the server by both protocols.  NFS Ganesha really has no way of distinguishing the two anyway and system administrators would probably want to know the nature of traffic in each protocol version.  However, it would be an exercise left to the administrator to match up the addresses.
+
+The client manager has an introspectable interface that is generated for all its interfaces and methods.
+
+==== org.ganesha.nfsd.clientmgr ====
+This interface is used to manage clients.  It currently has three methods.
+
+;AddClient
+: This method takes an IP address as a formatted string and adds it to the client manager.  The address can either be an IPv4 formatted address or an IPv6 formatted address.  Each address is treated individually so that clients that use both protocols are treated separately.  The reply has two fields, the '''status''' and '''error''' fields described above.
+
+;RemoveClient
+: This method takes an IP address as a formatted string and removed that entry from the client manager.  Its reply also has the '''status''' and '''error''' fields.  One side effect of this method is that all storage for statistics for this client are freed.  Should the entry be re-created, all the counters will start at 0 (zero).
+
+;ShowClients
+: This method returns an array of structures which describes that statistics state for each client known to the server.  The reply is of the following form:
+
+{|
+! Name
+! Type
+! Details
+|-
+| time
+| struct
+| The timestamp of the data in <code>struct timespec</code> format. (optional)
+|-
+| clients
+| array
+| Array of client flags. See the clients table below
+|}
+
+The clents table is an array of structs where each row describes the statistics state of a client.
+
+{|
+! Name
+! Type
+! Details
+|-
+| client
+| string
+| The IP address of the client as it is known by the client manager
+|-
+| nfsv3
+| boolean
+| true if there has been any NFSv3 activity
+|-
+| mnt
+| boolean
+| true if there has been any MNTv3 activity
+|-
+| nlm4
+| boolean
+| true if there has been any NLMv4 activity
+|-
+| rquota
+| boolean
+| true if there has been any RQUOTA activity
+|-
+| nfsv40
+| boolean
+| true if there has been any NFSv4.0 activity
+|-
+| nfsv41
+| boolean
+| true if there has been any NFSv4.1 activity
+|-
+| 9P
+| boolean
+| true if there has been any 9P activity
+|-
+| last time
+| struct
+| The timestamp of the last data update in <code>struct timespec</code> format.
+|}
+
+There are two timestamps in this reply, see below for the meanings of '''time''' and '''last time'''.
+
+==== org.ganesha.nfsd.clientstats ====
+There are currently four methods defined.  Statistics for the 9P protocol have not been defined yet.
+
+Each method takes a single string '''ipaddr''' argument.  This is the '''ipaddr''' field returned in the array returned by the '''ShowClients''' method above.
+
+Each statistics method returns its own relevant data
+
+===== GetNFSv3IO =====
+This method reports I/O statistics for the NFSv3 protocol per client.  Total operations counts are accumulated but only I/O statistics are reported at this time.  See the I/O operations structure above for details.
+
+===== GetNFSv40IO =====
+This method reports I/O statistics for the NFSv4.0 protocol per client.  Its reply format and semantics is identical to the NFSv3 reply.
+
+===== GetNFSv41IO =====
+This method reports I/O statistics for the NFSv4.1 protocol per client.  Although its format is identical to the other protocols, its semantics are significantly different.  These counts are for I/O done by the meta-data server not a rollup of statistics for dataservers or OSDs.  Those statistics must be obtained directly from the the dataserver and summed for full server throughput calculations.
+
+===== GetNFSv41Layouts =====
+This method reports pNFS specific operations per client.  These counters represent meta-data server operations and as such should equal the sum of the operations reported by the data servers for that client.
+
+=== /org/ganesha/nfsd/ExportMgr ===
+The export manager is responsible for the exports list in the server.  The exports list
+is generated from the '''export''' blocks defined in the configuration file.
+
+The export manager has an introspectable interface that is generated for all its interfaces and methods.
+
+==== org.ganesha.nfsd.exportmgr ====
+This interface is used to manage exports.  It currently only has one method, '''ShowExports''' although more are coming.
+
+The '''ShowExports''' method takes no input arguments but does return the following:
+
+{|
+! Name
+! Type
+! Details
+|-
+| time
+| struct
+| The timestamp of the data in <code>struct timespec</code> format. (optional)
+|-
+| exports
+| array
+| Array of export flags. See the exports table below
+|}
+
+;NOTE
+: The interface does not have a '''status''' or '''error'' field.  This is an oversight but there are really only two replies possible.  It will always return '''time''' but it can return an empty ''exports''' array which indicates that there are no exports defined in the server.
+
+The export table is an array of structs, each of which describes the statistics state
+of the export.  There is one row per export of the following form:
+
+{|
+! Name
+! Type
+! Details
+|-
+| export id
+| int32
+| The export id defined in the configuration file
+|-
+| path
+| string
+| the exported path root
+|-
+| nfsv3
+| boolean
+| true if there has been any NFSv3 activity
+|-
+| mnt
+| boolean
+| true if there has been any MNTv3 activity
+|-
+| nlm4
+| boolean
+| true if there has been any NLMv4 activity
+|-
+| rquota
+| boolean
+| true if there has been any RQUOTA activity
+|-
+| nfsv40
+| boolean
+| true if there has been any NFSv4.0 activity
+|-
+| nfsv41
+| boolean
+| true if there has been any NFSv4.1 activity
+|-
+| 9P
+| boolean
+| true if there has been any 9P activity
+|-
+| last time
+| struct
+| The timestamp of the last data update in <code>struct timespec</code> format.
+|}
+
+There are two timestamps here.  The '''time''' field for the message is the current "now" time of the reply.  The '''last time''' is the the timestamp of the last statistics update. If, for example, the last time there was any activity on this particular export was yesterday, '''time''' would be one day later than '''last time'''.
+
+The booleans are used to select relevant statistics.  Each boolean is associated with a method described below.  If the boolean is false, its associated statistics method will return an "Export does not have any <protocol name> activity" error.  The client developer should first call the '''ShowExports''' method and then use the results to only call statistics methods that actually have something to report.
+
+==== org.ganesha.nfsd.exportstats ====
+There are currently four methods defined.  Statistics for the 9P protocol have not been defined yet.
+
+Each method takes a single 32 bit integer '''export id''' argument.  This is the '''export id''' field returned in the array returned by the '''ShowExports''' method above.
+
+Each statistics method returns its own relevant data
+
+===== GetNFSv3IO =====
+This method reports I/O statistics for the NFSv3 protocol per export.  Total operations counts are accumulated but only I/O statistics are reported at this time.  See the I/O operations structure above for details.
+
+===== GetNFSv40IO =====
+This method reports I/O statistics for the NFSv4.0 protocol per export.  Its reply format and semantics is identical to the NFSv3 reply.
+
+===== GetNFSv41IO =====
+This method reports I/O statistics for the NFSv4.1 protocol per export.  Although its format is identical to the other protocols, its semantics are significantly different.  These counts are for I/O done by the meta-data server not a rollup of statistics for dataservers or OSDs.  Those statistics must be obtained directly from the the dataserver and summed for full server throughput calculations.
+
+===== GetNFSv41Layouts =====
+This method reports pNFS specific operations per export.  These counters represent meta-data server operations and as such, the sum of the counters for all pNFS exports should equal the sum of the operations reported by the data servers for those exports.
+
+
+
+=== /org/ganesha/nfsd/admin ===
+This is the ''object path'' for server administration.  The '''org.ganesha.nfsd.admin''' interface is the only interface currently defined.  Only one of its methods follows the convention described above.
+
+;grace
+: This method takes no arguments. Calling this method (re)starts the GRACE period in the server.  This is used to manage server clusters.  It returns the usual '''status''' and '''error''' reply.
+
+;reload
+: This method which (currently) takes no arguments and returns no reply reloads the server configuration.  This is equivalent to sending the server a SIGHUP signal.
+
+;shutdown
+: This method which (currently) takes no arguments and returns no reply shuts down the server.  This is an orderly shutdown that releases all resources including backend fileserver state.
