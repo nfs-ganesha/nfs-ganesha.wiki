@@ -397,13 +397,13 @@ This method reports pNFS specific operations per export.  These counters represe
 
 
 === /org/ganesha/nfsd/admin ===
-This is the ''object path'' for server administration.  The '''org.ganesha.nfsd.admin''' interface is the only interface currently defined.  Only one of its methods follows the convention described above.
+This is the ''object path'' for server administration.  The '''org.ganesha.nfsd.admin''' interface is the only interface currently defined.  All these methods return the usual '''status''' and '''error''' reply.
 
 ;grace
-: This method takes no arguments. Calling this method (re)starts the GRACE period in the server.  This is used to manage server clusters.  It returns the usual '''status''' and '''error''' reply.
+: This method takes a single IP address as its argument. Calling this method (re)starts the GRACE period in the server for state and locks for the named IP address.  This is used to manage server clusters.
 
 ;reload
-: This method which (currently) takes no arguments and returns no reply reloads the server configuration.  This is equivalent to sending the server a SIGHUP signal.
+: This method (currently) takes no arguments.  This is equivalent to sending the server a SIGHUP signal.
 
 ;shutdown
-: This method which (currently) takes no arguments and returns no reply shuts down the server.  This is an orderly shutdown that releases all resources including backend fileserver state.
+: This method (currently) takes no arguments.  This is an orderly shutdown that releases all resources including backend fileserver state.
