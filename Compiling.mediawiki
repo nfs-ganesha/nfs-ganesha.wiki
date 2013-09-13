@@ -8,6 +8,12 @@ On a red-hat based linux distribution, this should be enough for most of it:
  # More nfs-ganesha specific
  yum install libgssglue-devel openssl-devel nfs-utils-lib-devel
 
+If you run into cmake problems get the source and compile it on your system:
+ $ sudo yum install cmake flex bison
+ $ wget http://www.cmake.org/files/v2.8/cmake-2.8.10.2.tar.gz
+ $ tar zxf cmake-2.8.10.2.tar.gz
+ $ cd cmake-2.8.10.2
+ $ ./configure --prefix=/usr/ && gmake && sudo gmake install
 
 == Compiling NFS-GANESHA with cmake (v2+) ==
 
