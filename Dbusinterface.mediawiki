@@ -8,6 +8,29 @@ DBUS is a system local IPC mechanism for system management and peer-to-peer appl
 
 A DBUS service is a ''bus name'' that contains a set of ''object paths''.  Each ''object path'' contains a set of ''interfaces'', each of which has one or more ''methods''.  We have the following implemented in NFS Ganesha.
 
+== Installation ==
+There is no configuration required on the NFS Ganesha server for it to connect to as use the DBus.  The system libraries for DBus know where the DBus server is located.  However, the DBus server must be made aware of NFS Ganesha.  This section describes how to configure the DBus server to recognize and accept connections from NFS Ganesha.
+
+=== org.ganesha.nfsd.conf ===
+The configuration file is located in <code>src/scripts/ganeshactl/org.ganesha.nfsd.conf</code>.  It is an XML file that defines the ''org.ganesha.nfsd'' bus name and the permissions for accessing or connecting to it.  The current permissions only allow programs or scripts run as the superuser to access NFS Ganesha.
+
+=== Configuring the System DBus Service ===
+The following instructions for configuring DBus to support NFS Ganesha assume that the system is Fedora or RHEL based.  Other Linux distros and FreeBSD may be different. Consult your distribution's filesystem and documentation for the details of file and directory locations.
+
+# Copy the file <code>src/scripts/ganeshactl/org.ganesha.nfsd.conf</code> to the directory <code>/etc/dbus-1/system.d/</code>.  The DBus server will notice the new or updated file and reload itself.
+
+# Start NFS Ganasha. Note that the connection to the DBus server is only made once at server initialization time so if you forgot to copy the file first you will have to restart NFS Ganesha.
+
+# Check the server log, normally at <code>/var/log/nfs-ganesha.log</code>.  There should be a log message in the middle of the initialization messages indicating that the DBUS thread has started.  If the message otherwise indicates that the thread terminated, this is probably related to the DBus server rejecting its connection attempt.  Follow the advice in the error message.
+
+# As superuser, use either one of the supplied scripts in <code>src/scripts/ganeshactl</code> or one of the standard DBus client tools tto verify that everything is connected.  If you use ''d-feet'', described below, you should see at least one''/org/ganesha/nfsd'' services depending on what was included in the server's build.  Recheck the server log and the system's message log if it is not present.  ''d-feet'' is the best tool for this because it displays all DBus activity and updates itself in realtime whereas the supplied scripts only access NFS Ganesha services.
+
+# Each script has at least one command line option to display/report a status.  As superuser, use one of the scripts to display status.
+
+# If you have gotten this far, the DBus interface is up and running.
+
+The ''ganeshactl'' script is a GUI application that integrates all the same functions as the command line scripts.  Like ''d-feet'' it shows a comprehensive look at the NFS Ganesha server.  Use it in conjunction with the documentation below to access the various interfaces and their methods.
+
 == Interfaces and Methods ==
 DBUS IPC is a bi-directional exchange of messages between the client and an ''interface'' on a particular ''object path'' in the service.
 
