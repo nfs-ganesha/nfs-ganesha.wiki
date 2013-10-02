@@ -1,20 +1,20 @@
 ** Work in Progress **
 
 = The Configuration File =
-NFS Ganesha reads a configuration file at startup which contains all the parameters to be used at runtime.
+NFS Ganesha reads its configuration file to set all the parameters at startup time.  A future release of the server will extend DBus support to allow parameter changes in an active server.
 
 == Configuration File Syntax ==
-The configuration file format is free form. White space is optional and indentation, although good practice for people-readable clarity, has no meaning.  Except where noted below, any extra whitespace, the end if a line, and line breaks have no significance.
+The configuration file format is free form. White space is optional and indentation, although good practice for people-readable clarity, has no special meaning.  Except where noted below, any extra whitespace, the end if a line, and line breaks have no significance.
 
-All keywords are case-insensitive and values, except when their meaning, e.g. file names in case sensitive filesystems, has significance to the backend system, are also case insensitive.  The character set for keywords is the ASCII subset of UTF-8.  String values can be any legal UTF-8.
+All keywords are case-insensitive and values, except when their meaning, e.g. file names in case sensitive filesystems or has significance to the backend system, are also case insensitive.  The character set for keywords is the ASCII subset of UTF-8.  String values can be any legal UTF-8.
 
 A comment can start anywhere in a line with the '''#''' character.  The comment itself is all the rest of the line up to the end of the line.  For example:
 
- meaningful configuration text '''#''' followed by this comment
+meaningful configuration text '''#''' followed by this comment
 
 Another configuration file can be included by:
 
- '''%include "''' a/path/in/the/filesystem '''"'
+'''%include "''' a/path/in/the/filesystem '''"'
 
 The text of the named file will be substituted in place of this directive.
 
@@ -58,52 +58,5 @@ The following sections document all of the configuration parameters by block.  E
 
 * [[CacheInodeParams | Inode Cache Parameters ]]
 
-* [[ExportParams | Export Definitions ]]
-
-
-=== Export Definitions ===
-
-{|
-! Name
-! Type
-! Default Value
-! Description
-|-
-| 
-| 
-| 
-| 
-|-
-| 
-| 
-| 
-| 
-|-
-| 
-| 
-| 
-| 
-|-
-| 
-| 
-| 
-| 
-|-
-| 
-| 
-| 
-| 
-|-
-| 
-| 
-| 
-| 
-|-
-| 
-| 
-| 
-| 
-|}
-
-
+* [[ExportParams | Export Definitions ]] defines the parameters for exporting a filesystem.  There can be multiple exports in a configuration.
 

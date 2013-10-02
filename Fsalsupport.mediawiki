@@ -8,7 +8,7 @@ This documentation applies to NFS Ganesha for Version 2.0 and later.  Prior vers
 
 A FSAL is a dynamically loaded shared object library.  The server will load and initialize  all of the FSALs defined in its configuration file.  There must be at least one FSAL loaded and initialized for the server to start.
 
-Most of the FSALs take or require configuration parameters for their proper initialization.  See the [[Configurationfile | Configuration File]] page for details.
+Most of the FSALs take or require configuration parameters for their proper initialization.  See the [[FsalParams | Configuration File]] page for details.
 
 == Supported FSAL Backends ==
 As of the release of Version 2.0, there are nine supported FSALs.  Any and all of them can be loaded and used in the running server.  The functions and capabilities of each is documented below.
@@ -41,17 +41,17 @@ This FSAL for use with IBM's Protectier appliance.  It requires the PT server to
 === VFS ===
 This is the workhorse FSAL for Ganesha.  It supports any POSIX compliant operating system that has support for ''file handles''.  For Linux it supports any local filesystem running on kernels later than 2.6.39.  For earlier kernels it can only support XFS natively.  It also supports FreeBSD 8.1 and above if the kernel has been patched with the necessary system calls for supporting ''file handles''.
 
-This FSAL also supports pNFS. It is enabled by a file system specific parameter in the coniguration file. Its system call API for managing filesystem layouts will be submitted to the Linux mainline at some point.
+This FSAL also supports pNFS. It is enabled by a file system specific parameter in the configuration file. Its system call API for managing filesystem layouts will be submitted to the Linux mainline at some point.
 
 XFS support for an export from this FSAL is set by a filesystem specific parameter.
 
 === ZFS ===
-The ZFS filesystem is available on Linux via a user-mode library.  This FSAL uses that library as its backkend.  The storage ''pools'' are regular files in the native Linux filesystem.
+The ZFS filesystem is available on Linux via a user-mode library.  This FSAL uses that library as its backend.  The storage ''pools'' are regular files in the native Linux filesystem.
 
 == FSAL API ==
-The FSAL API is the interface between the core server and the shared object library that implements the backend filesystem support in the FSAL.  This interface is a set of defined data structures and function calls along the model of the VFS layer of the Linux kernel.  The API is versioned and the server will detect a version missmatch at initialization time but there is no defined ABI for this interface.  A newer version server can load and use an older FSAL under certain circumstances but this version linkage is not guaranteed in the way that enterprise Linux kernels guarantee a driver ABI.
+The FSAL API is the interface between the core server and the shared object library that implements the backend filesystem support of the FSAL.  This interface is a set of defined data structures and function calls along the model of the VFS layer of the Linux kernel.  The API is versioned and the server will detect a version missmatch at initialization time but there is no defined, unchangeable ABI for this interface.  A newer version server can load and use an older FSAL under certain circumstances but this version linkage is not guaranteed in the way that enterprise Linux kernels guarantee a driver ABI.
 
-The interface itself is extensively documented by Doxygen in the source.  Developers should refer to that documentation in the file <code>src/include/fsal_api.h</code> for the definitive description.  The VFS FSAL is also the reference implementation for FSAL side of this interface.  The following is an overview of the API.  The detail is in the Doxygen source.
+The interface itself is extensively documented by Doxygen in the source.  Developers should refer to that documentation in the file <code>src/include/fsal_api.h</code> for the definitive description.  The VFS FSAL is also the reference implementation for the FSAL side of this interface.  The following is an overview of the API.  The detail is in the Doxygen source.
 
 Every object gets created by a method in its parent.  See the specifics below.  The one exception is the FSAL itself which is loaded by a simple function call.
 
@@ -62,15 +62,15 @@ The FSAL itself, its initialization, management, and removal is managed by this 
 
 As stated above, the FSAL object itself is created by a simple function call.  The process of setting up the FSAL however is a bit more complex.  The following sequence loads and initializes a FSAL:
 
-# The ''load_fsal'' function initiates the FSAL loading and initialization.  The real work is done by the ''dlopen'' library call.  The locks and state checking is used to both provide a stable environment for the next step and to validate that the FSAL has properly started.
+# The ''load_fsal'' function initiates the FSAL loading and initialization.  The real work is done by the ''dlopen'' system library call.  The locks and state checking is used to both provide a stable environment for the next step and to validate that the FSAL has properly started.
 
-# We take advantage of a property of loadable libraries.  The all the functions defined in the ''.init'' section of an executable file are called by the dynamic loader as the last step before the loader returns control to its caller.  This was invented to manage the initialization, the constructors of ''C++'' global objects.  We use it to initialize the FSAL module. This function allocates and initializes the private memory of the FSAL object.
+# We take advantage of a property of loadable libraries.  The system's dynamic loader calls all the functions defined in the ''.init'' section of an executable file as the last step before the loader returns control to its caller.  This was invented to manage the execution of the constructors of ''C++'' global objects.  We use it to initialize the FSAL module. This function allocates and initializes the private memory of the FSAL object.
 
 # The FSAL initializer function calls ''register_fsal'' if it has successfully set up its private resources.  This function, inside the FSAL manager, finishes the work by adding it to the list of active fsals.
 
-# The last step is to initialize the FSAL module from the configuration file.  The ''init_fsals'' function loops through all of the loaded FSAL modules and calls their ''init_config'' method.  This two stage initialization is required because, while the FSAL can be loaded as soon as the configuration parsing process encounters the the loading parameters, the parsing process may not have reached the FSAL specific portions of the configuration file.
+# The last step is to initialize the FSAL module from the configuration file.  The ''init_fsals'' function loops through all of the loaded FSAL modules and calls their ''init_config'' method.  This two stage initialization is required because the FSAL is loaded as soon as the configuration parsing process encounters the the loading parameters but the processing of the FSAL specific portions of the configuration file by the FSAL itself.
 
-The ''release'' method for the FSAL removes it from the FSAL list and unloads the FSAL from the address space.
+The ''release'' method for the FSAL removes it from the FSAL list and unloads the shared object from the address space.
 
 The ''create_export'' method is used to attach an export to the backend filesystem supported by the FSAL.
 
