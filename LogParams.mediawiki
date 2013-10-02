@@ -1,0 +1,30 @@
+= Log Facility Parameters =
+All the parameters to set up event and error logging is in the ''LOG'' block. log_functions.c:2372, read_log_config()
+
+{|
+! Name
+! Type
+! Default Value
+! Description
+|-
+| Facility
+| string
+| 
+|
+|-
+| LogFile
+| string
+| /var/log/nfs-ganesha.log
+|
+|-
+| time
+| string
+|
+| time format
+|-
+| date
+| string
+|
+| date format
+|}
+

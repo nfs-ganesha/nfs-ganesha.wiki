@@ -1,0 +1,25 @@
+= IP Name Configuration =
+The IP name parameters are in the block named ''NFS_IP_Name''.  nfs_read_conf.c:357, nfs_read_ip_name_conf()
+
+{|
+! Name
+! Type
+! Default Value
+! Description
+|-
+|Index_Size
+|int
+|
+|
+|-
+|Expiration_Time
+|int
+|
+|
+|-
+|Map
+|string
+|
+|
+|}
+

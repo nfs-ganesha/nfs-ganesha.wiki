@@ -1,0 +1,216 @@
+= Core Parameters =
+The common core parameters are located in the ''NFS_Core_Param'' block. nfs_read_conf.c:65, nfs_read_core_conf
+
+{|
+! Name
+! Type
+! Default Value
+! Description
+|-
+| NFS_Port
+| int
+|
+|
+|-
+| MNT_Port
+| int
+|
+|
+|-
+| NLM_Port
+| int
+|
+|
+|-
+| NLM_Port
+| int
+|
+|
+|-
+| Bind_Addr
+| address
+|
+|-
+| NFS_Program
+| int
+|
+|
+|-
+| MNT_Program
+| int
+|
+|
+|-
+| NLM_Program
+| int
+|
+|
+|-
+| Rquota_Program
+| int
+|
+|
+|-
+| Nb_Worker
+| int
+|
+|-
+| Core_Dump_Size
+| int
+|
+|
+|-
+| Drop_IO_Errors
+| boolean
+|
+|
+|-
+| Drop_Inval_Errors
+| boolean
+|
+|
+|-
+| Drop_Delay_Errors
+| boolean
+|
+|
+|-
+| Dispatch_Max_Reqs
+| int
+|
+|-
+| Dispatch_Max_Reqs_Xprt
+| int
+|
+|
+|-
+| Dispatch_Max_Reqs_Xprt
+| boolean
+|
+|
+|-
+| DRC_TCP_Npart
+| int
+|
+|
+|-
+| DRC_TCP_Size
+| int
+| 
+| 
+|-
+| DRC_TCP_Size
+| int
+| 
+| 
+|-
+| DRC_TCP_Hiwat
+| int
+| 
+| 
+|-
+| DRC_TCP_Recycle_Npart
+| int
+| 
+| 
+|-
+| DRC_TCP_Recycle_Expire_S
+| int
+| 
+| 
+|-
+| DRC_TCP_Checksum
+| boolean
+| 
+| 
+|-
+| DRC_UDP_Npart
+| int
+| 
+| 
+|-
+| DRC_UDP_Size
+| int
+| 
+| 
+|-
+| DRC_UDP_Cachesz
+| int
+| 
+| 
+|-
+| DRC_UDP_Hiwat
+| int
+| 
+| 
+|-
+| DRC_UDP_Checksum
+| boolean
+| 
+| 
+|-
+| RPC_Debug_Flags
+| int
+| 
+| 
+|-
+| RPC_Max_Connections
+| int
+| 
+| 
+|-
+| RPC_Idle_Timeout_S
+| int
+| 
+| 
+|-
+| MaxRPCSendBufferSize
+| int
+| 
+| 
+|-
+| MaxRPCRecvBufferSize
+| int
+| 
+| 
+|-
+| Long_Processing_Threshold
+| int
+| 
+| 
+|-
+| Decoder_Fridge_Expiration_Delay
+| int
+| 
+| 
+|-
+| Decoder_Fridge_Block_Timeout
+| int
+| 
+| 
+|-
+| NFS_Protocols
+| comma sep list
+| 
+| 
+|-
+| NSM_Use_Caller_Name
+| boolean
+| 
+| 
+|-
+| Clustered
+| boolean
+| 
+| 
+|-
+| Enable_NLM
+| boolean
+| 
+| 
+|-
+| Enable_RQUOTA
+| boolean
+| 
+| 
+|}

@@ -1,0 +1,411 @@
+= FSAL Parameters =
+
+== FSAL Module Parameters ==
+The FSAL modules are defined in a ''FSAL'' block.  It is a series of sub-blocks whose name is the FSAL name referenced in an export.
+
+{|
+! Name
+! Type
+! Default Value
+! Description
+|-
+| FSAL_Shared_Library
+| path string
+| 
+| 
+|}
+
+== FSAL Common Parameters ==
+
+{|
+! Name
+! Type
+! Default Value
+! Description
+|-
+| link_support
+| boolean
+| 
+| 
+|-
+| symlink_support
+| boolean
+| 
+| 
+|-
+| cansettime
+| boolean
+| 
+| 
+|-
+| maxread
+| int
+| 
+| 
+|-
+| maxwrite
+| int
+| 
+| 
+|-
+| umask
+| octal int
+| 
+| 
+|-
+| auth_xdev_export
+| boolean
+| 
+| 
+|-
+| xattr_access_rights
+| octal int
+| 
+| 
+|}
+
+==== CEPH ====
+
+{|
+! Name
+! Type
+! Default Value
+! Description
+|-
+|
+|
+|
+|
+|-
+|
+|
+|
+|
+|-
+|
+|
+|
+|
+|-
+|
+|
+|
+|
+|-
+|
+|
+|
+|
+|}
+
+==== GLUSTER ====
+
+{|
+! Name
+! Type
+! Default Value
+! Description
+|-
+|
+|
+|
+|
+|-
+|
+|
+|
+|
+|-
+|
+|
+|
+|
+|-
+|
+|
+|
+|
+|-
+|
+|
+|
+|
+|-
+|
+|
+|
+|
+|}
+
+==== GPFS ====
+
+{|
+! Name
+! Type
+! Default Value
+! Description
+|-
+|
+|
+|
+|
+|-
+|
+|
+|
+|
+|-
+|
+|
+|
+|
+|-
+|
+|
+|
+|
+|-
+|
+|
+|
+|
+|-
+|
+|
+|
+|
+|}
+
+==== HPSS ====
+
+{|
+! Name
+! Type
+! Default Value
+! Description
+|-
+|
+|
+|
+|
+|-
+|
+|
+|
+|
+|-
+|
+|
+|
+|
+|-
+|
+|
+|
+|
+|-
+|
+|
+|
+|
+|-
+|
+|
+|
+|
+|-
+|
+|
+|
+|
+|}
+
+==== LUSTRE ====
+
+{|
+! Name
+! Type
+! Default Value
+! Description
+|-
+|
+|
+|
+|
+|-
+|
+|
+|
+|
+|-
+|
+|
+|
+|
+|-
+|
+|
+|
+|
+|-
+|
+|
+|
+|
+|-
+|
+|
+|
+|
+|}
+
+==== PROXY ====
+
+{|
+! Name
+! Type
+! Default Value
+! Description
+|-
+|
+|
+|
+|
+|-
+|
+|
+|
+|
+|-
+|
+|
+|
+|
+|-
+|
+|
+|
+|
+|-
+|
+|
+|
+|
+|-
+|
+|
+|
+|
+|}
+
+==== PT ====
+
+{|
+! Name
+! Type
+! Default Value
+! Description
+|-
+|
+|
+|
+|
+|-
+|
+|
+|
+|
+|-
+|
+|
+|
+|
+|-
+|
+|
+|
+|
+|-
+|
+|
+|
+|
+|-
+|
+|
+|
+|
+|}
+
+==== VFS ====
+
+{|
+! Name
+! Type
+! Default Value
+! Description
+|-
+|
+|
+|
+|
+|-
+|
+|
+|
+|
+|-
+|
+|
+|
+|
+|-
+|
+|
+|
+|
+|-
+|
+|
+|
+|
+|}
+
+==== ZFS ====
+
+{|
+! Name
+! Type
+! Default Value
+! Description
+|-
+|
+|
+|
+|
+|-
+|
+|
+|
+|
+|-
+|
+|
+|
+|
+|-
+|
+|
+|
+|
+|-
+|
+|
+|
+|
+|-
+|
+|
+|
+|
+|}

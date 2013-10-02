@@ -1,0 +1,84 @@
+= Inode Cache Parameters =
+cache_inode_read_conf.c:91, cache_inode_read_conf_parameter()
+
+{|
+! Name
+! Type
+! Default Value
+! Description
+|-
+| NParts
+| int
+| 
+| 
+|-
+| Attr_Expiration_Time
+| int
+| 
+| 
+|-
+| Symlink_Expiration_Time
+| int
+| 
+| 
+|-
+| Directory_Expiration_Time
+| int
+| 
+| 
+|-
+| Use_Getattr_Directory_Invalidation
+| boolean
+| 
+| 
+|-
+| Entries_HWMark
+| int
+| 
+| 
+|-
+| LRU_Run_Interval
+| int
+| 
+| 
+|-
+| Cache_FDs
+| boolean
+| 
+| 
+|-
+| FD_Limit_Percent
+| int
+| 
+| 
+|-
+| FD_HWMark_Percent
+| int
+| 
+| 
+|-
+| FD_LWMark_Percent
+| int
+| 
+| 
+|-
+| Reaper_Work
+| int
+| 
+| 
+|-
+| Biggest_Window
+| int
+| 
+| 
+|-
+| Required_Progress
+| int
+| 
+| 
+|-
+| Futility_Count
+| int
+| 
+| 
+|}
