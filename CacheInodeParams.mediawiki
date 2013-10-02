@@ -17,12 +17,12 @@ cache_inode_read_conf.c:91, cache_inode_read_conf_parameter()
 | 
 | 
 |-
-| Symlink_Expiration_Time
+| <s>Symlink_Expiration_Time</s>
 | int
 | 
 | 
 |-
-| Directory_Expiration_Time
+| <s>Directory_Expiration_Time</s>
 | int
 | 
 | 
