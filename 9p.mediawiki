@@ -1,7 +1,7 @@
 == Using 9P as a filesystem protocol in Ganesha ==
 
-Ganesha 1.4.1 has support for the 9p.2000L protocol.
-This feature works whatever the FSAL (and the related filesystem backend) you use.
+Ganesha V2.0 has support for the 9p.2000L protocol.
+This protocol is available with any FSAL (and the related filesystem backend) you use.
 
 In this page, we will consider that FSAL_VFS is the one that you chose.
 
