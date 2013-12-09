@@ -9,16 +9,16 @@ This is an Open Source project with an active community of both company sponsore
 This Wiki is the primary location for all current information about the project and its software releases.
 
 == Release Status ==
-Our current release is [[Version15|Version 1.5]].  It is being used by one of our contributing companies in their
-product.  It is appropriate if your interest is in a stable, tested server.
+Our current release is [[Version20|Version 2.0]].  This is a significant update with lots of new features and improved stability
+and protocol correctness.  We recommend that users upgrade to this version.  See the [[ReleaseNotes_2.0|Release Notes]] for
+details.
 
-; '''NOTE'''
-: The V2.0 release notes are still being edited and will be available on Dec 9.  This release page will be updated at that time.
+Our previous release is [[Version15|Version 1.5]].  Users of this and earlier releases are urged to upgrade as we are unable
+to devote resources to fix issues with this release.
 
-Our next release, identified as [[Version20|Version 2.0]] is coming to the end of its development cycle and we expect
-to start publishing release candidates soon.  It is appropriate if you are in the evaluation phase of a
-deployment/product or you just wish to experiment with our latest technology.  It is not appropriate
-for production use.
+This last release cycle was long (over 18 months).  We are moving to a much shorter release cycle of no more than 6 months.  Our
+tentative schedule for Version 2.1 is January-February 2014.  We will post further information about the V2.1 plan as the details
+are worked out.
 
 == Source Code Availability ==
 Our supported releases are available as tarball downloads.
@@ -27,11 +27,12 @@ See the [[Downloads|Download Page]] for details.
 We (obviously) use ''git'' for our source management.
 Our official development tree is maintained on [https://github.com/nfs-ganesha/nfs-ganesha.git Github nfs-ganesha].
 Individual developers have their own git repositories, most of them on Github, for publishing their changes to the community.
-See the [[Developers|Developer Area]] for details.
+See the [[Developers|Developer Area]] for details.  The [[ReleaseNotes_2.0|Release Notes]] describe source availability in
+greater detail.  In particular, all our releases going forward are marked by signed tags.
 
 == Development Policies ==
 As our user base and development community have expanded, we have had to put some order to how we develop, release, and support our work.
-Our [[DevPolicy|Development Policies]] page describes how we go about our busines, developing Open Source software.
+Our [[DevPolicy|Development Policies]] page describes how we go about our business, developing Open Source software.
 
 == Documentation ==
 User and developer information can be found [[Docs|here]].
