@@ -420,7 +420,10 @@ This method reports pNFS specific operations per export.  These counters represe
 
 
 === /org/ganesha/nfsd/admin ===
-This is the ''object path'' for server administration.  The '''org.ganesha.nfsd.admin''' interface is the only interface currently defined.  All these methods return the usual '''status''' and '''error''' reply.
+This is the ''object path'' for server administration.  There is an introspection interface that is generated for all methods and methods.  Some interfaces have properties which are also introspectable.
+
+==== org.ganesha.nfsd.admin ====
+This interface is used to manage overall server operation.  All these methods return the usual '''status''' and '''error''' reply.
 
 ;grace
 : This method takes a single IP address as its argument. Calling this method (re)starts the GRACE period in the server for state and locks for the named IP address.  This is used to manage server clusters.
@@ -430,3 +433,198 @@ This is the ''object path'' for server administration.  The '''org.ganesha.nfsd.
 
 ;shutdown
 : This method (currently) takes no arguments.  This is an orderly shutdown that releases all resources including backend fileserver state.
+
+==== org.ganesha.nfsd.log ====
+This interface controls the server's logger.  This is the interface that the administrator's tools would use to change logging levels to aid the diagnosis of an event.  The default level for most components is '''NIV_EVENT'''.  The administrator can use '''COMPONENT_ALL''' to quiet all logging by setting it to '''NIV_FATAL'''.  This will disable the reporting of all messages of less severity.  The administrator can then set individual components of interest all the way to '''NIV_FULL_DEBUG''' to get every message for those components.
+
+There are no methods currently defined.  The properties have the '''Get''', '''Set''', and '''GetAll''' methods defined.
+
+The logging subsystem reports events and errors to a log destination.  The volume of log messages is managed by defining logging ''components'' for most of the subsystems in the server.  This allows the administrator to focus log reporting on specific parts of the server.  The log messages in each ''component'' have a logging severity value assigned to them to indicate the significance of the message.  The following table of properties is used to control the ''components'':
+
+{|
+! Name
+! Description
+|-
+| COMPONENT_ALL
+| This is used to set the level for all components
+|-
+| COMPONENT_LOG
+| The logging subsystem itself is this component.
+|-
+| COMPONENT_LOG_EMERG
+| Emergency messages within the logging system
+|-
+| COMPONENT_MEMALLOC
+| Memory allocator errors, (unused)
+|-
+| COMPONENT_MEMLEAKS
+| Detected memory leaks
+|-
+| COMPONENT_FSAL
+| FSAL internal messages
+|-
+| COMPONENT_NFSPROTO
+| NFS (mainly NFSv3) protocol events and errors
+|-
+| COMPONENT_NFS_V4
+| NFSv4 specific events and errors
+|-
+| COMPONENT_NFS_V4_PSEUDO
+| Pseudo filesystem (for NFSv4) events and errors
+|-
+| COMPONENT_FILEHANDLE
+| File handle encode/decode events and errors
+|-
+| COMPONENT_DISPATCH
+| NFS RPC and protocol operations decode and dispatch
+|-
+| COMPONENT_CACHE_INODE
+| Meta-data cache events and errors
+|-
+| COMPONENT_CACHE_INODE_GC
+| Meta-data cache garbage collect events and errors (unused)
+|-
+| COMPONENT_CACHE_INODE_LRU
+| Meta-data cache LRU processing events and errors
+|-
+| COMPONENT_HASHTABLE
+| Hashtable function events and debugging
+|-
+| COMPONENT_HASHTABLE_CACHE
+| Hashtable cache events
+|-
+| COMPONENT_LRU
+| (unused)
+|-
+| COMPONENT_DUPREQ
+| Duplicate NFS request processing events
+|-
+| COMPONENT_RPCSEC_GSS
+| GSS security events
+|-
+| COMPONENT_INIT
+| Server initialization and early startup events and errors
+|-
+| COMPONENT_MAIN
+| Administration functions and main server events
+|-
+| COMPONENT_IDMAPPER
+| Client ID mapping function errors and events
+|-
+| COMPONENT_NFS_READDIR
+| Readdir processing errors and events
+|-
+| COMPONENT_NFS_V4_LOCK
+| NFSv4 file locking, state, and delegation events
+|-
+| COMPONENT_NFS_V4_XATTR
+| (unused)
+|-
+| COMPONENT_NFS_V4_REFERRAL
+| (unused)
+|-
+| COMPONENT_MEMCORRUPT
+| (unused)
+|-
+| COMPONENT_CONFIG
+| Configuration file processing errors
+|-
+| COMPONENT_CLIENTID
+| NFSv4 client id handling errors and events
+|-
+| COMPONENT_STDOUT
+| (unused)
+|-
+| COMPONENT_SESSIONS
+| NFSv4.1 session id handling errors and events
+|-
+| COMPONENT_PNFS
+| pNFS errors and events
+|-
+| COMPONENT_RPC_CACHE
+| (unused)
+|-
+| COMPONENT_RW_LOCK
+| Read/write lock debugging
+|-
+| COMPONENT_NLM
+| NLM locking protocol events and errors
+|-
+| COMPONENT_RPC
+| RPC dispatch and processing errors and events
+|-
+| COMPONENT_NFS_CB
+| NFSv4 callback events and errors
+|-
+| COMPONENT_THREAD
+| General thread create and managment errors and events
+|-
+| COMPONENT_NFS_V4_ACL
+| NFSv4 ACL processing and access checking events
+|-
+| COMPONENT_STATE
+| General state abstraction layer errors and events
+|-
+| COMPONENT_9P
+| 9P protocol processing events and errors
+|-
+| COMPONENT_9P_DISPATCH
+| 9P protcol operations dispatch events and errors
+|-
+| COMPONENT_FSAL_UP
+| FSAL upcall to core server events and errors
+|-
+| COMPONENT_DBUS
+| DBus server and message processing events
+|}
+
+Each component has a ''level'' argument for the '''Set''' method and returns a ''level'' for the '''Get''' and '''GetAll''' methods.  Either the name or the short name can be used as an argument to the '''Set'''.  The level name is always returned by a '''Get''' or '''GetAll'''.
+The following table describes these levels and their use.  The entries are in severity order, namely, if the level is '''NIV_EVENT''' any message with a level from '''NIV_FATAL''' through '''NIV_EVENT''' will be logged but any '''NIV_INFO''' through '''NIV_FULL_DEBUG''' will not be recorded.
+
+{|
+! Level Name
+! Short Name
+! Description
+|-
+| NIV_NULL
+| NULL
+| Null level, no action (used internally to logger)
+|-
+| NIV_FATAL
+| FATAL
+| Very bad thing happened, server will exit
+|-
+| NIV_MAJ
+| MAJ
+| Major error. Server may not continue depending on error
+|-
+| NIV_CRIT
+| CRIT
+| Critical error.
+|-
+| NIV_WARN
+| WARN
+| Warning message, not fatal
+|-
+| NIV_EVENT
+| EVENT
+| Reporting a significant non-error event (default)
+|-
+| NIV_INFO
+| INFO
+| General information of less importance than an EVENT
+|-
+| NIV_DEBUG
+| DBG
+| Debug message for diagnosing server software problems
+|-
+| NIV_MID_DEBUG
+| M_DBG
+| More detailed debug message
+|-
+| NIV_FULL_DEBUG
+| F_DBG
+| Very verbose debug message
+|}
+
+A fatal error exits the server in the log subsystem.  Major and critical errors can also cause the server to exit some time after the error occurs, usually after further error reporting and cleanup.
