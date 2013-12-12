@@ -22,13 +22,16 @@ are worked out.
 
 == Source Code Availability ==
 Our supported releases are available as tarball downloads.
-See the [[Downloads|Download Page]] for details.
+See the [[Downloads|Download Page]] for details.  Official tarballs are also available by clicking through the ''Releases'' button on the repository's top page.
 
 We (obviously) use ''git'' for our source management.
 Our official development tree is maintained on [https://github.com/nfs-ganesha/nfs-ganesha.git Github nfs-ganesha].
 Individual developers have their own git repositories, most of them on Github, for publishing their changes to the community.
 See the [[Developers|Developer Area]] for details.  The [[ReleaseNotes_2.0|Release Notes]] describe source availability in
 greater detail.  In particular, all our releases going forward are marked by signed tags.
+
+; NOTE:
+: The sidebar on the repository's home page gives you the choice of an HTTPS or SSH for cloning.  We use ''git submodules'' which will not work with an HTTPS clone.  Use: <code>git clone git://github.com/nfs-ganesha/nfs-ganesha.git</code> instead for anonymous clones.
 
 == Development Policies ==
 As our user base and development community have expanded, we have had to put some order to how we develop, release, and support our work.
