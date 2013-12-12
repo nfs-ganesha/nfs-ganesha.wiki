@@ -2,9 +2,7 @@
 Tarballs of Ganesha releases (hosted by SourceForge.net).
 
 == Current Release ==
-This is the actively supported release.  It is primarily used by IBM.
-More current stable bugfix versions can be found on the '''1.5.x''' branch
-of the [https://github.com/nfs-ganesha/nfs-ganesha.git Ganesha git repo].
+This is the actively supported release.
 * [http://sourceforge.net/projects/nfs-ganesha/files/nfs-ganesha/2.0.0 NFS-GANESHA v 2.0.0]
 ** FSALs (filesystem backends) are now loadable shared objects.  The server can support multiple backends at runtime.  Most of the 1.5.0 FSALs have been rewritten to support this new API.
 ** NFSv4.1 pNFS is supported.  Most of the FSALs for clustered filesystems also support pNFS.  The server can be both an MDS and DS.
@@ -18,7 +16,8 @@ of the [https://github.com/nfs-ganesha/nfs-ganesha.git Ganesha git repo].
 
 == Past Releases ==
 These releases have minimal support.
-* [http://sourceforge.net/projects/nfs-ganesha/files/nfs-ganesha/1.5.0 NFS-GANESHA v 1.5.0]
+* [http://sourceforge.net/projects/nfs-ganesha/files/nfs-ganesha/1.5.0 NFS-GANESHA v 1.5.0]  It is primarily used by IBM.
+More current stable bugfix versions can be found on the '''1.5.x''' branch of the [https://github.com/nfs-ganesha/nfs-ganesha.git Ganesha git repo].
 ** TIRPC library was significantly refurbished with bi-directional RPC support (required for NFSv4.1 backchannels)
 ** Multiple RPC dispatch is now supported
 ** Cache inode has been reworked on its handling of directory entries
