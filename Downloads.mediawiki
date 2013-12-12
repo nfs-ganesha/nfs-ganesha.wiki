@@ -5,7 +5,19 @@ Tarballs of Ganesha releases (hosted by SourceForge.net).
 This is the actively supported release.  It is primarily used by IBM.
 More current stable bugfix versions can be found on the '''1.5.x''' branch
 of the [https://github.com/nfs-ganesha/nfs-ganesha.git Ganesha git repo].
+* [http://sourceforge.net/projects/nfs-ganesha/files/nfs-ganesha/2.0.0 NFS-GANESHA v 2.0.0]
+** FSALs (filesystem backends) are now loadable shared objects.  The server can support multiple backends at runtime.  Most of the 1.5.0 FSALs have been rewritten to support this new API.
+** NFSv4.1 pNFS is supported.  Most of the FSALs for clustered filesystems also support pNFS.  The server can be both an MDS and DS.
+** DBus is now the administration tool.  The SNMP MIB and stats thread are deprecated.  Reference implementations of DBus client(s) for all of the DBus interfaces are supplied.  These clients use the PyQt4 class libraries and Python 2.7.  There are both command line scripts and a Qt based GUI admin tool.
+** All the significant bugfixes from the 1.5.x branch have been forward ported or re-implemented in the new codebase.
+** The server passes all of the cthonv4 and pynfs 4.0 tests.  All of the significant (non-delegation) pynfs 4.1 tests also pass.  This is significant protocol correctness improvement over the previous version.
+** Most subsystems/modules have had refactor/rewrite work to improve stability, scalability, and correctness.  Memory and system resource usage has also been improved.
+** NFSv2 support has been deprecated.  NFSv3 still supports the older version of the MNT protocol for compatibility with some clients.
+** The build process has been converted to Cmake and autotools has been removed.
+** The codebase has been reformatted to conform to Linux kernel coding style.  Changes are checked and validated with the kernel's checkpatch.pl script.  The script and our configuration file for it are supplied in the source.
 
+== Past Releases ==
+These releases have minimal support.
 * [http://sourceforge.net/projects/nfs-ganesha/files/nfs-ganesha/1.5.0 NFS-GANESHA v 1.5.0]
 ** TIRPC library was significantly refurbished with bi-directional RPC support (required for NFSv4.1 backchannels)
 ** Multiple RPC dispatch is now supported
@@ -19,8 +31,6 @@ of the [https://github.com/nfs-ganesha/nfs-ganesha.git Ganesha git repo].
 ** Improved Kerberos support. Compatibility with Microsoft AD Kerberos is improved.
 ** FSAL_SNMP is now officially deprecated
 
-== Past Releases ==
-These releases have minimal support.
 
 * [http://sourceforge.net/projects/nfs-ganesha/files/nfs-ganesha/1.4.0 NFS-GANESHA v 1.4.0]
 ** Bug Fix: Memory leak fixed in RPC's DRC
