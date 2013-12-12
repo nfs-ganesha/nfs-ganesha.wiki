@@ -16,8 +16,7 @@ This is the actively supported release.
 
 == Past Releases ==
 These releases have minimal support.
-* [http://sourceforge.net/projects/nfs-ganesha/files/nfs-ganesha/1.5.0 NFS-GANESHA v 1.5.0]  It is primarily used by IBM.
-More current stable bugfix versions can be found on the '''1.5.x''' branch of the [https://github.com/nfs-ganesha/nfs-ganesha.git Ganesha git repo].
+* [http://sourceforge.net/projects/nfs-ganesha/files/nfs-ganesha/1.5.0 NFS-GANESHA v 1.5.0]  It is primarily used by IBM.  More current stable bugfix versions can be found on the '''1.5.x''' branch of the [https://github.com/nfs-ganesha/nfs-ganesha.git Ganesha git repo].
 ** TIRPC library was significantly refurbished with bi-directional RPC support (required for NFSv4.1 backchannels)
 ** Multiple RPC dispatch is now supported
 ** Cache inode has been reworked on its handling of directory entries
