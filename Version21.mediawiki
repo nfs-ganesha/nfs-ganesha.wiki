@@ -1,0 +1,30 @@
+= Version 2.1 Development =
+This page captures the details of planning and designs for Version 2.1. We also list future versions here to capture the content for tasks that cannot make the V2.1 schedule or priorities.
+
+== Version 2.1 Tasks ==
+These tasks have been identified during roadmap planning to be high enough priority to be worked on in the V2.1 window.
+
+=== Configuration File Processing Rework ===
+This task improves the configuration file parsing and processing to support the following:
+
+* Better log message diagnostics (include file and line numbers)
+
+* Safe configuration file reloads
+
+* Support DBus runtime changes to configuration file parameters
+
+* Support dynamic export add/delete
+
+The details and discussion are [[V21ConfigParse|here].
+
+This is tracked in [http://bugzilla.redhat.com/show_bug.cgi?id=1051702 BZ #105551702].
+
+=== Pseudo Filesystem as a FSAL and Dynamic Exports ===
+
+=== Extended Alternate Groups ===
+
+== Version 2.2 Tasks ==
+=== Delegations ===
+=== NFSv4 ACLs ===
+
+== Future Tasks ==
