@@ -15,7 +15,7 @@ This task improves the configuration file parsing and processing to support the 
 
 * Support dynamic export add/delete
 
-The details and discussion are [[V21ConfigParse|here].
+The details and discussion are [[V21ConfigParse|here]].
 
 This is tracked in [http://bugzilla.redhat.com/show_bug.cgi?id=1051702 BZ #105551702].
 
