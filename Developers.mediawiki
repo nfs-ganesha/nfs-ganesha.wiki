@@ -26,7 +26,7 @@ good at it and have had 20+ years to get it (mostly) right.  The short form step
 # The release manager pushes periodic updates to the master repository on Github.
 ## Every update push has a named, annotated tag which contains a comment describing the total merge.
 ## Both the branch and tag are pushed to the master repository.
-## An announcement containing the short log and annotation comment along with more detailed comments (as appropriate) is sent to the [mailto://nfs-ganesha-devel@lists.sourceforge.net Mailing List]
+## An announcement containing the short log and annotation comment along with more detailed comments (as appropriate) is sent to the nfs-ganesha-devel@lists.sourceforge.net Mailing List
 # Rinse and Repeat.
 
 Consult [[DevPolicy|Development Policies]] for the details.
