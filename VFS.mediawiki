@@ -1,7 +1,6 @@
-
 == Configuring a NFS-GANESHA server for a native use of VFS ==
 
-The FSAL_XFS allows you to export a VFS based filesystems with NFS-Ganesha. It relies on new syscalls introduced in kernel 2.6.39. So, to use this feature make sure you have a recent enough kernel and that "CONFIG_HANDLE=y" is set in your .config file. If not, using the related syscalls will result in getting error ENOSYS.
+The FSAL_XFS allows you to export a VFS based filesystems with NFS-Ganesha. It relies on new syscalls introduced in kernel 2.6.39. So, to use this feature make sure you have a recent enough kernel and that "CONFIG_FHANDLE=y" is set in your .config file. If not, using the related syscalls will result in getting error ENOSYS.
 
 
 === Compiling NFS-GANESHA with the FSAL_VFS ===
