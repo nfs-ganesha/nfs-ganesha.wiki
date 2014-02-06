@@ -43,7 +43,7 @@ User and developer information can be found [[Docs|here]].
 The community maintains an active, open IRC channel on [http://freenode.net Freenode #ganesha].  Most of
 our developers keep in touch on this channel.
 
-We also maintain an email list on [mailto://nfs-ganesha-devel@lists.sourceforge.net SourceForge].  Release
+We also maintain an email list on https://lists.sourceforge.net/lists/listinfo/nfs-ganesha-devel.  Release
 announcements, technical discussions, and user questions are handled here.
 
 == Other Useful Links ==
@@ -55,4 +55,3 @@ Some of these links are approaching obsolete but they are still of interest.
 *[http://lists.sourceforge.net/lists/listinfo/nfs-ganesha-announce NFS-GANESHA's announcement mailing-list]
 *[http://lists.sourceforge.net/lists/listinfo/nfs-ganesha-devel NFS-GANESHA's development mailing-list]
 *[http://lists.sourceforge.net/lists/listinfo/nfs-ganesha-support NFS-GANESHA's support mailing-list]
-
