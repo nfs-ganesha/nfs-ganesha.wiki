@@ -18,7 +18,7 @@ Our workflow is blatantly stolen from the Linux kernel community.  They are very
 good at it and have had 20+ years to get it (mostly) right.  The short form steps are:
 
 # The submitter writes some new code or fix some old code...
-# Send a pull request to [mailto://nfs-ganesha-devel@lists.sourceforge.net The mailing list].
+# Send a pull request to nfs-ganesha-devel@lists.sourceforge.net The mailing list.
 # The maintainer(s) for the particular subsystem reviews the change.
 ## The maintainer works with the submitter to get a correct and appropriate change.
 ## Once the change meets the maintainers approval, the maintainer cherry-picks the commit to their push list and adds their Sign-off-By.
