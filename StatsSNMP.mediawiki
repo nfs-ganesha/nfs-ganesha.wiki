@@ -67,9 +67,9 @@ Note: if you want to restrict the access of GANESHA's SNMP subtree, refer to the
 ==== Compilation ====
 
 By default, GANESHA is compiled without SNMP support. To enable this feature, add -enable-snmp-adm argument to the configure command line.
-<pre>
+```
    ./configure --with-fsal=FUSE --enable-snmp-adm
-</pre>
+```
 
 ==== Configuration ====
 
@@ -89,7 +89,7 @@ It must include the following parameters:
 ***export_fsal_calls_detail: indicates if detailled stats about filesystem calls are exported.
 
 E.g:
-<pre>
+```
 SNMP_ADM
 {
     snmp_agentx_socket = "tcp:localhost:761";
@@ -105,7 +105,7 @@ SNMP_ADM
     export_cache_inode_calls_detail = FALSE;
     export_fsal_calls_detail = FALSE;
 }
-</pre>
+```
 
 === Browsing GANESHA's SNMP tree ===
 
@@ -143,13 +143,13 @@ Figure: GANESHA's SNMP tree
 
 
 Example of snmp_walk on a GANESHA variable:
-<pre>
+```
 > snmpwalk -v 2c -c public localhost  .1.3.6.1.4.1.12384.999.2.0.4
 SNMPv2-SMI::enterprises.12384.999.2.0.4.0 = STRING: "cache_nb_entries"
 SNMPv2-SMI::enterprises.12384.999.2.0.4.1 = STRING: "number of entries in cache"
 SNMPv2-SMI::enterprises.12384.999.2.0.4.2.0 = STRING: "INTEGER"
 SNMPv2-SMI::enterprises.12384.999.2.0.4.2.1 = INTEGER: 51
-</pre>
+```
 
 ==== Using the SNMP client provided with GANESHA ====
 
@@ -161,7 +161,7 @@ It is located in the 'snmp_adm/client' directory of GANESHA's distribution, and 
 ==== snmp_adm client configuration file ====
 
 If you're bored of typing OIDs, SNMP version, community name and all that stuff, just create a .snmp_adm.conf file in your home (with mode 600) with the following lines inside:
-<pre>
+```
 host       <snmpd_address>[:<snmpd_port>]
 product_id <the product id of your favorite NFS server>
 
@@ -172,13 +172,13 @@ auth_pass "password"
 enc_pass "password"
 # user name
 sec_name "snmpadm"
-</pre>
+```
 
 
 ==== SNMP relative options ====
 If you don't want to use a configuration file, or if you want to overwrite the values it specifies, you can indicate them on snmp_adm command line:
 
-<pre>
+```
 SNMP relative options:
 
   -s <host>[:port] : the host where SNMP server is running
@@ -190,14 +190,14 @@ SNMP relative options:
   -X <pass>: password for SNMPv3.
   -u <secname>: security name for SNMPv3.
   -f <path>: path to the configuration file
-</pre>
+```
 
 ==== snmp_adm commands ====
 The main command you will use is 'snmp_adm liststat'. When used without options, it only displays the list of available variables. When used with '-d' it displays the description of each variable. When used with '-v' it displays the values of variables. You can also specify an expression, so only the variables whose name contains this expression will be displayed.
 
 E.g:
 
-<pre>
+```
 > ./snmp_adm -v liststat cache
 
 Statistics for product_id=2:
@@ -214,6 +214,5 @@ cache_nbset                    INTEGER    5465
 cache_nbtest                   INTEGER    0
 cache_nbget                    INTEGER    6243
 cache_nbdel                    INTEGER    132
-</pre>
-
+```
 
