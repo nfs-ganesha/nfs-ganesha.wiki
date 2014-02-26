@@ -87,3 +87,32 @@ server needs to maintain some statistics about how many times the file has been 
 recalled, and the average time a particular client held a delegation. With this information, the
 server can make better decisions as to which files are worth the overhead of delegating to a
 client or whether the drawbacks outweigh the benefits.
+
+The server shall construct a unique token stateid for delegations. As per section 10.4 of
+[RFC3530bis](http://tools.ietf.org/html/draft-ietf-nfsv4-rfc3530bis-31), the delegation stateid is
+separate and distinct from the OPEN stateid. The delegation stateid differs in that it is associated
+with a client ID and may be used on behalf of all the open-owners for the given client. Once granted,
+a delegation behaves in most ways like a lock in that it maintains an associated lease that is subject
+to renewal via the RENEW operation. However, unlike a lock, a second client performing an operation
+that conflicts in access mode to a delegated file, will cause the server to recall the delegation.
+
+At the bottom of section 10.4.6, we find the following language:
+
+> When the client holds a delegation, it cannot rely on operations,
+except for RENEW, that take a stateid, to renew delegation leases
+across callback path failures. The client that wants to keep
+delegations in force across callback path failures must use RENEW
+to do so.
+
+The client may issue other operations that inherently update the lease, however, it is only via the
+RENEW operation that the server can communicate back to the client if there is a problem with
+the callback path. Therefore, a client MUST continue the use of RENEW to get callback path
+status information and take corrective action if needed. This implementation will not be tolerant
+of rogue or stuck clients that are not in compliance with the specification's recommendations.
+
+The criteria for granting delegations can either be some mechanism defined as part of managing
+the delegation state, or it can be something that can be left as an FSAL API, if the underlying
+file-system can provide a richer set of policies on **_when_** to delegate a file. Initially,
+however, ganesha will need _some_ set of heuristics to delegate a file based on statistical
+data collected over time. _**We invite the community to help define this in a way that works
+in a general way for all FSAL's**_
