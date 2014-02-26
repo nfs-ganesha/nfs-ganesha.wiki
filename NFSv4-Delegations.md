@@ -56,3 +56,34 @@ the client starts flushing cached data (assuming large amounts of data), the ser
 lenient as to much time (measured in lease periods) it may grant the client and to be able to finish
 and issue DELEGRETURN.
 
+## Design Details
+
+### Delegation Grants
+
+As described in [RFC3530bis](http://tools.ietf.org/html/draft-ietf-nfsv4-rfc3530bis-31), an NFSv4 server grants a delegation in response to an OPEN
+request. However, it is completely within the server's purview whether a delegation is granted or
+not, so clients should not assume that a delegation will be granted. When a server indeed does
+grant a delegation, additional state is created in the server in order to track the delegation (or
+delegations, plural, in the case of READ delegations) on that file. This state remains in effect
+while the delegation is outstanding and in the normal case, a client returns the delegation via the
+DELEGRETURN op, which in turn destroys the server state associated with the delegation for that
+file, for that client.
+
+In order to be able to provide delegations, the server needs a way to communicate with the
+client that was granted the delegation, that it is time to return control over to the server. This
+communication channel is done via a callback RPC path. The callback path needs to be
+established as part of a client original handshake with the server. The most natural place to do
+this, from a protocol perspective, is in either SETCLIENTID or SETCLIENTID_CONFIRM. As
+previously noted, _**if a callback path cannot be established from the server to the client,**_
+_**delegations will not be possible**_. Performing this check early on is the right place since the
+callback path is a clientid entity; moreover, it allows the server to create the callback path and
+have it handy for future use. `nfs4_op_setclientid_confirm() → rpc_cb_null()`
+
+The server will attempt to pro actively detect if a file has been delegated and recalled in rapid
+succession for a tuneable set number of times. If this is the case, this would indicate the file is
+being delegated to a client and it gets immediately recalled because it is either a hot file that is
+being opened in conflicting ways from separate clients. In order to detect such behavior, the
+server needs to maintain some statistics about how many times the file has been delegated,
+recalled, and the average time a particular client held a delegation. With this information, the
+server can make better decisions as to which files are worth the overhead of delegating to a
+client or whether the drawbacks outweigh the benefits.
