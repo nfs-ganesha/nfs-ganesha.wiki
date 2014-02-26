@@ -49,6 +49,7 @@ In summary...
 server will NOT grant any delegations if it has no reliable way to recall said delegation; this is
 especially crucial when a WRITE delegation has been granted to a client that may have substantial
 data cached locally, that needs to be pushed to the server's stable storage.
+
 * As per [RFC3530bis](http://tools.ietf.org/html/draft-ietf-nfsv4-rfc3530bis-31), any client that does not respond to a CB_RECALL w/in the lease period, risks
 the delegation for the file being revoked by the server. However, if in response to the CB_RECALL,
 the client starts flushing cached data (assuming large amounts of data), the server can be more
