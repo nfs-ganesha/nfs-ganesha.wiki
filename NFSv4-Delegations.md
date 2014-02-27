@@ -124,3 +124,5 @@ an opportunity to leverage the underlying file-system's cluster management softw
 conflicting access to actively delegated files. Whether the access is via NFSv3, NFSv4.0, cifs,
 or local node access, the underlying file-system already has the infrastructure to deal with
 such events in order to maintain coherency across the cluster. 
+
+### ... more to come ... =^)
