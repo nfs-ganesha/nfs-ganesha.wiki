@@ -112,7 +112,15 @@ of rogue or stuck clients that are not in compliance with the specification's re
 
 The criteria for granting delegations can either be some mechanism defined as part of managing
 the delegation state, or it can be something that can be left as an FSAL API, if the underlying
-file-system can provide a richer set of policies on **_when_** to delegate a file. Initially,
+file-system can provide a richer set of policies on **when** to delegate a file. Initially,
 however, ganesha will need _some_ set of heuristics to delegate a file based on statistical
 data collected over time. _**We invite the community to help define this in a way that works
 in a general way for all FSAL's**_
+
+### Conflict Detection
+
+Most of ganesha's supported back end file systems are clustered in nature. This provides ganesha
+an opportunity to leverage the underlying file-system's cluster management software to detect
+conflicting access to actively delegated files. Whether the access is via NFSv3, NFSv4.0, cifs,
+or local node access, the underlying file-system already has the infrastructure to deal with
+such events in order to maintain coherency across the cluster. 
