@@ -9,7 +9,7 @@ First install some dependencies (assuming rhel6):
     yum install -y autoconf libtool librdmacm libibverbs
 </pre>
 
-To install mooshika:
+Build/install mooshika:
 <pre>
     git clone https://github.com/martinetd/mooshika.git
     cd mooshika
@@ -20,11 +20,15 @@ To install mooshika:
     make install
 </pre>
 
-To install softiwarp:
+Build/install softiwarp:
 <pre>
     git clone https://git.gitorious.org/softiwarp/kernel.git
 
     git clone https://git.gitorious.org/softiwarp/userlib.git
+</pre>
+
+Build/install Ganesha with patched libntirpc:
+<pre>
 </pre>
 
 To start using softiwarp, load the modules:
