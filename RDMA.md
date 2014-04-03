@@ -6,33 +6,33 @@ Mooshika is an RDMA abstraction layer that is used in libntirpc.
 
 First install some dependencies (assuming rhel6):
 <pre>
-    # yum install -y autoconf libtool librdmacm libibverbs
+    yum install -y autoconf libtool librdmacm libibverbs
 </pre>
 
 To install mooshika:
 <pre>
-    # git clone https://github.com/martinetd/mooshika.git
-    # cd mooshika
-    # git checkout -b next remotes/origin/next
-    # ./autogen.sh
-    # ./configure
-    # make
-    # make install
+    git clone https://github.com/martinetd/mooshika.git
+    cd mooshika
+    git checkout -b next remotes/origin/next
+    ./autogen.sh
+    ./configure
+    make
+    make install
 </pre>
 
 To install softiwarp:
 <pre>
-    # git clone https://git.gitorious.org/softiwarp/kernel.git
+    git clone https://git.gitorious.org/softiwarp/kernel.git
 
-    # git clone https://git.gitorious.org/softiwarp/userlib.git
+    git clone https://git.gitorious.org/softiwarp/userlib.git
 </pre>
 
 To start using softiwarp, load the modules:
 <pre>
-    # modprobe ib_uverb
-    # modprobe ib_uverbs
-    # modprobe rdma_ucm
-    # modprobe siw         # software iwarp module
+    modprobe ib_uverb
+    modprobe ib_uverbs
+    modprobe rdma_ucm
+    modprobe siw         # software iwarp module
 </pre>
 
 To see if an RDMA device is detectable, run this Mooshika tool:
@@ -46,11 +46,11 @@ To see if an RDMA device is detectable, run this Mooshika tool:
 
 To NFS mount using RDMA:
 <pre>
-    $ mount -t nfs -o vers=4,port=20049,rdma localhost:/home /mnt/temp
+    mount -t nfs -o vers=4,port=20049,rdma localhost:/home /mnt/temp
 </pre>
 
 To run a test server and test client:
 <pre>
-    $ mooshika/src/tests/nfsv4_client -s    # this starts a test server
-    $ mooshika/src/tests/nfsv4_client -c    # this starts a test client
+    mooshika/src/tests/nfsv4_client -s    # this starts a test server
+    mooshika/src/tests/nfsv4_client -c    # this starts a test client
 </pre>
