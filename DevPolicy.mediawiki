@@ -292,6 +292,38 @@ There are a few simple rules for preparing a good patch.
 ; Some Comfort
 : My first patches to the Linux kernel staging tree got kicked back multiple times until I got GKH's process right.  Once I learned the drill, all was well.  Greg is a great guy.
 
+=== Using Git Hooks ===
+In order to help in formatting commits and commit messages, git hooks can be used.
+Those hooks are scripts called back at various steps of the commit process. Those of interest are '''pre-commit''' and '''commit-msg'''. 
+
+The first one, pre-commit, will be used to force checkpatch.pl compliancy. If checkpatch.pl fails on the patch, then the commit won't be possible. The second one is managing SoB. If comitter forgot to add his SoB to the commit (calling git commit -s), and so the SoB is missing, the the hook will automatically add the SoB to the message. 
+
+Source code of '''pre-commit''' is
+  #!/bin/bash
+  
+  if git rev-parse --verify HEAD 2>/dev/null >/dev/null
+  then
+          against=HEAD
+  else
+          # Initial commit: diff against an empty tree object
+          against=4b825dc642cb6eb9a060e54bf8d69288fbee4904
+  fi
+  
+  topdir=$(git rev-parse --show-toplevel)
+  exec git diff --cached  $against | $topdir/src/scripts/checkpatch.pl \
+                --no-signoff -q -
+
+Source code of '''commit-msg''' is
+  #!/bin/sh
+  #
+  SOB=$(git var GIT_AUTHOR_IDENT | sed -n 's/^\(.*>\).*$/Signed-off-by: \1/p')
+  grep -qs "^$SOB" "$1" || echo "$SOB" >> "$1"
+
+In src/scripts/git_hooks, the script '''install_git_hooks.sh''' will install those hooks at the right place.
+This is a per repository setup, you'll have to do it on every clone of the ganesha repo that you are using. 
+
+For some good reasons, you may not want to run hooks. For example, you do a temporary commit for testing new code and do not care yet for checkpatch.pl compliancy. Running git with ''--no-verify'' (e.g. ''' git commit --no-verify -a -m "Tmp commit : do not push this to Jim"''') will disable hooks.
+
 === Logical Flow and Bisecting ===
 This may be a new concept to developers who have grown up with more centralized source management.
 In those environments, the style gravitates toward large, aggregated changes.
