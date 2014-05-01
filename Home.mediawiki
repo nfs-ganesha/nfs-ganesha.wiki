@@ -17,7 +17,10 @@ Our previous release is [[Version15|Version 1.5]].  Users of this and earlier re
 to devote resources to fix issues with this release.
 
 This last release cycle was long (over 18 months).  We are moving to a much shorter release cycle of no more than 6 months.  Our
-tentative schedule for Version 2.1 is January-February 2014. See the [[Version21|V2.1 page]] for the details.
+tentative schedule for Version 2.1 is May 2014. See the [[Version21|V2.1 page]] for the details.
+
+As we are getting close to released 2.1, we have started 2.2 planning. We plan to tag 2.2 in Aug 2014.
+For more details see [[Version22|V2.2 page]]
 
 == Source Code Availability ==
 Our supported releases are available as tarball downloads.
