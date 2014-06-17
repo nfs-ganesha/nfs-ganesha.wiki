@@ -90,6 +90,10 @@ particular areas.  Their review and suggestions are important.
 | PROXY FSAL
 | Max Matveev
 | makc at gmx.co.uk
+|-
+| GLUSTER FSAL
+| Anand Subramanian
+| anands at redhat.com
 |}
 
 The people in this table have been chosen based on their past contributions in those particular areas.  It is not a closed list.  We also and always need reviewers and backup maintainers.  Volunteers are encouraged.
