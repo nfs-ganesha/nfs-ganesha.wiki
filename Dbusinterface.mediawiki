@@ -343,9 +343,9 @@ A search expression is used to identify an export in the configuration file.  Th
 
 ''BlockName'' '''(''' ''ParameterName'' '''=''' ''Value'' ''')'''
 
-The ''BlockName'' is any valid block name recognized by the configuration processor, in this case '''EXPORT'''.  The ''ParameterName'' can be any parameter defined within the block.  It is best to choose one that would uniquely identify the block.  In the export case, any one of the returned values of a ''DisplayExport'' method would work.  The ''Value'' is either a "*" for a wildcard (math anything) or a value that is compared to the corresponding value set in the block.
+The ''BlockName'' is any valid block name recognized by the configuration processor, in this case '''EXPORT'''.  The ''ParameterName'' can be any parameter defined within the block.  It is best to choose one that would uniquely identify the block.  In the export case, any one of the returned values of a ''DisplayExport'' method would work.  The ''Value'' is either a "*" for a wildcard (match anything) or a value that is compared to the corresponding value set in the block.
 
-===== DisplayExport =====
+===== DisplayExport Results =====
 The following table describes the result returned by this method.
 
 {|
@@ -371,7 +371,7 @@ The following table describes the result returned by this method.
 |}
 
 ===== ShowExports Results =====
-The following two tables describe the array of results returned by this method.  There is one array row for each export active in the system.
+The following two tables describe the results returned by this method.  There is one array row for each export active in the system.
 
 {|
 ! Name
