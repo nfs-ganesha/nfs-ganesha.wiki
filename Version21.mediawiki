@@ -1,4 +1,4 @@
-= Version 2.1 Development =
+= Version 2.1 =
 This page captures the details of the new feature in Version 2.1.  For an overview of the release consult the [[ReleaseNotes_2.1|Version 2.1 Release Notes]].  The key features that affect the installation and configuration are:
 
 * Dynamic loading and unloading of exports.
@@ -7,8 +7,38 @@ This page captures the details of the new feature in Version 2.1.  For an overvi
 
 * Re-implementation of the pseudo filesystem.
 
+* Extended alternate groups
+
 == Version 2.1 Feature Details ==
-These tasks have been identified during roadmap planning to be high enough priority to be worked on in the V2.1 window.
+The V2.1 release has been focused on getting a few key features that could not make it into the V2.0 cycle.
+
+=== Dynamic Loading and Unloading of Exports ===
+Previous versions of NFS-Ganesha required a restart of the server whenever the administrator had to modify the exports.  This version of the server now supports the adding and removing of exports.  Dynamic management of exports is via the DBus interface.  This section describes how to use the python based tools.  See the [Dbusinterface|DBus interface] for the protocol details.
+
+The system administrator can add or remove an export with the ''manage_exports'' command.
+
+==== Adding Exports ====
+To add an export, the administrator supplies two arguments to the command and sub-command.  The first argument is the path to a configuration file and the second is an expression that identifies which export in the file is to be added.
+
+<code>
+# manage_exports add /etc/ganesha/my_server.conf 'export(export_id = 14)'
+</code>
+
+The first argument can be any configuration file with the relevant ''EXPORT'' block in it.  Common practice would be to edit the main configuration file or a file it may include.  In this way, if the server must restart, it would come up with the new export included.  This is not a hard requirement however.  One could have some exports in separate files and control them with ''cron'' jobs.
+
+The second argument to the ''add'' command is a description of the export to add.  This example shows the addition of the export with the id of ''14''.  This expression is not limited to the export's id number.  Any export parameter that can uniquely identify the export can be used.  The most common of these would be ''export_id'', ''path'', or ''pseudo''.  See [Dbusinterface|DBus interface] for a more detailed explanation of the expression syntax.
+
+==== Removing Exports ====
+To remove an export, the administrator supplies the export's id to the subcommand.
+
+<code>
+# manage_exports remove 14
+</code>
+
+This example removes the export added in the previous example.
+
+; NOTE:
+: Modifying an export in place is not supported in this release.  In order to do the equivalent, reverse the order of these examples.  First remove the export and then add it using the modified configuration file.
 
 === Configuration File Processing Rework ===
 The configuration file processing infrastructure has improved in many areas:
@@ -59,7 +89,20 @@ There can also be a block for the initialization of the FSAL itself.  Most FSALs
 The server installs all the exports it finds in its configuration file at startup.  An administrator would use one of the administration tools to add or remove an export in a running server.  This is a large topic that is covered in the [DBusExports|Managing Exports with DBus] guide.
 
 === Pseudo Filesystem as a FSAL and Dynamic Exports ===
+The pseudo filesytem infrastructure has been completely re-written.  There are no administrator or user visible changes but the new structure makes dynamic exports possible.  The old infrastructure which was special case code is now replaced by an internal FSAL that manages an internal filesystem backend that is based on the ''pseudo'' and ''path'' parameters of exports.  The pseudo FSAL implicitly exports the following:
+
+<pre>
+EXPORT {
+	Export_ID = 1;
+	Pseudo = /;
+	Path = /;
+	Access_type = RO;
+}
+</pre>
+
+Export 1 with a path of "/" is treated as the pseudo filesystem.  One could use a local filesystem as persistant storage for a pseudo filesystem by defining it with an ID of 1 and a pseudo path of "/".  Nothing is really gained by this but it is possible given the implementation.
 
 === Extended Alternate Groups ===
 The NFSv3 protocols made a number of assumptions and design choices that are no longer appropriate in modern, enterprise environments.  One of these is the way user credentials are passed from the client to the server.  One of these limitations is the size limitation of only 16 alternate groups in the credentials for a request.  Many enterprise environments require more than 16 groups.  See the [Configurationfile|configuration file page] for the administrative details.
 
+This is a per export option controlled by the boolean parameter ''Manage_gids''.  If this parameter is ''true'' for an export, the alternate groups from an AUTH_SYS request credential are replaced by the alternate groups supplied by the server system.  This removes the 16 group limit imposed by AUTH_SYS.
