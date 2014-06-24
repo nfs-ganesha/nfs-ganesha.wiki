@@ -26,7 +26,7 @@ To add an export, the administrator supplies two arguments to the command and su
 
 The first argument can be any configuration file with the relevant ''EXPORT'' block in it.  Common practice would be to edit the main configuration file or a file it may include.  In this way, if the server must restart, it would come up with the new export included.  This is not a hard requirement however.  One could have some exports in separate files and control them with ''cron'' jobs.
 
-The second argument to the ''add'' command is a description of the export to add.  This example shows the addition of the export with the id of ''14''.  This expression is not limited to the export's id number.  Any export parameter that can uniquely identify the export can be used.  The most common of these would be ''export_id'', ''path'', or ''pseudo''.  See [Dbusinterface|DBus interface] for a more detailed explanation of the expression syntax.
+The second argument to the ''add'' command is a description of the export to add.  This example shows the addition of the export with the id of ''14''.  This expression is not limited to the export's id number.  Any export parameter that can uniquely identify the export can be used.  The most common of these would be ''export_id'', ''path'', or ''pseudo''.  See [[Dbusinterface|DBus interface]] for a more detailed explanation of the expression syntax.
 
 ==== Removing Exports ====
 To remove an export, the administrator supplies the export's id to the subcommand.
