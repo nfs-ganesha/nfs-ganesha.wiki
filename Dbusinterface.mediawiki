@@ -324,9 +324,54 @@ is generated from the '''export''' blocks defined in the configuration file.
 The export manager has an introspectable interface that is generated for all its interfaces and methods.
 
 ==== org.ganesha.nfsd.exportmgr ====
-This interface is used to manage exports.  It currently only has one method, '''ShowExports''' although more are coming.
+This interface is used to manage exports.  There are currently four methods defined in this interface.  All of them use the DBus status handling.
 
-The '''ShowExports''' method takes no input arguments but does return the following:
+;AddExport
+: This method takes two arguments.  The first argument is the path name in the server's local filesystem for the configuration file to be processed.  The second argument is a string that is a search expression that describes the block to be processed.
+
+;RemoveExport
+: This method takes a single integer argument that identifies the export by its ID parameter.  A future version of this method may take an expression similar to the ''AddExport'' method.
+
+;DisplayExport
+: This method takes a single integer argument that identifies the export by its ID parameter.  It returns four values described in the table below.
+
+;ShowExports
+: This method takes no input arguments.  It returns an array of exports as described below.
+
+===== AddExport Search Expressions =====
+A search expression is used to identify an export in the configuration file.  This is the first use of these configuration file search expressions but this can be applied to any block in a parsed configuration.  The expression uses the following form:
+
+''BlockName'' '''(''' ''ParameterName'' '''=''' ''Value'' ''')'''
+
+The ''BlockName'' is any valid block name recognized by the configuration processor, in this case '''EXPORT'''.  The ''ParameterName'' can be any parameter defined within the block.  It is best to choose one that would uniquely identify the block.  In the export case, any one of the returned values of a ''DisplayExport'' method would work.  The ''Value'' is either a "*" for a wildcard (math anything) or a value that is compared to the corresponding value set in the block.
+
+===== DisplayExport =====
+The following table describes the result returned by this method.
+
+{|
+! Name
+! Type
+! Details
+|-
+| id
+| integer
+| The export ID
+|-
+| fullpath
+| string
+| The path to the root point in the backend filesystem to be exported
+|-
+| pseudopath
+| string
+| The path in the pseudo filesystem where the ''fullpath'' is to be "mounted". i.e. the junction
+|-
+| tag
+| string
+| An alternate export name to be used by NFSv3 mount requests.  It is similar to ''pseudopath'' except that it is a token symbol, not a path.
+|}
+
+===== ShowExports Results =====
+The following two tables describe the array of results returned by this method.  There is one array row for each export active in the system.
 
 {|
 ! Name
@@ -343,7 +388,7 @@ The '''ShowExports''' method takes no input arguments but does return the follow
 |}
 
 ;NOTE
-: The interface does not have a '''status''' or '''error''' field.  This is an oversight but there are really only two replies possible.  It will always return '''time''' but it can return an empty '''exports''' array which indicates that there are no exports defined in the server.
+: The interface does not have a '''status''' or '''error''' field.  It will always return '''time''' but it can return an empty '''exports''' array which indicates that there are no exports defined in the server.
 
 The export table is an array of structs, each of which describes the statistics state
 of the export.  There is one row per export of the following form:
