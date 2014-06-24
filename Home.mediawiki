@@ -9,17 +9,16 @@ This is an Open Source project with an active community of both company sponsore
 This Wiki is the primary location for all current information about the project and its software releases.
 
 == Release Status ==
-Our current release is [[Version20|Version 2.0]].  This is a significant update with lots of new features and improved stability
-and protocol correctness.  We recommend that users upgrade to this version.  See the [[ReleaseNotes_2.0|Release Notes]] for
+The following about V2.1 is '''Preliminary'''.  V2.1 release is very soon but not officially done yet.
+
+Our current release is [[Version21|Version 2.1]].  This is a significant update that supports dynamic loading and unloading of exports.  It also improves stability
+and protocol correctness.  We recommend that users upgrade to this version.  See the [[ReleaseNotes_2.1|Release Notes]] for
 details.
 
-Our previous release is [[Version15|Version 1.5]].  Users of this and earlier releases are urged to upgrade as we are unable
-to devote resources to fix issues with this release.
+Our previous release are [[Version20|Version 2.0]] and [[Version15|Version 1.5]].  Users of this and earlier releases are urged to upgrade as we are unable
+to devote resources to fix issues with these releases.
 
-This last release cycle was long (over 18 months).  We are moving to a much shorter release cycle of no more than 6 months.  Our
-tentative schedule for Version 2.1 is May 2014. See the [[Version21|V2.1 page]] for the details.
-
-As we are getting close to released 2.1, we have started 2.2 planning. We plan to tag 2.2 in Aug 2014.
+We have started 2.2 planning and will start pushing development work as soon as V2.1 ships. We plan to tag 2.2 in Aug 2014.
 For more details see [[Version22|V2.2 page]]
 
 == Source Code Availability ==

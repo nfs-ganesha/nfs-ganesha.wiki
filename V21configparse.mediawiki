@@ -12,5 +12,5 @@ The configuration file is processed by a combination of a Bison/Flex parser and 
 This task unifies all the processing into common functions that are driven by simple static tables.  This consolidates the code and standardizes error handling and reporting.
 
 == Status ==
-Code is in progress and a current review branch is [http://github.com/lieb/nfs-ganesha/tree/config_review config_review branch].
+The first commits of this work appeared in [[https://github.com/nfs-ganesha/nfs-ganesha/tree/V2.1-dev_3|V2.1-dev_3]].
 

@@ -20,6 +20,8 @@ A lot of new features and capabilities have been added in this long but very act
 
 * The configuration parsing/processing subsystem has been rewritten to improve stability, parameter validation, and error reporting diagnostics.
 
+* We now use the Coverity service for open source projects.  This has improved our code tremendously.
+
 == Software Availability ==
 The software is available in source form from our [https://github.com/nfs-ganesha/nfs-ganesha Github site].  Source tarballs are also available on the Github site.
 
@@ -28,7 +30,7 @@ The source includes '''ntirpc''' which is a new TIRPC library based on the origi
 We use signed, annotated tags to mark our official releases.  Our release tarballs are only made available using these signed tags.
 
 ; NOTE
-: The fingerprint of the GPG key used to sign each release is bd0530f5.
+: The fingerprint of the GPG key used to sign this release is bd0530f5.
 
 NFS-Ganesha has been packaged for the Fedora distribution.  Packages are available for Fedora starting with Fedora 20.  These packages will be upgraded to V2.1 very soon after our release.  These RPMs are available from the Fedora distribution sites.  The packages are also built for EPEL6 and EPEL7.
 
@@ -50,7 +52,7 @@ NFSv4.0, v4.1 and V4.2 are supported.  pNFS is supported where the FSAL is the b
 The server supports the 9P.2000L protocol.  This is a light(er) weight remote filesystem protocol that originated with AT&T Bell Labs Plan 9, their "next generation" UNIX.  The primary client for this service is the 9P client in Linux.
 
 == File System Backends ==
-The FSAL API, introduced in V2.0, has been changed in V2.1.  The API version has been incremented to show this.  Any V2.0 FSALs that are not part of the release will require changes in order to build and run.
+The FSAL API, introduced in V2.0, has been changed in V2.1.  The API version has been incremented to show this.  Any V2.0 FSALs that are not part of the release will require some changes and a re-build in order run.
 
 === CEPH ===
 The Ganesha Ceph FSAL provides a Ganesha re-export mapping to one or more CephFS clusters (1 per export).  Internally, the driver uses the libcephfs library interface to Ceph.
@@ -84,9 +86,12 @@ The PROXY FSAL attaches to its backend as an NFSv4.0 client.  This FSAL would ac
 The PT FSAL is designed for use with IBM's Protectier backup appliance. PT FSAL is not backed by a real filesystem and filesystem interface is offered by  PT vtfd server through ccl library. This FSAL is not currently built by default. 
 
 === VFS ===
-The VFS FSAL can use any Posix filesystem available to the operating system.  The only requirement is that the filesystem be able to generate and use "file handles".  The XFS filesystem in Linux has supported a file handle interface for some time.  The FSAL can be forced to use XFS only handles with an option in the export definition. This can be a workaround for older Linux kernels.  A generic set of file handle manipulation system calls were added to Linux in version 2.6.38 so any Linux system newer than that kernel can support any filesystem type.  This is the default handle management for this FSAL.
+The VFS FSAL can use any Posix filesystem available to the operating system.  The only requirement is that the filesystem be able to generate and use "file handles".   A generic set of file handle manipulation system calls were added to Linux in version 2.6.38 so any Linux system newer than that kernel can support any filesystem type.
 
 The VFS FSAL also supports pNFS layouts with the EXOFS filesystem on Linux and the PanFS (Panasas proprietary) filesystem on Linux and FreeBSD.  It is enabled by an option in the export definition.
+
+=== XFS ===
+The XFS filesystem in Linux has supported a file handle interface for some time.  This FSAL can be used as a workaround for older Linux kernels with XFS filesystems.  Note that this FSAL is not required to support XFS on newer kernels and does not support non-XFS filesystems on older kernels.
 
 === ZFS ===
 The ZFS filesystem is supported via the libzfswrap library from the FUSE/Linux project.  The library is included in the "contrib" directory of the source.  Consult the [http://zfs-fuse.net FUSE/Linux website] for details.  ZFS "pools" can be managed either as storage partitions or as flat files within another filesystem.  Note that this is not actively supported although it does build.
@@ -103,7 +108,7 @@ The configuration file parsing and processing component has been rewritten.  The
 
 * Every parameter has defined range limits and defaults and validation based on those ranges.  These are documented in the sample configurations and the project wiki.
 
-* The use of defaults is now consistent.  If the default is satisfactory, it does not need to be specified in the configuration file.  This makes it possible to have a simple, useable configuration file possible.  A valid configuration with just a single EXPORT block in it is now possible.
+* The use of defaults is now consistent.  If the default is satisfactory, it does not need to be specified in the configuration file.  This makes it possible to have a simple, small, and useable configuration file possible.  A valid configuration with just a single EXPORT block in it is now possible.
 
 * The file parser has been extended to record the file name and line number of each parameter.  This greatly improves error reporting to the log.
 
@@ -122,11 +127,13 @@ The DBus is the primary server administration interface.  Every DBus interface i
 
 * The administrative command to shutdown the server is more reliable now that export removal is fully supported.
 
+* Statistics have been extended to count and report a larger set of operations.  The I/O statistics have also been refined to report NFSv4.2 operations separately.
+
 == Support ==
 Version 2.1 of NFS Ganesha is a significant enhancement to the software.  Our very active development community includes commercial companies who are using NFS Ganesha as an embedded component of their product.  The only available commercial support is by these companies for their product with an embedded version of the server.  As an Open Source project we have limited resources to provide significant support to older releases of the software.  Therefore, users of older versions of NFS Ganesha are urged to upgrade to V2.1.
 
 ; NOTE
-: There is no special, extended features or "enterprise" version of NFS Ganesha.  The core server and FSAL code is common and available.  The only code that is not fully shared is an underlying backend filesystem and, in some instances, the backend filesystem support library that its FSAL calls.
+: There is no special, extended features or "enterprise" version of NFS Ganesha.  The core server and FSAL code is common and available.  The only code in a commercial product that might not fully shared would be extra administration tools, packaging, and possibly the underlying backend filesystem and, in some instances, its the backend filesystem support library.
 
 === Bug Reporting ===
 Red Hat has provided Bugzilla instance for the project.  This is available at [https://bugzilla.redhat.com Red Hat Bugzilla].  You can find us by the '''Browse''' link followed by selecting the '''nfs-ganesha''' project/package under the '''Community''' category.  This bug database is publicly readable but you will need to have a bugzilla account in order to file a bug.  Please use the mailing list for questions and reserve the Bugzilla for bug reports.
@@ -144,4 +151,4 @@ These issues have been identified at the time of Version 2.1 release.
 
 * Exports can added and removed via DBus commands.  Modification in place however is not present yet.
 
-* The PROXY FSAL has some issues that are being addressed.  It is not a critical component for release so it will ship with these issued deferred to a maintenance update..
+* The PROXY FSAL has some issues that are being addressed.  It is not a critical component for the V2.1 release so it will ship with these issued deferred to a maintenance update.

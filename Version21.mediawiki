@@ -1,26 +1,65 @@
 = Version 2.1 Development =
-This page captures the details of planning and designs for Version 2.1. We also list future versions here to capture the content for tasks that cannot make the V2.1 schedule or priorities.
+This page captures the details of the new feature in Version 2.1.  For an overview of the release consult the [[ReleaseNotes_2.1|Version 2.1 Release Notes]].  The key features that affect the installation and configuration are:
 
-== Version 2.1 Tasks ==
+* Dynamic loading and unloading of exports.
+
+* Rewrite of the configuration file processing.
+
+* Re-implementation of the pseudo filesystem.
+
+== Version 2.1 Feature Details ==
 These tasks have been identified during roadmap planning to be high enough priority to be worked on in the V2.1 window.
 
 === Configuration File Processing Rework ===
-This task improves the configuration file parsing and processing to support the following:
+The configuration file processing infrastructure has improved in many areas:
 
-* Better log message diagnostics (include file and line numbers)
+* Better log message diagnostics.  Log messages now include the file name and line number so administators can more easily find problem areas in their configuration files.  Log messages are now more precise and consistant.  In other words, an error message about a parameter exceeding its range is the same for any case of out-of-range errors.
 
-* Safe configuration file reloads
+* Consistant and complete parameter validation.  All parameters are described by structured tables which contain the type, minimum, maximum, and default values for the parameter. The common processing functions reference these tables in processing.  Every parameter is validated against these values.  In addition, additional parameter block inclusive validations are performed to validate the relationships among parameters.
 
-* Support DBus runtime changes to configuration file parameters
+* These tables are structured so that the DBus services can use them for modifying parameters at runtime.  This capability will be completed in a future release.
 
-* Support dynamic export add/delete
+The motivation for this work was to make the managing of dynamic exports easier.  A new export can now be completely filled out and validated before it is installed. This is necessary because exports must be unique in order for lookups to be consistent.  This release only supports the addition of unique new exports.  A future release will extend this to the modification of an existing export.
 
 The details and discussion are [[V21ConfigParse|here]].
 
 This is tracked in [http://bugzilla.redhat.com/show_bug.cgi?id=1051702 BZ #105551702].
 
+==== Configuation File Changes ====
+The basic syntax of the configuration file remains the same as in earlier versions but a number of parameters have either been changed or removed entirely.  A number of individual parameters which served no purpose anymore were removed.  These are reported to the log as non-fatal events and ignored.  The system administrator should review the startup log and edit the configuration to remove these no longer useful messages.
+
+The '''FSAL''' block has been removed entirely.  This was originally meant to tell the server the location for the shared object that implements the named FSAL.  One undesireable side effect of this method was that all of the shared objects named in this block got loaded regardless of whether it would be used.  The new method now automatically loads a fsal when it is first encountered in an '''EXPORT''' block.
+
+; NOTE
+: There used to be a parameter to set the name of a FSAL.  This has been removed.  A FSAL name is hardwired into the code.  These names are assigned when the FSAL source is added to the server.
+
+The following configuration file fragment illustrates the new management of FSALs.  The first fragment is for an export that uses the VFS FSAL.
+
+<pre>
+EXPORT {
+	Export_ID = 32;
+	Path = /home/test;
+	Pseudo = /test;
+	...
+	FSAL {
+		Name = VFS;
+		pnfs = true;
+	}
+	...
+}
+</pre>
+
+The ''Export_ID'', ''Path'', and ''Pseudo'' keywords and their values are typical of previous usage.  The addition is the '''FSAL''' sub-block.  This is similar to the V2.0 configuration but how it works has changed.  The FSAL itself is not loaded until it is encountered in an '''EXPORT''' block.  This means that only those FSALs that have export references will be loaded and all additional exports that use the FSAL will use the already loaded module.  The '''Name''' parameter identifies the FSAL as noted above and is consumed by the export processing.  This is all that is required to connect an export to a FSAL and to get it loaded in the server.
+
+The '''pnfs''' parameter is passed to the FSAL itself for processing.  In this case, the VFS FSAL can operate in both ''pnfs'' mode, i.e. it can offer layouts to clients, and non-pnfs mode e.g. simple exports of local filesystems.  These extra parameters are FSAL specific which makes the coding simpler and the config file sensible.
+
+There can also be a block for the initialization of the FSAL itself.  Most FSALs do not need this but the capability is there.  This is a behavior carried unchanged from V2.0.  The block is processed only once and done right after the FSAL is loaded by the first referencing export.
+
+==== Managing Exports via DBus ====
+The server installs all the exports it finds in its configuration file at startup.  An administrator would use one of the administration tools to add or remove an export in a running server.  This is a large topic that is covered in the [DBusExports|Managing Exports with DBus] guide.
+
 === Pseudo Filesystem as a FSAL and Dynamic Exports ===
 
 === Extended Alternate Groups ===
+The NFSv3 protocols made a number of assumptions and design choices that are no longer appropriate in modern, enterprise environments.  One of these is the way user credentials are passed from the client to the server.  One of these limitations is the size limitation of only 16 alternate groups in the credentials for a request.  Many enterprise environments require more than 16 groups.  See the [Configurationfile|configuration file page] for the administrative details.
 
-== Future Tasks ==
