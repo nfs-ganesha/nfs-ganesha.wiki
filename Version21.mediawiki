@@ -83,12 +83,12 @@ EXPORT {
 
 The ''Export_ID'', ''Path'', and ''Pseudo'' keywords and their values are typical of previous usage.  The addition is the '''FSAL''' sub-block.  This is similar to the V2.0 configuration but how it works has changed.  The FSAL itself is not loaded until it is encountered in an '''EXPORT''' block.  This means that only those FSALs that have export references will be loaded and all additional exports that use the FSAL will use the already loaded module.  The '''Name''' parameter identifies the FSAL as noted above and is consumed by the export processing.  This is all that is required to connect an export to a FSAL and to get it loaded in the server.
 
-The '''pnfs''' parameter is passed to the FSAL itself for processing.  In this case, the VFS FSAL can operate in both ''pnfs'' mode, i.e. it can offer layouts to clients, and non-pnfs mode e.g. simple exports of local filesystems.  These extra parameters are FSAL specific which makes the coding simpler and the config file sensible.
+The '''pnfs''' parameter is passed to the FSAL itself for processing.  In this case, the VFS FSAL can operate in both ''pnfs'' mode, i.e. it can offer layouts to clients, and non-pnfs mode e.g. simple exports of local filesystems.  These extra parameters are FSAL specific which makes the coding simpler and the configuration file sensible.
 
 There can also be a block for the initialization of the FSAL itself.  Most FSALs do not need this but the capability is there.  This is a behavior carried unchanged from V2.0.  The block is processed only once and done right after the FSAL is loaded by the first referencing export.
 
 ==== Managing Exports via DBus ====
-The server installs all the exports it finds in its configuration file at startup.  An administrator would use one of the administration tools to add or remove an export in a running server.  This is a large topic that is covered in the [DBusExports|Managing Exports with DBus] guide.
+The server installs all the exports it finds in its configuration file at startup.  An administrator would use one of the administration tools to add or remove an export in a running server.  This is a large topic that is covered in the [[DBusExports|Managing Exports with DBus]] guide.
 
 === Pseudo Filesystem as a FSAL and Dynamic Exports ===
 The pseudo filesytem infrastructure has been completely re-written.  There are no administrator or user visible changes but the new structure makes dynamic exports possible.  The old infrastructure which was special case code is now replaced by an internal FSAL that manages an internal filesystem backend that is based on the ''pseudo'' and ''path'' parameters of exports.  The pseudo FSAL implicitly exports the following:
