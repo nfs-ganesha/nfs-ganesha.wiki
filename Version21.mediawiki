@@ -55,8 +55,10 @@ The details and discussion are [[V21ConfigParse|here]].
 
 This is tracked in [http://bugzilla.redhat.com/show_bug.cgi?id=1051702 BZ #105551702].
 
-==== Configuation File Changes ====
+==== Configuration File Changes ====
 The basic syntax of the configuration file remains the same as in earlier versions but a number of parameters have either been changed or removed entirely.  A number of individual parameters which served no purpose anymore were removed.  These are reported to the log as non-fatal events and ignored.  The system administrator should review the startup log and edit the configuration to remove these no longer useful messages.
+
+The new processor reports unknown parameters to the log in an ''event'' level message.  The administrator should examine the log closely for these messages after an upgrade to find and remove obsolete or miss-typed parameters.
 
 The '''FSAL''' block has been removed entirely.  This was originally meant to tell the server the location for the shared object that implements the named FSAL.  One undesireable side effect of this method was that all of the shared objects named in this block got loaded regardless of whether it would be used.  The new method now automatically loads a fsal when it is first encountered in an '''EXPORT''' block.
 
