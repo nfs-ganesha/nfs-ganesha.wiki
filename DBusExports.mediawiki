@@ -38,6 +38,36 @@ Any file access or client mount in ''/fs0'' will use VFS and be read and write. 
 
 * As regular operatations step through the pseudo filesystem paths, each lookup must detect the ''junction'' and move to the appropriate FSAL to continue the lookups.  This also applies if there is only a single (the second) export in the examples.  Lookup operations will detect that there is a transition between filesystem types in the server's local filesystem and do the appropriate thing, using VFS for the first three nodes followed by GPFS for the rest.
 
+== Client Parameters ===
+The '''CLIENT''' sub-block is used for fine grained control of access to the export.  We will discuss the following example.
+
+<pre>
+EXPORT {
+	Path = /srv/fs0;
+	Pseudo = /fs0;
+	Access_type = none;
+	...
+	CLIENT {
+		Access = 192.168.3.4;
+		Access_type = RW;
+	}
+	CLIENT {
+		Access = 192.168.3.0/24;
+		Access_type = RO;
+	}
+}
+</pre>
+
+The export as a whole refuses access to any clients because the access permissions are ''none''.  However, there are two '''CLIENT''' blocks that do allow some access.  There can be any number of '''CLIENT''' blocks defined.  The following is how client access and options are processed on each request.
+
+1. Client 192.168.3.4 gets read-write access because it matches the first '''CLIENT''' block.  The permissions scan stops on this first match.
+
+2. Client 192.168.4.52 only gets read-only access because it does not match the first '''CLIENT''' block but it does match the CIDR address definition of the second one.
+
+3. Client 192.168.5.3 gets no access at all because it does not match any '''CLIENT''' blocks and the export's permissions deny all access.
+
+This rule not only applies to access permissions but the other options as well.  For example, one could set up the same sequence to allow NFSv3 access to some clients and only NFSv4 access to others.
+
 == Using DBus Tools ==
 Version 2.1 adds the capability of managing exports without having to restart the server.  This is an important new feature for enterprise environments where server restarts can be very disruptive.  The ''manage_exports'' command is provided for this purpose.
 

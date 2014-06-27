@@ -43,9 +43,9 @@ This example removes the export added in the previous example.
 === Configuration File Processing Rework ===
 The configuration file processing infrastructure has improved in many areas:
 
-* Better log message diagnostics.  Log messages now include the file name and line number so administators can more easily find problem areas in their configuration files.  Log messages are now more precise and consistant.  In other words, an error message about a parameter exceeding its range is the same for any case of out-of-range errors.
+* Better log message diagnostics.  Log messages now include the file name and line number so administators can more easily find problem areas in their configuration files.  Log messages are now more precise and consistent.  In other words, an error message about a parameter exceeding its range is the same for any case of out-of-range errors.
 
-* Consistant and complete parameter validation.  All parameters are described by structured tables which contain the type, minimum, maximum, and default values for the parameter. The common processing functions reference these tables in processing.  Every parameter is validated against these values.  In addition, additional parameter block inclusive validations are performed to validate the relationships among parameters.
+* Consistent and complete parameter validation.  All parameters are described by structured tables which contain the type, minimum, maximum, and default values for the parameter. The common processing functions reference these tables in processing.  Every parameter is validated against these values.  In addition, additional parameter block inclusive validations are performed to validate the relationships among parameters.
 
 * These tables are structured so that the DBus services can use them for modifying parameters at runtime.  This capability will be completed in a future release.
 
@@ -53,17 +53,15 @@ The motivation for this work was to make the managing of dynamic exports easier.
 
 The details and discussion are [[V21ConfigParse|here]].
 
-This is tracked in [http://bugzilla.redhat.com/show_bug.cgi?id=1051702 BZ #105551702].
-
 ==== Configuration Processing Changes ====
 The basic syntax of the configuration file remains the same as in earlier versions but a number of parameters have either been changed or removed entirely.  A number of individual parameters which served no purpose anymore were removed.  These are reported to the log as non-fatal events and ignored.  The system administrator should review the startup log and edit the configuration to remove these no longer useful messages.
 
 The new processor reports unknown parameters to the log in an ''event'' level message.  The administrator should examine the log closely for these messages after an upgrade to find and remove obsolete or miss-typed parameters.
 
-The '''FSAL''' block has been removed entirely.  This was originally meant to tell the server the location for the shared object that implements the named FSAL.  One undesireable side effect of this method was that all of the shared objects named in this block got loaded regardless of whether it would be used.  The new method now automatically loads a fsal when it is first encountered in an '''EXPORT''' block.
+The top level '''FSAL''' block has been removed entirely.  This was originally meant to tell the server the location for the shared object that implements the named FSAL.  One undesireable side effect of this method was that all of the shared objects named in this block got loaded regardless of whether any of them would be used.  The new method automatically loads a fsal only if and when it is first encountered in an '''EXPORT''' block.
 
 ; NOTE
-: There used to be a parameter to set the name of a FSAL.  This has been removed.  A FSAL name is hardwired into the code.  These names are assigned when the FSAL source is added to the server.
+: There used to be a parameter to set the name of a FSAL.  This has been removed.  A FSAL name is hardwired into the code.  A hard wired, unique FSAL id number is also assigned in the source although there is no administrator or user visible feature that uses it.  These names are assigned when the FSAL source is added to the server.
 
 The following configuration file fragment illustrates the new management of FSALs.  The first fragment is for an export that uses the VFS FSAL.
 
@@ -85,7 +83,7 @@ The ''Export_ID'', ''Path'', and ''Pseudo'' keywords and their values are typica
 
 The '''pnfs''' parameter is passed to the FSAL itself for processing.  In this case, the VFS FSAL can operate in both ''pnfs'' mode, i.e. it can offer layouts to clients, and non-pnfs mode e.g. simple exports of local filesystems.  These extra parameters are FSAL specific which makes the coding simpler and the configuration file sensible.
 
-There can also be a block for the initialization of the FSAL itself.  Most FSALs do not need this but the capability is there.  This is a behavior carried unchanged from V2.0.  The block is processed only once and done right after the FSAL is loaded by the first referencing export.
+There can also be a block for the initialization of the FSAL itself.  These block are named using the FSAL's name.  For example, the parameters in ''VFS { .. }'' contains the module initialization parameters for the VFS FSAL to be processed right after the module is loaded.  Most FSALs do not need this but the capability is there.  This is a behavior carried unchanged from V2.0.  The block is processed only once and done right after the FSAL is loaded by the first referencing export.
 
 ===== Exports and Permissions =====
 Part of the dynamic exports feature set is a more correct and consistent management of sub-mounts and permissions.  Administrators can use these features to handle a number of complex file service requirements.
@@ -113,7 +111,7 @@ EXPORT {
 }
 </pre>
 
-Export 1 with a path of "/" is treated as the pseudo filesystem.  One could use a local filesystem as persistant storage for a pseudo filesystem by defining it with an ID of 1 and a pseudo path of "/".  Nothing is really gained by this but it is possible given the implementation.
+Export 1 with a path of "/" is treated as the pseudo filesystem.  One could use a local filesystem as persistent storage for a pseudo filesystem by defining it with an ID of 1 and a pseudo path of "/".  Nothing is really gained by this but it is possible given the implementation.
 
 === Extended Alternate Groups ===
 The NFSv3 protocols made a number of assumptions and design choices that are no longer appropriate in modern, enterprise environments.  One of these is the way user credentials are passed from the client to the server.  One of these limitations is the size limitation of only 16 alternate groups in the credentials for a request.  Many enterprise environments require more than 16 groups.  See the [Configurationfile|configuration file page] for the administrative details.
