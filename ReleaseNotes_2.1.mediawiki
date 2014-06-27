@@ -10,6 +10,8 @@ A lot of new features and capabilities have been added in this very active devel
 
 * Exports can now be dynamically added or removed.  This is the major feature of this release. Prior versions of the server needed to restart to change exports.
 
+* Exports now properly handles submounted filesystems.  This applies to both submounts in export definitions and submounts in the backend filesystem.
+
 * Some NFSv4.2 support is in place.  The protocol minor version is recognized and some of the new operations are supported.  More will be coming in the future.
 
 * Plan 9 (9P) support is improved.  This is the 9P.2000L level protocol.

@@ -339,11 +339,26 @@ This interface is used to manage exports.  There are currently four methods defi
 : This method takes no input arguments.  It returns an array of exports as described below.
 
 ===== AddExport Search Expressions =====
-A search expression is used to identify an export in the configuration file.  This is the first use of these configuration file search expressions but this can be applied to any block in a parsed configuration.  The expression uses the following form:
+A search expression is used to identify an export in the configuration file.  This is the first use of these configuration file search expressions but this can be applied to any block in a parsed configuration.  The expression uses the following form.  White space is ignored.  Only the tokens are important.
 
 ''BlockName'' '''(''' ''ParameterName'' '''=''' ''Value'' ''')'''
 
 The ''BlockName'' is any valid block name recognized by the configuration processor, in this case '''EXPORT'''.  The ''ParameterName'' can be any parameter defined within the block.  It is best to choose one that would uniquely identify the block.  In the export case, any one of the returned values of a ''DisplayExport'' method would work.  The ''Value'' is either a "*" for a wildcard (match anything) or a value that is compared to the corresponding value set in the block.
+
+This is the simplest expression.  This can be extended in two ways.  The first is a comma separated set of parameters.
+
+''ParameterOne '''=''' ''Value1'' ''',''' ''ParameterTwo '''=''' ''Value2'' ''', ''' ...
+
+Each of these expressions is taken from left to right and the ''',''' is equivalent to a logical AND.  In other words, if ''ParameterOne'' equals ''Value1'' and ''ParameterTwo'' equals ''Value2'', then the whole list is true which means that the block is selected.  If any are not equal, starting with the first, then the block is not selected.
+
+The second case applies to sub-blocks.  In this case, we are selecting a sub-block in the configuration and the match parameters for both must select.  This case looks like,
+
+''BlockName'' '''(''' some-set-of-parameters ''')''' '''.''' ''SubBlockName'' '''(''' subblock-paremeters ''')''' '''.''' ...
+
+If the parameters of ''BlockName'' match, the search continues with its sub-block ''SubBlockName''.  This, like the parameter set, can proceed to an arbitrary depth of sub-blocks.
+
+;NOTE:
+: This selection feature is currently, as of V2.1, only applicable to export blocks but this lookup function and the expression processing can be applied to any configuration block.
 
 ===== DisplayExport Results =====
 The following table describes the result returned by this method.
