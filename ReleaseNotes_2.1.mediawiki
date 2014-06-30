@@ -12,6 +12,14 @@ A lot of new features and capabilities have been added in this very active devel
 
 * Exports now properly handles submounted filesystems.  This applies to both submounts in export definitions and submounts in the backend filesystem.
 
+* The Ganesha Pseudo FS is now more flexible, supported by a special FSAL (FSAL_PSEUDO).
+
+* Ganesha infrastructure is able to properly support export of multiple FSALs.
+
+* Several FSALs (FSAL_VFS, FSAL_XFS, FSAL_GPFS, FSAL_LUSTRE) now properly support export of multiple filesystems, including sub-mounted filesystems (/fs0 and /fs0/some/path/fs1).
+
+* Nested exports (where /export1 and /export1/some/path/export2 are both exported) are properly supported for NFS v4. The two exports may be exported with different FSALs (with some caveats).
+
 * Some NFSv4.2 support is in place.  The protocol minor version is recognized and some of the new operations are supported.  More will be coming in the future.
 
 * Plan 9 (9P) support is improved.  This is the 9P.2000L level protocol.
