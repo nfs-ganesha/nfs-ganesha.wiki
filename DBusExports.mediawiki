@@ -10,7 +10,12 @@ The whole purpose of an export block in the configuration is to describe where i
 A default is what you get if you do not explicitly specify a value for a parameter.  The server has built in defaults for all parameters that are more or less sensible for the majority of configurations.  These can be changed for all exports by using an '''EXPORTS_DEFAULTS''' which is similar to an '''EXPORT''' block but only has permission and transport options.  These override the built-in defaults.  As an export block is processed, all its parameters are first set to a default.  The values server's built-n values are used unless one has been set in the '''EXPORT_DEFAULTS''' block.
 
 === Sub-mounts ===
-NFS-Ganesha allows sub-mounts in both its export definitions and in the backend filesystems.  This can be illustrated by the following namespace.  There is one mount ''/fs0'' and it is exported as such; we ignore that it might actually be ''/srv/fs0'' in the local filesystem.  We also have mounted underneath it ''/fs0/some/path/fs1''.  To make things more fun, ''/fs0'' is ext4 which would use the VFS FSAL and ''/fs1'' is GPFS and use the GPFS FSAL.  If we also have two exports defines as
+NFS-Ganesha infrastructure is able to properly support export of multiple FSALs.  Also, several FSALs (VFS, XFS, GPFS, and LUSTRE) now properly support export of multiple filesystems including sub-mounted filesystems.  Nested exports (where /exp1 and /exp1/some/path/exp2 are both exports) are more properly supported for NFS v4.  Nested exports are mostly supported when the two exports use different FSALs. The Pseudo Filesystem may be used to paste various exports together in a flexible manner.
+
+;NOTE:
+: Version 2.1 behavior is that VFS and XFS support sub-mounted non-XFS file systems, while GPFS doesn't. If you use PseudoFS to paste exports together such that one export is pasted on top of a non-FSAL_PSEUDO export, then you need to have an empty directory in the non-FSAL_PSEUDO exported filesystem to serve as a "mountpoint".  NFSv3 supports nested exports, but not in the same way.
+
+This can be illustrated by the following namespace.  There is one mount ''/fs0'' and it is exported as such; we ignore that it might actually be ''/srv/fs0'' in the local filesystem.  We also have mounted underneath it ''/fs0/some/path/fs1''.  To make things more fun, ''/fs0'' is ext4 which would use the VFS FSAL and ''/fs1'' is GPFS and use the GPFS FSAL.  If we also have two exports defines as
 
 <pre>
 EXPORT {
