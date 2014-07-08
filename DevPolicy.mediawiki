@@ -106,6 +106,9 @@ The '''next''' branch is periodically updated so that developers can rebase
 their work close to the the next merge point.  The next section describes
 how that cycle is managed.
 
+Although we use Git and Github for development, we use a hybrid of both toolsets when publishing new work.
+This is documented in the form of scripts [[GitMerge|Merge Recipes]]
+
 == New Feature Development ==
 This is (or can be) a place of both planned and unplanned chaos.
 The goal of this part of the cycle is to get working new code in so it
