@@ -9,8 +9,6 @@ This is an Open Source project with an active community of both company sponsore
 This Wiki is the primary location for all current information about the project and its software releases.
 
 == Release Status ==
-The following about V2.1 is '''Preliminary'''.  V2.1 release is very soon but not officially done yet.
-
 Our current release is [[Version21|Version 2.1]].  This is a significant update that supports dynamic loading and unloading of exports.  It also improves stability
 and protocol correctness.  We recommend that users upgrade to this version.  See the [[ReleaseNotes_2.1|Release Notes]] for
 details.
