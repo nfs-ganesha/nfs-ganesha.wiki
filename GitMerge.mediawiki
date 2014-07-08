@@ -1,5 +1,6 @@
 = Merge Cycle Git Recipes =
 These recipes in the form of bash scripts have been developed over the last few releases.  Although we use Github as our official repository, we don't use all of their tools in our workflow.
+
 This page describes the process I (Jim Lieb) used during the V1.5 thru V2.1 cycles.
 I use the terms ''release'' and ''merge'' interchangibly below.  Either one represents a change in the public repository with new bits.  Merges usually refer to the weekly release of a merge of current work.
 A stable release refers to the next level where the ''master'' branch is updated with a supported version.
@@ -12,7 +13,7 @@ Instead, people send requests to the mailing list.  The important thing is code 
 We have settled into a weekly cycle but every now and then we either do more than one merge per week or delay a merge for a few days to get some key changes settled down.
 For this descussion, we assume a weekly schedule starting on Thursday afternoon after the concall with a push done on Friday.
 
-All merges start with the previous merge.  With a few exceptions, I did not accept pull requests that were not rebased on the previous merge.  Not holding to this policy can introduce errors and make for a messy recovery.
+All merges start with the previous merge.  With a few exceptions, I do not accept pull requests that are not rebased on the previous merge.  Not holding to this policy can introduce errors and make for a messy recovery.
 
 Pull requests are taken in no particular order with the exception of updates to the ''ntirpc'' sub-module which is always done last.  My personal preference is to take the biggest ones first.  This pushes any merge conflicts
 to the smaller, less volatile merges.
@@ -20,7 +21,8 @@ to the smaller, less volatile merges.
 ;NOTE:
 : One thing to look out for in pull requests is the occasional ''libntirpc'' update from anyone other than the maintainer.  This comes about because the submitter did not do a ''git submodule update --init'' when they last rebased.
 
-The last code merge is reserved for the pull request from the ''ntirpc'' maintainer.  I do this last because all of none of the other pull requests have had this change available to them.
+The last code merge is reserved for the pull request from the ''ntirpc'' maintainer.  I do this last because none of the other pull requests have had this change available to them.
+If this merge was taken first, all of the rest would conflict with the submodule, a nasty source of errors.
 In addition, its being the last one makes it easy to find since it is right next to the tag.
 
 The very last commit is a change to <code>src/CMakeLists.txt</code>.  This commit has only two components.
@@ -68,6 +70,9 @@ This one line also matches the tag described below.
 At this point, we have made all of the changes in the release.  Before we proceed with tagging, we do one last build and testing run.
 I use the following scripts for the build.  I can build all FSAL modules because I have installed all the necessary required libraries.
 How to install these is decribed elsewhere.
+
+;NOTE:
+: Don't forget to do a <code>git submodule update --init</code> before the build if this cycle includes an ''ntirpc'' update!
 
 <pre>
 $ cleanbuild -DUSE_ADMIN_TOOLS=ON
@@ -129,7 +134,7 @@ I handle this as follows:
 
 * If there is a merge commit that includes the submodule update for ''ntirpc'', it is not moved.  Any commits between it and the top versioning commit are the fixes found and fixed in final testing.
 
-With the commits ordered in this way, the tag always references the commit that change the version in <code>src/CMakeLists.txt</code>.  This is a signed tag so that anyone building and using a particular release has all
+With the commits ordered in this way, the tag always references the commit that changes the version in <code>src/CMakeLists.txt</code>.  This is a signed tag so that anyone building and using a particular release has all
 of the assurances of correctness in one tagged commit.  The following example is what I used to tag ''V2.1.0''.
 
 <pre>
@@ -145,6 +150,45 @@ git tag -a -u bd0530f5 $@
 
 The ''-a'' option creates an ''annotated'' tag.  We do this because this type of tag is an object in the repo rather than just a reference.
 This option will start the editor so I can add a comment.  The following general format is what I have used.
+
+<pre>
+V2.0 stable release
+
+Highlights:
+
+* Dynamic exports
+
+* Export management via DBus
+
+* Improved configuration file processing
+
+* managed GIDs
+
+Since RC-final,
+
+* Final scrub of configuration parameters
+
+   - remove unused (dead) parameters
+
+   - set sensible defaults
+
+* Fix last minute Coverity bug introduced by scrub
+
+* Add RPM packaging of python utils
+
+* Update Changelog to reflect work in V2.1 cycle
+</pre>
+
+The first line describes the release.  For development cycles I have re-phrased what is in this example.
+The rest is a summary gleaned from the commit comments.
+
+At this point, the branch is such that we can run:
+
+<pre>
+$ git show `git describe`
+</pre>
+
+Which displays the following.  I copy-paste the highlights portion in the announcement email below.
 
 <pre>
 tag V2.1.0
@@ -185,13 +229,7 @@ ZXVAGw4mz8rpipgEplsA/1VM53pYLVsg4uMoBoDYX9cKcvo0vFslYadf6Ik+j9i8
 -----END PGP SIGNATURE-----
 </pre>
 
-The first line describes the release.  For development cycles I have re-phrased what is in this example.  At this point, the branch is such that we can run
-
-<pre>
-$ git show `git describe`
-</pre>
-
-And get the output above followed by the commit message for the change to <code>src/CMakeList.txt</pre>.  This is delibrate as I will show below.
+And get the output above followed by the commit message for the change to <code>src/CMakeList.txt</code>.  This is deliberate as I will show below.
 
 == Pushing the Release ==
 The release is now all packaged up.  All that is necessary it to push it out to the world.
@@ -201,7 +239,7 @@ $ push_next V2.1.0
 </pre>
 
 This scripts does four pushes, one set to the project repository and the other to my private one.  The first in each set pushes my merge branch ''merge_next'' to ''next'' in the public repository.
-The second one pushes the tag itself.
+The second one pushes the tag itself.  My personal workflow uses a branch named ''merge_next'' for this work but any will do.
 
 <pre>
 #! /bin/bash
@@ -212,11 +250,15 @@ git push github merge_next:next; git push github $1
 
 I have stripped out the line that would also do a push to the company's internal git server.
 
+For a stable release, I do an additional sequence to push ''merge_next'' and the tag to ''master''.
+
 === Release Tarballs ===
 Github supports release tarballs.  They are set up so that a particular release tarball is located at a well known URL.
-These can be created at any time but I have only used it for stable releases and key (release candidate) development releases.
-Releasing a tarball release is done on the Github site itself.  The necessary buttons and forms on the site are only visible to
-logged in users with the necessary (owner) capabilities.
+This is an important link because all Linux distributions use this URL linkage for their packaging.
+
+Release tarballs can be created at any time but I have only used it for stable releases and key (release candidate) development releases.
+Releasing a tarball is all done on the Github site itself.  There is a link to the tarballs from  the top repository page.
+The necessary buttons and forms on the site are only visible to logged in users with the necessary (owner) capabilities.
 
 Anyone can download a tarball from the site via either HTTP or FTP.  Github reports checksums to validate the download and I have only created tarballs of tagged releases.
 This validates a tarball all the way back to the repository where the signed tag validates the release itself.
@@ -226,7 +268,7 @@ The last task is to publish the release to the project list.  I have adopted a f
 
 * A cut-and-paste of the ''Highlights'' section of  the tag annotation.
 
-* The output of a <code>git log --pretty=short</code>
+* The output of a <code>git log --pretty=short</code> for all the commits from the previous tag to the new tag.
 
 * A summary and notes about that particular release.
 
