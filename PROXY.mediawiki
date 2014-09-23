@@ -1,6 +1,6 @@
 == Configuring a NFS-GANESHA server as a NFS proxy ==
 
-NFS-GANESHA has different beckned modules, each of them dedicated to address a specific namespace. These bookends are called FSAL (which stands for "File System Abstraction Layer"). One of these FSAL, the FSAL_PROXY, is in fact a NFSv4 client whose API is compliant with the FSAL API. Used with NFS-GANESHA, it turns the NFSv4 server into a NFSv4 proxy.
+NFS-GANESHA has different backend modules, each of them dedicated to address a specific namespace. These bookends are called FSAL (which stands for "File System Abstraction Layer"). One of these FSAL, the FSAL_PROXY, is in fact a NFSv4 client whose API is compliant with the FSAL API. Used with NFS-GANESHA, it turns the NFSv4 server into a NFSv4 proxy.
 
 === Step 1: Compiling NFS-GANESHA with the FSAL_PROXY ===
 This is very simple, just proceed as follow:
