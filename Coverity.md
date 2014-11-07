@@ -8,7 +8,7 @@ The NFS-Ganesha project as started using Coverity during the 2.0 development pha
 
 # The analysis process
 
-So far, we're using two different Coverity instances: one based on the commercial version (courtesy of [Bull](http://www.bull.com/) and one using the free [online version](https://scan.coverity.com/projects/2187?tab=overview) available to all. There are some differences between these two versions, that's why we keep both.
+So far, we're using two different Coverity instances: one based on the commercial version (courtesy of [Bull](http://www.bull.com/)) and one using the free [online version](https://scan.coverity.com/projects/2187?tab=overview) available to all. There are some differences between these two versions, that's why we keep both.
 
 NFS-Ganesha maintains two branches within its github repository, one for the development version (next) and one for the stable release (master). Both are analysed regularly, each time a new merge is made upstream.
 
