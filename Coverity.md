@@ -40,4 +40,4 @@ Here's a description of the build environment currently used to run Coverity aga
 * glusterfs: 3.5.0
 * LTTng: 2.5.0
 * jemalloc: 3.4.1
-* ZFS: version provided in contrib/
+* ZFS: version provided in [contrib/](https://github.com/nfs-ganesha/nfs-ganesha/tree/next/contrib/libzfswrap)
