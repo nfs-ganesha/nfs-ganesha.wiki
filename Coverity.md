@@ -20,6 +20,10 @@ The stable branch isn't updated very often and we don't push analysis on the onl
 
 The development branch is analysed on a weekly basis, see the [DevPolicy](https://github.com/nfs-ganesha/nfs-ganesha/wiki/DevPolicy) wiki page for further information, and both tools are run against each release. A summary report is sent to the development mailing list.
 
+## Access to the online Coverity
+
+Developers interested in joining the effort may ask to get privileged access directly from [here](https://scan.coverity.com/projects/2187?tab=overview).
+
 ## Analysis environment
 
 Here's a description of the build environment currently used to run Coverity against NFS-Ganesha's code base (both tools).
