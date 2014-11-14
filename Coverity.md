@@ -41,3 +41,47 @@ Here's a description of the build environment currently used to run Coverity aga
 * LTTng: 2.5.0
 * jemalloc: 3.4.1
 * ZFS: version provided in [contrib/](https://github.com/nfs-ganesha/nfs-ganesha/tree/next/contrib/libzfswrap)
+
+## Build script
+
+Here's how nfs-ganesha is built for analysis, I use custom paths for many libraries otherwise it's pretty straightforward:
+
+```
+#!/bin/bash
+git submodule update
+if [ -d build ]; then
+    rm -rf build
+fi
+
+mkdir build
+cd build
+cmake -DCMAKE_BUILD_TYPE=Maintainer \
+      -DBUILD_CONFIG=everything \
+      -DDEBUG_SYMS=ON \
+      -DDEBUG_SAL=ON \
+      -DUSE_TIRPC_IPV6=ON \
+      -DUSE_ADMIN_TOOLS=ON \
+      -DUSE_DBUS=ON \
+      -DUSE_LTTNG=ON \
+      -DUSE_FSAL_LUSTRE=ON \
+      -DUSE_FSAL_LUSTRE_UP=OFF \
+      -DUSE_FSAL_PT=ON \
+      -DUSE_FSAL_CEPH=ON \
+      -DUSE_FSAL_ZFS=ON \
+      -DUSE_FSAL_GLUSTER=ON \
+      -DUSE_FSAL_PROXY=ON \
+      -DUSE_9P_RDMA=ON \
+      -D_USE_9P_RDMA=ON \
+      -DPROXY_HANDLE_MAPPING=ON \
+      -D_NO_XATTRD=OFF \
+      -DUSE_CB_SIMULATOR=ON \
+      -DLUSTRE_PREFIX=$LUSTRE_PATH/usr \
+      -DLIBIBVERBS_PREFIX=$LIBIBVERBS_BR/usr \
+      -DLIBRDMACM_PREFIX=$LIBRDMACM_BR/usr \
+      -DMOOSHIKA_PREFIX=/homes/favrebut/local \
+      -DGLUSTER_PREFIX=/homes/favrebut/local \
+      -DCEPH_PREFIX=/homes/favrebut/local \
+      -DZFS_PREFIX=/homes/favrebut/local \
+      ../src
+make -j4
+```
