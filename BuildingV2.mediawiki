@@ -134,5 +134,3 @@ At the cmake step do
 </nowiki>
 
 With Lustre 2.7, Ganesha becomes capable of dealing with upcalls from FSAL (based on changelog records caught by the LCAP software). The Cmake trigger is then "USE_FSAL_LUSTRE_UP". 
- <nowiki>$ cmake -DUSE_FSAL_LUSTRE=ON -DUSE_FSAL_LUSTRE_UP=ON ~/git/nfs-ganesha/src
-</nowiki>
