@@ -130,18 +130,17 @@ This rpm is downloadable from [https://downloads.hpdd.intel.com/public/lustre/]
 From there, go to the folder related to the version that you want to use, then inside the folder matching your distro and then inside the "client" subfolder. The rpm files reside in RPM/x86_64. Pickup the rpm matching the pattern lustre-client-<kernel version>-<distro name>.x86_64.rpm
 
 At the cmake step do 
- <nowiki>$ cmake -DUSE_FSAL_LUSTRE=ON ~/git/nfs-ganesha/src
-</nowiki>
+    cmake -DUSE_FSAL_LUSTRE=ON ~/git/nfs-ganesha/src
+
 
 With Lustre 2.7, Ganesha becomes capable of dealing with upcalls from FSAL (based on changelog records caught by the LCAP software). The Cmake trigger is then "USE_FSAL_LUSTRE_UP". 
 
 === Compiling FSAL_ZFS ===
 
 Fist step is building the libzfswrap packages. From the root if the Ganesha source tree do to contrib/libzfswrap . From there, do:
- <nowiki>$ autoreconf -fi
-$ ./configure && make && make rpms
-</nowiki>
+   $ autoreconf --force --install
+   $ ./configure && make && make rpms
+
 Once libzfswrap are generated, you must install the libzfswrap, libzfswrap-utils and libzfswrap-devel rpms.
 Then compile the FSAL this way
- <nowiki>$ cmake -DUSE_FSAL_ZFS=ON ~/git/nfs-ganesha/src
-</nowiki>
+    $ cmake -DUSE_FSAL_ZFS=ON ~/git/nfs-ganesha/src
