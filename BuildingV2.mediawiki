@@ -117,3 +117,21 @@ create a file on the model of everything.cmake in that directory and then
 reference it on the command line.  This eliminates the various shell scripts
 we have laying around...  I stole this from the Mysql build where they use
 this trick to have things like 'redhat.cmake' and 'debian.cmake'.
+
+== Building FSALs ==
+
+This subsection describe how to compile some non-legacy FSALs
+
+=== Compiling FSAL_LUSTRE ===
+
+Ganesha can export a LUSTRE filesystem. In this case, the ganesga.nfsd process is to be run on a client node. Do not use a LUSTRE OSS or MDS for the memory pressure on the node could quick be too string.
+For compiling Lustre FSAL, you need to install the Lustre client rpm.
+This rpm is downloadable from https://downloads.hpdd.intel.com/public/lustre/
+From there, go to the folder related to the version that you want to use, then inside the folder matching your distro and then inside the "client" subfolder. The rpm files reside in RPM/x86_64. Pickup the rpm matching the pattern lustre-client-<kernel version>-<distro name>.x86_64.rpm
+
+At the cmake step do <nowiki>$ cmake -DUSE_FSAL_LUSTRE=ON ~/git/nfs-ganesha/src
+</nowiki>
+
+With Lustre 2.7, Ganesha becomes capable of dealing with upcalls from FSAL (based on changelog records caught by the LCAP software). The Cmake trigger is then "USE_FSAL_LUSTRE_UP". 
+<nowiki>$ cmake -DUSE_FSAL_LUSTRE=ON -DUSE_FSAL_LUSTRE_UP=ON ~/git/nfs-ganesha/src
+</nowiki>
