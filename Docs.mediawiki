@@ -34,6 +34,7 @@ Detailed documentation for exporting:
 *[[VFS| a VFS based filesystem]]
 *[[PROXY| another NFSv4 server (as a proxy server)]]
 *[[ZFS| the content of ZFS's pools]]
+*[[GLUSTER| a GLUSTER filesystem]]
 
 Documentation in PDF Format
 *[http://nfs-ganesha.sourceforge.net/files/nfs-ganesha-ols2007.pdf Article about NFS-GANESHA from OLS2007]
