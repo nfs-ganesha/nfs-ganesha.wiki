@@ -36,6 +36,106 @@ greater detail.  In particular, all our releases going forward are marked by sig
 As our user base and development community have expanded, we have had to put some order to how we develop, release, and support our work.
 Our [[DevPolicy|Development Policies]] page describes how we go about our business, developing Open Source software.
 
+== Reviews ==
+
+We all get mails on the list with a subject like: "Change in
+ffilz/nfs-ganesha[next]: <commit message>"
+
+That indicates someone pushed something to Frank's branch for review, if
+the commit message is something you feel you should review, please have
+a look at it.
+There will be a link like https://review.gerrithub.io/217448 which takes
+you to the patch set on gerrithub, where you can look at files, comment,
+etc.
+
+The reviewing interface can take some time getting used to, but in a few
+points, here's what I do:
+
+1/ Read the commit message in the top left corner to see what we're
+talking about
+
+2/ Pick what I want to compare with, if it's a new patch set there will
+only be base, but if it's a patch set I've already reviewed, it's good
+to compare with previous patch set.
+The only trick here is that if there's been a rebase between both patch
+sets, you will see in the diff changes coming from other commits that
+are completely unrelated and should use base again - in doubt, use base.
+
+3/ click on the *first* file in the file list. first is important, we'll
+go through everything.
+
+4/ read it, add comments, etc. When done with a file, hit ']' (right
+arrow up top) to go to next
+
+5/ When you're at the last file, do the same -- that'll take you back to
+top change. Here, you need to actually hit 'reply' (or 'review' in old
+interface) to publish your comments.
+Until this point, they're all drafts.
+(shortcut for 'reply' is 'a')
+
+That's it, you're done! Go look at another change, or whatever you'd like.
+
+
+A good page to bookmark would be:
+ https://review.gerrithub.io/#/dashboard/self
+
+This lists all changes you're involved with. Text will be in bold if
+someone else replied since your last visit.
+
+
+Another page I like is:
+ https://review.gerrithub.io/#/q/is:open+project:ffilz/nfs-ganesha
+
+This lists all the pending changes for frank's branch, that's where you
+want to look if you're looking at things to review without going back
+through our mails.
+
+
+== Developers ==
+
+First, when creating a gerrithub account (first time sign-in), do NOT
+copy your ganesha repo unless you plan to receive changes from someone
+else.
+It makes NO sense to push changes to your own repo (except for the
+gatekeeper)
+
+
+Now you have an account, you want to push some patch for us to review to
+ffilz/nfs-ganesha - you need to start by adding a new remote.
+
+You have a list of targets (anonymous http, ssh, http) to add on the
+project page:
+https://review.gerrithub.io/#/admin/projects/ffilz/nfs-ganesha 
+
+If your network allows it, ssh is easier. http needs you to setup a
+generated password (settings page, "HTTP Password" menu on the left)
+Also make sure you use https (not http)
+
+so taking an example:
+ nfs-ganesha$ git remote add gerrit ssh://USERNAMEHERE@review.gerrithub.io:29418/ffilz/nfs-ganesha
+ nfs-ganesha$ git fetch gerrit
+ nfs-ganesha$ git log gerrit/next..HEAD
+ # this should ONLY list the commits you want to push!
+ # Also, all should have a Change-Id, please install the githook (we
+ # need to update the script on our repo, but use the one gerrit offers:
+ # scp -p -P 29418 USERNAMEHERE@review.gerrithub.io:hooks/commit-msg /path/to/.git/hooks/
+
+ nfs-ganesha$ git push gerrit HEAD:refs/for/next
+
+
+That's it. If you edit a commit, just push it again, gerrit will notice
+it has the same Change-Id and update your change with a new patch set.
+
+People involved with the review will get a mail (the list won't) and
+everyone will be happy in a better world!
+
+
+Please note that you can only push changes to another repo that you
+wrote, gerrithub will check the mail address you're using and ask you to
+add any different mail address to your profile (settings -> Contact
+information).
+Well, just read the text if you get an error, it's usually clear enough 
+
 == Documentation ==
 User and developer information can be found [[Docs|here]].
 
