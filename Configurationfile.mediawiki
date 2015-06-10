@@ -40,7 +40,7 @@ The parameter name is one word beginning with a letter followed by any mix of le
 If the parameter value is a string, it must be enclosed in double quotes (").
 
 == Configuration Parameters ==
-The following sections document all of the configuration parameters by block.  Each section identifies the block's name followed by a table of all its parameters. Please refer to [config.txt](https://github.com/nfs-ganesha/nfs-ganesha/blob/master/src/config_samples/config.txt) for the latest valid blocks and stanzas.
+The following sections document all of the configuration parameters by block.  Each section identifies the block's name followed by a table of all its parameters. Please refer to [config.txt](https://github.com/nfs-ganesha/nfs-ganesha/blob/master/src/config_samples/config.txt) for the latest valid blocks and their stanzas.
 
 * [[CoreParams | Server core parameters]] control the central parts of the server.
 
