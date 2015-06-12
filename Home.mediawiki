@@ -19,8 +19,8 @@ details.
 Our previous release are [[Version20|Version 2.0]] and [[Version15|Version 1.5]].  Users of this and earlier releases are urged to upgrade as we are unable
 to devote resources to fix issues with these releases.
 
-We have started 2.2 planning and will start pushing development work as soon as V2.1 ships. We plan to tag 2.2 in Aug 2014.
-For more details see [[Version22|V2.2 page]]
+We have started 2.3 planning and will have started pushing development work.
+For more details see [[Version23|V2.3 page]]
 
 == Source Code Availability ==
 Our supported releases are available as tarball downloads.
