@@ -71,6 +71,10 @@ particular areas.  Their review and suggestions are important.
 | Jujjuri Venkateswararao (1.5 release manager)
 | jvrao at linux.vnet.ibm.com
 |-
+| Version 2.2-stable
+| Malahal Naineni (2.2 release manager)
+| malahal at us.ibm.com
+|-
 | FreeBSD, VFS FSAL
 | Sachin Bhamare
 | sbhamare at panasas.com
