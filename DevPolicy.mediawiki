@@ -406,8 +406,11 @@ generated password (settings page, "HTTP Password" menu on the left)
 Also make sure you use https (not http)
 
 so taking an example:
+ $ git clone ssh://USERNAMEHERE@review.gerrithub.io:29418/ffilz/nfs-ganesha
+ $ cd nfs-ganesha
  nfs-ganesha$ git remote add gerrit ssh://USERNAMEHERE@review.gerrithub.io:29418/ffilz/nfs-ganesha
  nfs-ganesha$ git fetch gerrit
+ nfs-ganesha$ ./src/scripts/git_hooks/install_git_hooks.sh
  nfs-ganesha$ git log gerrit/next..HEAD
  # this should ONLY list the commits you want to push!
  # Also, all should have a Change-Id, please install the githook (we
@@ -415,6 +418,9 @@ so taking an example:
  # scp -p -P 29418 USERNAMEHERE@review.gerrithub.io:hooks/commit-msg /path/to/.git/hooks/
 
  nfs-ganesha$ git push gerrit HEAD:refs/for/next
+
+Alternatively
+ nfs-ganesha$ git review -t TOPIC-OR-BZ-HERE
 
 
 That's it. If you edit a commit, just push it again, gerrit will notice
