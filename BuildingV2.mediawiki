@@ -13,7 +13,7 @@ for previous versions.
 New users can set up a working directory with the command:
 
  <nowiki>$ cd dir/for/git/repos
- $ git clone --recursive git://github.com/nfs-ganesha.git
+ $ git clone --recursive git://github.com/nfs-ganesha/nfs-ganesha.git
 </nowiki>
 
 The <code>--recursive</code> option tells ''git'' to clone all the
