@@ -67,9 +67,9 @@ particular areas.  Their review and suggestions are important.
 | Frank Filz
 | ffilz at us.ibm.com
 |-
-| Anything Vers 1.5.x
-| Jujjuri Venkateswararao (1.5 release manager)
-| jvrao at linux.vnet.ibm.com
+| Version 2.3-stable
+| Malahal Naineni (2.3 release manager)
+| malahal at us.ibm.com
 |-
 | Version 2.2-stable
 | Malahal Naineni (2.2 release manager)
