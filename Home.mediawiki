@@ -1,5 +1,3 @@
-= NFS-Ganesha Wiki = 
-
 Welcome to NFS-Ganesha Wiki
 ----
 Nfs-ganesha is a user-mode file server for NFS (v3, 4.0,4.1 pNFS) and for 9P from the Plan9 operating system.
@@ -41,6 +39,9 @@ Our [[DevPolicy|Development Policies]] page describes how we go about our busine
 
 == Documentation ==
 User and developer information can be found [[Docs|here]].
+
+== Developer Documentation ==
+
 
 == Contacting Us ==
 The community maintains an active, open IRC channel on [http://freenode.net Freenode #ganesha].  Most of
