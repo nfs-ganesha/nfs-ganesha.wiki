@@ -7,18 +7,15 @@ This is an Open Source project with an active community of both company sponsore
 This Wiki is the primary location for all current information about the project and its software releases.
 
 == Release Status ==
-Our current release is [[Version22|Version 2.2]].  This is a significant update that supports delegations.  It also improves stability and protocol correctness.  We recommend that users upgrade to this version.  See the [[ReleaseNotes_2.2|Release Notes]] for
-details.
+Our current release is [[Version23|Version 2.3]].  This version improved stability and protocol correctness.  We recommend that users upgrade to this version.  See the [[ReleaseNotes_2.3|Release Notes]] for details.
 
-Our previous release is [[Version21|Version 2.1]].  This is a significant update that supports dynamic loading and unloading of exports.  It also improves stability
-and protocol correctness.  We recommend that users upgrade to this version.  See the [[ReleaseNotes_2.1]] for
-details.
+Our previous release is [[Version22|Version 2.2]].  This is a significant update that supports delegations.  It also improves stability and protocol correctness.  See the [[ReleaseNotes_2.2|Release Notes]] for details.
 
-Our previous release are [[Version20|Version 2.0]] and [[Version15|Version 1.5]].  Users of this and earlier releases are urged to upgrade as we are unable
+Our previous release are [[Version21|Version 2.1]], [[Version20|Version 2.0]] and [[Version15|Version 1.5]].  Users of this and earlier releases are urged to upgrade as we are unable
 to devote resources to fix issues with these releases.
 
-We have started 2.3 planning and will have started pushing development work.
-For more details see [[Version23|V2.3 page]]
+We have started 2.4 planning and will have started pushing development work.
+For more details see [[Version24|V2.4 page]]
 
 == Source Code Availability ==
 Our supported releases are available as tarball downloads.
