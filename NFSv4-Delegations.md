@@ -2,9 +2,9 @@ One of the major features of NFSv4.0 is its ability to delegate file operations 
 intent of this document is to describe the extensions necessary to the Ganesha community code base to
 support READ and WRITE delegations. This will allow compliant NFSv4.0 clients the ability to cache data
 and metadata modifications without having to constantly contact the server. 
-The Delegation feature is described in full by [RFC3530bis](http://tools.ietf.org/html/draft-ietf-nfsv4-rfc3530bis-31)
+The Delegation feature is described in full by [RFC7530](https://tools.ietf.org/html/rfc7530)
 
-As detailed in [RFC3530bis](http://tools.ietf.org/html/draft-ietf-nfsv4-rfc3530bis-31), file delegations are an optional feature of the protocol. An NFS server can
+As detailed in [RFC7530](https://tools.ietf.org/html/rfc7530), file delegations are an optional feature of the protocol. An NFS server can
 choose to implement the feature or not; however, doing so, will allow compliant NFSv4.0 clients to
 leverage delegations for aggressive caching of file data and/or metadata.
 There are two flavors of file delegations: READ and WRITE:
@@ -50,7 +50,7 @@ server will NOT grant any delegations if it has no reliable way to recall said d
 especially crucial when a WRITE delegation has been granted to a client that may have substantial
 data cached locally, that needs to be pushed to the server's stable storage.
 
-* As per [RFC3530bis](http://tools.ietf.org/html/draft-ietf-nfsv4-rfc3530bis-31), any client that does not respond to a CB_RECALL w/in the lease period, risks
+* As per [RFC7530](https://tools.ietf.org/html/rfc7530), any client that does not respond to a CB_RECALL w/in the lease period, risks
 the delegation for the file being revoked by the server. However, if in response to the CB_RECALL,
 the client starts flushing cached data (assuming large amounts of data), the server can be more
 lenient as to much time (measured in lease periods) it may grant the client and to be able to finish
@@ -60,7 +60,7 @@ and issue DELEGRETURN.
 
 ### Delegation Grants
 
-As described in [RFC3530bis](http://tools.ietf.org/html/draft-ietf-nfsv4-rfc3530bis-31), an NFSv4 server grants a delegation in response to an OPEN
+As described in [RFC7530](https://tools.ietf.org/html/rfc7530), an NFSv4 server grants a delegation in response to an OPEN
 request. However, it is completely within the server's purview whether a delegation is granted or
 not, so clients should not assume that a delegation will be granted. When a server indeed does
 grant a delegation, additional state is created in the server in order to track the delegation (or
@@ -89,7 +89,7 @@ server can make better decisions as to which files are worth the overhead of del
 client or whether the drawbacks outweigh the benefits.
 
 The server shall construct a unique token stateid for delegations. As per section 10.4 of
-[RFC3530bis](http://tools.ietf.org/html/draft-ietf-nfsv4-rfc3530bis-31), the delegation stateid is
+[RFC7530](https://tools.ietf.org/html/rfc7530), the delegation stateid is
 separate and distinct from the OPEN stateid. The delegation stateid differs in that it is associated
 with a client ID and may be used on behalf of all the open-owners for the given client. Once granted,
 a delegation behaves in most ways like a lock in that it maintains an associated lease that is subject
