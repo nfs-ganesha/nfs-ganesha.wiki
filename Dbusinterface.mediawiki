@@ -17,7 +17,7 @@ The configuration file is located in <code>src/scripts/ganeshactl/org.ganesha.nf
 === Configuring the System DBus Service ===
 The following instructions for configuring DBus to support NFS Ganesha assume that the system is Fedora or RHEL based.  Other Linux distros and FreeBSD may be different. Consult your distribution's filesystem and documentation for the details of file and directory locations.
 
-# Copy the file <code>src/scripts/ganeshactl/org.ganesha.nfsd.conf</code> to the directory <code>/etc/dbus-1/system.d/</code>.  The DBus server will notice the new or updated file and reload itself.
+# Copy the file <code>src/scripts/ganeshactl/org.ganesha.nfsd.conf</code> to the directory <code>/etc/dbus-1/system.d/</code>.  The DBus server ('messagebus') needs to be restarted to be able to load this file.
 
 # Start NFS Ganasha. Note that the connection to the DBus server is only made once at server initialization time so if you forgot to copy the file first you will have to restart NFS Ganesha.
 
