@@ -4,6 +4,10 @@
 
 We need to be able to modify exports without remove/add export.
 
+## Complete NFS v4.1 Support
+
+We fail 15 pynfs 4.1 test cases. Most of these are due to unimplemented features.
+
 # Minor Issues and Code Bugs
 ## Review and cleanup Coverity Issues
 
