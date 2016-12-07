@@ -103,7 +103,7 @@ We are modeling our maintainer roles and
 workflow on the Linux kernel workflow (because it works).
 
 The '''next''' branch is periodically updated so that developers can rebase
-their work close to the the next merge point.  The next section describes
+their work close to the next merge point.  The next section describes
 how that cycle is managed.
 
 Although we use Git and Github for development, we use a hybrid of both toolsets when publishing new work.
@@ -164,7 +164,7 @@ The details:
 ** The tag is now named '''pre-2.0-RCxx''' where xx starts with 0 (zero).
 ** The announcement process is the same except that test and triage status is added to the summary.
 
-This process continues until the the subsystem maintainers and the testers agree that the release is stable.  The decision is based on the reality that perfection should not be the enemy of works-well.
+This process continues until the subsystem maintainers and the testers agree that the release is stable.  The decision is based on the reality that perfection should not be the enemy of works-well.
 It is also better to push a candidate with regressions so that developers have a stable base to use for developing the fix on than to hold the candidate while someone tries to fix things.
 
 == Finalizing the Release ==
@@ -299,7 +299,7 @@ There are a few simple rules for preparing a good patch.
 In order to help in formatting commits and commit messages, git hooks can be used.
 Those hooks are scripts called back at various steps of the commit process. Those of interest are '''pre-commit''' and '''commit-msg'''. 
 
-The first one, pre-commit, will be used to force checkpatch.pl compliancy. If checkpatch.pl fails on the patch, then the commit won't be possible. The second one is managing SoB. If comitter forgot to add his SoB to the commit (calling git commit -s), and so the SoB is missing, the the hook will automatically add the SoB to the message. 
+The first one, pre-commit, will be used to force checkpatch.pl compliancy. If checkpatch.pl fails on the patch, then the commit won't be possible. The second one is managing SoB. If comitter forgot to add his SoB to the commit (calling git commit -s), and so the SoB is missing, the hook will automatically add the SoB to the message. 
 
 Source code of '''pre-commit''' is
   #!/bin/bash
