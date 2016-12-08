@@ -112,11 +112,11 @@ Here are the call in details:
 * To join via Browser: https://bluejeans.com/373354489/6397/browser
 * To join with Lync: https://bluejeans.com/373354489/6397/lync
 * To join via Phone:
-*# Dial:
-*#* +1 800 451 8679
-*#* +1 212 729 5016
-*#* (see all numbers - https://www.intercallonline.com/listNumbersByCode.action?confCode=5695731261)
-*# Enter Conference ID: 5695731261
+** Dial:
+*** +1 800 451 8679
+*** +1 212 729 5016
+*** (see all numbers - https://www.intercallonline.com/listNumbersByCode.action?confCode=5695731261)
+** Enter Conference ID: 5695731261
 
 Developers involved in the Ganesha community meet at this time and
 discuss about development's status and futures features.
