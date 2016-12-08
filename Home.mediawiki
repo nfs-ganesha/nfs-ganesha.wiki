@@ -20,12 +20,12 @@ to devote resources to fix issues with these releases.
 We have started 2.5 development and will have started pushing development work.
 
 == Source Code Availability ==
-Our supported releases since 2.3 are available as source code tarball downloads provided via the Release Status URLs above. Git provides access to the most recent development or (if you select) stable branches via [[NFS-Ganesha Git|https://github.com/nfs-ganesha/nfs-ganesha]].
+Our supported releases since 2.3 are available as source code tarball downloads provided via the Release Status URLs above. Git provides access to the most recent development or (if you select) stable branches at [[Github nfs-ganesha|https://github.com/nfs-ganesha/nfs-ganesha.git]].
 
 See the [[Downloads|Download Page]] for details.  Official tarballs are also available by clicking through the ''Releases'' button on the repository's top page.
 
 We (obviously) use ''git'' for our source management.
-Our official development tree is maintained on [https://github.com/nfs-ganesha/nfs-ganesha.git Github nfs-ganesha].
+Our official development tree is maintained at [[Github nfs-ganesha|https://github.com/nfs-ganesha/nfs-ganesha.git]].
 Individual developers have their own git repositories, most of them on Github, for publishing their changes to the community.
 See the [[Developers|Developer Area]] for details.  The [[ReleaseNotes_2.0|Release Notes]] describe source availability in
 greater detail.  In particular, all our releases going forward are marked by signed tags.
