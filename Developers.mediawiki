@@ -9,13 +9,11 @@ The development cycle and its policies are found in [[DevPolicy|Development Poli
 
 = Commit Process =
 We use common ''git'' practices for our development.  We also take advantage
-of Github web based tools to ease our process.
+of Github and Gerrithub web based tools to ease our process.
 
 This is an active project and we are feeling the growing pains of an expanding
 developer community.  The server is also being embedded in commercial products.
 As a result, our process is becoming more formal.
-Our workflow is blatantly stolen from the Linux kernel community.  They are very
-good at it and have had 20+ years to get it (mostly) right.  The short form steps are:
 
 # The submitter writes some new code or fix some old code...
 # Send a pull request to nfs-ganesha-devel@lists.sourceforge.net The mailing list.
@@ -55,17 +53,29 @@ particular areas.  Their review and suggestions are important.
 ! Maintainer
 ! Email
 |-
-| Cache Inode, CEPH FSAL, pNFS, LRU
-| Adam Emerson
-| aemerson at linuxbox.com
+| MDCACHE
+| Daniel Gryniewicz
+| dang at redhat.com
 |-
-| DRC/TIRPC, LRU
+| CEPH FSAL
+| Frank Filz or Jeff Layton
+| ffilz at redhat.com or jlayton at redhat.com
+|-
+| DRC/TIRPC
 | Matt Benjamin
-| matt at linuxbox.com
+| mbenjamin at redhat.com
+|-
+| RGW FSAL
+| Matt Benjamin
+| mbenjamin at redhat.com
 |-
 | SAL/locks
 | Frank Filz
-| ffilz at us.ibm.com
+| ffilz at redhat.com
+|-
+| VFS FSAL
+| Frank Filz
+| ffilz at redhat.com
 |-
 | Version 2.3-stable
 | Malahal Naineni (2.3 release manager)
@@ -75,29 +85,17 @@ particular areas.  Their review and suggestions are important.
 | Malahal Naineni (2.2 release manager)
 | malahal at us.ibm.com
 |-
-| FreeBSD, VFS FSAL
-| Sachin Bhamare
-| sbhamare at panasas.com
-|-
 | 9P protocol, LUSTRE FSAL, ZFS FSAL
 | Philippe Deniel
 | philippe.deniel at cea.fr>
-|-
-| VFS pNFS
-| Boaz Harrosh
-| bharrosh at panasas.com
 |-
 | GPFS FSAL and pNFS
 | Marc Eshel
 | eshel at us.ibm.com
 |-
-| PROXY FSAL
-| Max Matveev
-| makc at gmx.co.uk
-|-
 | GLUSTER FSAL
-| Anand Subramanian
-| anands at redhat.com
+| Kaleb Keithley
+| kkeithley at redhat.com
 |}
 
 The people in this table have been chosen based on their past contributions in those particular areas.  It is not a closed list.  We also and always need reviewers and backup maintainers.  Volunteers are encouraged.
@@ -106,8 +104,20 @@ The people in this table have been chosen based on their past contributions in t
 Everything developer that does not fit a category all its own ends up here...
 
 == Phone Conferences's minutes ==
-A weekly phone conference takes place every Thursday at 8:30AM Pacific time (15:30 UTC).
-An announcement of the weekly call is emailed to the list with the access numbers and agenda attached.
+A weekly phone conference takes place every Tuesday at 8:30AM Pacific Local time (15:30 UTC during the summer, 16:30 UTC during the winter). 
+
+Here are the call in details:
+
+* To join the Meeting: https://bluejeans.com/373354489/6397
+* To join via Browser: https://bluejeans.com/373354489/6397/browser
+* To join with Lync: https://bluejeans.com/373354489/6397/lync
+* To join via Phone:
+*# Dial:
+*#* +1 800 451 8679
+*#* +1 212 729 5016
+*#* (see all numbers - https://www.intercallonline.com/listNumbersByCode.action?confCode=5695731261)
+*# Enter Conference ID: 5695731261
+
 Developers involved in the Ganesha community meet at this time and
 discuss about development's status and futures features.
 Minutes to these phone call can be found here.
