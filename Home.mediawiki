@@ -6,9 +6,11 @@ This is an Open Source project with an active community of both company sponsore
 This Wiki is the primary location for all current information about the project and its software releases.
 
 == Release Status ==
-Our current release is [[Version24|Version 2.4]].  This version improved stability and protocol correctness.  We recommend that users upgrade to this version.  See the [[ReleaseNotes_2.4|Release Notes]] for details.
+The text that follows is not updated regularly. To get the most up to date release information, browse the NFS-Ganesha GitHub [[Releases|https://github.com/nfs-ganesha/nfs-ganesha/releases]] URL.
 
-Our previous release is [[Version23|Version 2.3]].  This version improved stability and protocol correctness.  We recommend that users upgrade to this version.  See the [[ReleaseNotes_2.3|Release Notes]] for details.
+The current 2.4 release is [[2.4.1|https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V2.4.1]]. We recommend users upgrade to this version. Read [[2.4.0|https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V2.4.0]] for additional 2.4 details.
+
+The current 2.3 release is [[2.3.3|https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V2.3.3]]. This version improved stability and protocol correctness. Read [[2.3.2|https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V2.3.2]], [[2.3.1|https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V2.3.1]], and [[2.3.0|https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V2.3.0]] for additional 2.3 details.
 
 Our previous release is [[Version22|Version 2.2]].  This is a significant update that supports delegations.  It also improves stability and protocol correctness.  See the [[ReleaseNotes_2.2|Release Notes]] for details.
 
@@ -16,10 +18,10 @@ Our previous release are [[Version21|Version 2.1]], [[Version20|Version 2.0]] an
 to devote resources to fix issues with these releases.
 
 We have started 2.5 development and will have started pushing development work.
-For more details see [[Version25|V2.5 page]]
 
 == Source Code Availability ==
-Our supported releases are available as tarball downloads.
+Our supported releases since 2.3 are available as source code tarball downloads provided via the Release Status URLs above. Git provides access to the most recent development or (if you select) stable branches via [[NFS-Ganesha Git|https://github.com/nfs-ganesha/nfs-ganesha]].
+
 See the [[Downloads|Download Page]] for details.  Official tarballs are also available by clicking through the ''Releases'' button on the repository's top page.
 
 We (obviously) use ''git'' for our source management.
@@ -49,11 +51,12 @@ We also maintain an email list on [https://lists.sourceforge.net/lists/listinfo/
 announcements, technical discussions, and user questions are handled here.
 
 == Other Useful Links ==
-Some of these links are approaching obsolete but they are still of interest.
+*[http://lists.sourceforge.net/lists/listinfo/nfs-ganesha-announce NFS-GANESHA's announcement mailing-list]
+*[http://lists.sourceforge.net/lists/listinfo/nfs-ganesha-devel NFS-GANESHA's development mailing-list]
+*[http://lists.sourceforge.net/lists/listinfo/nfs-ganesha-support NFS-GANESHA's support mailing-list]
+
+These links are approaching obsolete but may be of interest.
 
 *[http://sourceforge.net/projects/nfs-ganesha Sourceforge project's page]
 *[http://www.linux.com/feature/153789 Article about NFS-GANESHA on linux.com]
 *[http://nfs-ganesha.git.sourceforge.net/ NFS-GANESHA GitWeb (hosted by SourceForge)]
-*[http://lists.sourceforge.net/lists/listinfo/nfs-ganesha-announce NFS-GANESHA's announcement mailing-list]
-*[http://lists.sourceforge.net/lists/listinfo/nfs-ganesha-devel NFS-GANESHA's development mailing-list]
-*[http://lists.sourceforge.net/lists/listinfo/nfs-ganesha-support NFS-GANESHA's support mailing-list]
