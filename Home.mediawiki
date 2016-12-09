@@ -6,7 +6,7 @@ This is an Open Source project with an active community of both company sponsore
 This Wiki is the primary location for all current information about the project and its software releases.
 
 == Release Status ==
-The text that follows is not updated regularly. To get the most up to date release information, browse the NFS-Ganesha GitHub [[Releases|https://github.com/nfs-ganesha/nfs-ganesha/releases]] URL.
+Releases occur more often than updates to this section. To get the most up to date release information, browse the NFS-Ganesha GitHub [[Releases|https://github.com/nfs-ganesha/nfs-ganesha/releases]] URL.
 
 The current 2.4 release is [[2.4.1|https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V2.4.1]]. We recommend users upgrade to this version. Read [[2.4.0|https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V2.4.0]] for additional 2.4 details.
 
@@ -54,6 +54,9 @@ announcements, technical discussions, and user questions are handled here.
 *[http://lists.sourceforge.net/lists/listinfo/nfs-ganesha-announce NFS-GANESHA's announcement mailing-list]
 *[http://lists.sourceforge.net/lists/listinfo/nfs-ganesha-devel NFS-GANESHA's development mailing-list]
 *[http://lists.sourceforge.net/lists/listinfo/nfs-ganesha-support NFS-GANESHA's support mailing-list]
+*[[Network File System (NFS) version 4 Protocol|https://www.ietf.org/rfc/rfc3530.txt]]
+*[[Network File System (NFS) Version 4 Minor Version 1 Protocol|https://www.ietf.org/rfc/rfc5661.txt]]
+*[[Network File System (NFS) Version 4 Minor Version 2 Protocol|https://www.rfc-editor.org/rfc/rfc7862.txt]]
 
 These links are approaching obsolete but may be of interest.
 
