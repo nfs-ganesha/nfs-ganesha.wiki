@@ -1,4 +1,4 @@
-A Stacked FSAL is a way of layering one FSAL on top of another FSAL, allowing a transformation of the data between the lower and upper layers.  So, for example, if a clustered filesystem had a DS that was a little bit of distributed metadata over a local filesystem, it could be implemented as a stacked FSAL on top of FSAL VFS, intercepting metadata operations and redirecting them to the cluster, and allowing data operations to pass through to FSAL VFS underneath for processing.
+A Stacked FSAL is a way of layering one FSAL on top of another FSAL, allowing a transformation of the data between the lower and upper layers.  So, for example, if a clustered filesystem had a Data Server (DS) that was a little bit of distributed metadata over a local filesystem, it could be implemented as a stacked FSAL on top of FSAL VFS, intercepting metadata operations and redirecting them to the cluster, and allowing data operations to pass through to FSAL VFS underneath for processing.
 
 There are currently 2 stacked FSALs in tree:
 
