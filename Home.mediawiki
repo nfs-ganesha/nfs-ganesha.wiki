@@ -6,7 +6,7 @@ This is an Open Source project with an active community of both company sponsore
 This Wiki is the primary location for all current information about the project and its software releases.
 
 == Release Status ==
-Releases occur more often than updates to this section. To get the most up to date release information, browse the NFS-Ganesha GitHub [[Releases|https://github.com/nfs-ganesha/nfs-ganesha/releases]] URL.
+Releases occur more often than updates to this section. To get the most up to date release information, browse the NFS-Ganesha GitHub [[Releases|https://github.com/nfs-ganesha/nfs-ganesha/releases]] history.
 
 The current 2.4 release is [[2.4.1|https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V2.4.1]]. We recommend users upgrade to this version. Read [[2.4.0|https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V2.4.0]] for additional 2.4 details.
 
@@ -20,7 +20,7 @@ to devote resources to fix issues with these releases.
 We have started 2.5 development and will have started pushing development work.
 
 == Source Code Availability ==
-Our supported releases since 2.3 are available as source code tarball downloads provided via the Release Status URLs above. Git provides access to the most recent development or (if you select) stable branches at [[Github nfs-ganesha|https://github.com/nfs-ganesha/nfs-ganesha.git]].
+Our supported releases since 2.3 are available as source code tarball downloads provided via the Release Status history URL above. Git provides access to the most recent development or (if you select) stable branches at [[Github nfs-ganesha|https://github.com/nfs-ganesha/nfs-ganesha.git]].
 
 See the [[Downloads|Download Page]] for details.  Official tarballs are also available by clicking through the ''Releases'' button on the repository's top page.
 
