@@ -34,8 +34,7 @@ Notes:
        paths not automatically identified by buildspy. For example; /usr/include/c++/6,
        /usr/include/c++/6/tr1, /usr/include/c++/6/x86_64-redhat-linux, etc.
     4. Even after doing the above, Understand still might not find a couple (e.g.
-       stubs, endian) headers.
-       I generally don't worry about those.
+       stubs, endian) headers. I generally don't worry about those.
     5. Only one program at a time can open the Understand project so don't leave it
        open in the GUI while trying to use buildspy or the und command line program.
 
