@@ -45,5 +45,5 @@ Once I've created a satisfactory Understand projects, I wipe out my build direct
         -DBUILD_CONFIG=everything /work/repos/nfs-ganesha/src' ; echo $?
     make ; echo $?
 
-# You can probable receive a free Understand license
+# You can probably receive a free Understand license
 If you are working on NFS-Ganesha (or other open source project), you can probable receive a free Understand license. Search for SciTools Inc Understand non-commercial license for additional information.
