@@ -332,13 +332,28 @@ This interface is used to manage exports.  There are currently four methods defi
 ;RemoveExport
 : This method takes a single integer argument that identifies the export by its ID parameter.  A future version of this method may take an expression similar to the ''AddExport'' method.
 
+;UpdateExport
+: Similar to AddExport, this method takes two arguments.  The first argument is the path name in the server's local filesystem for the configuration file to be processed.  The second argument is a string that is a search expression that describes the block to be processed.
+
+A specific export can be updated with dBus, and all exports in the config are refreshed on SIGHUP. 
+With this, you can dynamically update everything except export_id,
+path, and pseudo, those basically imply removing the export and adding it
+again, so just use the dBus remove and add commands. SIGHUP will also add
+any new exports that have been added to the config file (it will not remove
+any exports - it doesn't make any check to see if any export was no longer
+present in the config file). The dBus update export will also add the export
+if the specified export does not already exist.
+
+;NOTE:
+: This UpdateExport feature was implemented in V2.4
+
 ;DisplayExport
 : This method takes a single integer argument that identifies the export by its ID parameter.  It returns four values described in the table below.
 
 ;ShowExports
 : This method takes no input arguments.  It returns an array of exports as described below.
 
-===== AddExport Search Expressions =====
+===== AddExport, UpdateExport Search Expressions =====
 A search expression is used to identify an export in the configuration file.  This is the first use of these configuration file search expressions but this can be applied to any block in a parsed configuration.  The expression uses the following form.  White space is ignored.  Only the tokens are important.
 
 ''BlockName'' '''(''' ''ParameterName'' '''=''' ''Value'' ''')'''
