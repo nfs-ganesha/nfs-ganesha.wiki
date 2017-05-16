@@ -90,8 +90,8 @@ particular areas.  Their review and suggestions are important.
 | philippe.deniel at cea.fr>
 |-
 | GPFS FSAL and pNFS
-| Marc Eshel
-| eshel at us.ibm.com
+| Marc Eshel or Malahal Naineni
+| eshel at us.ibm.com or mnaineni@in.ibm.com
 |-
 | GLUSTER FSAL
 | Kaleb Keithley
