@@ -14,7 +14,7 @@ Most of the FSALs take or require configuration parameters for their proper init
 As of the release of Version 2.0, there are nine supported FSALs.  Any and all of them can be loaded and used in the running server.  The functions and capabilities of each is documented below.
 
 === CEPH ===
-CEPH is a distributed filesystem originally developed at the University of California, Santa Cruz and how supported by the [http://ceph.com Ceph Project].  This FSAL links to a modified version of the CEPH library that has been extended to expose its distributed cluster and replication facilities to the pNFS operations in the FSAL.
+CEPH is a distributed filesystem originally developed at the University of California, Santa Cruz and now supported by the [http://ceph.com Ceph Project].  This FSAL links to a modified version of the CEPH library that has been extended to expose its distributed cluster and replication facilities to the pNFS operations in the FSAL.
 
 NFS Ganesha runs as both the metadata server and the data server for this FSAL.  The first version only supports file layouts for pNFS but other layouts are being planned.
 
