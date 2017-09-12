@@ -1,4 +1,4 @@
-This wiki page is dedicated to explained a simple way to set a client/ganesha proxy/server configuration using one simple node to be able to test the FSAL_PROXY.
+This wiki page is dedicated to explain a simple way to set a client/ganesha proxy/server configuration using one simple node to be able to test the FSAL_PROXY.
 
 ==Start an NFS server==
 A simple /etc/exports file as the following one would be sufficient and fit perfectly to export "/tmp" :
