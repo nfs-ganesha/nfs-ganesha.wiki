@@ -1,13 +1,13 @@
 This wiki page is dedicated to explained a simple way to set a client/ganesha proxy/server configuration using one simple node to be able to test the FSAL_PROXY.
 
-=Start an NFS server=
+==Start an NFS server==
 A simple /etc/exports file as the following one would be sufficient and fit perfectly to export "/tmp" :
 
 <pre>
 /tmp *(rw,insecure,no_root_squash)
 </pre>
 
-=Start a ganesha FSAL_PROXY server=
+==Start a ganesha FSAL_PROXY server==
 The following ganesha configuration file would fit to re-export on the same node the "tmp" file :
 
 <pre>
@@ -61,7 +61,7 @@ PROXY {
 
 You can run ganesha in foreground or not, in gdb or not ...
 
-=Mount your local client=
+==Mount your local client==
 
 For example to mount a local NFSv4.1 client on "/mnt/tmp" , you can do it with the following command :
 <pre>
