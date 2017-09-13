@@ -28,4 +28,4 @@ NFS-Ganesha is built with the Ceph and RGw FSALS on Ceph's on Ceph's CI infrastr
 
 There are also stable NFS-Ganesha (starting with 2.5) packages with the RGW and Ceph FSAL's for versions of Ceph (starting with Luminous) here: http://download.ceph.com/nfs-ganesha/.
 
-For more information on the Ceph CI reach out to Ali Maredia at amaredia@redhat.com
+For more information on the Ceph CI reach out to Ali Maredia at amaredia@redhat.com.
