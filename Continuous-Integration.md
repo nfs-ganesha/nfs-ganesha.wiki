@@ -24,7 +24,7 @@ Insert a general description here of the configurations and tests run
 
 # Ceph CI #
 
-NFS-Ganesha is built with the Ceph and RGw FSALS on Ceph's on Ceph's CI infrastructure at https://shaman.ceph.com/builds/nfs-ganesha/. These packages are built every 12 hours and are built using the latest versions of Ceph's master branch and NFS-Ganesha's next branch. Custom packages of any version of Ceph and NFS-Ganesha can be built upon request. These packages will be consumed by teuthology running a NFS-Ganesha suite for Cephfs and RGW.
+NFS-Ganesha is built with the Ceph and RGw FSALS on Ceph's on Ceph's CI infrastructure at https://shaman.ceph.com/builds/nfs-ganesha/. These packages are built every 12 hours and are built using the latest versions of Ceph's `master` branch and NFS-Ganesha's `next` branch. Custom packages of any version of Ceph and NFS-Ganesha can be built upon request. These packages will be consumed by teuthology running a NFS-Ganesha suite for Cephfs and RGW.
 
 There are also stable NFS-Ganesha (starting with 2.5) packages with the RGW and Ceph FSAL's for versions of Ceph (starting with Luminous) here: http://download.ceph.com/nfs-ganesha/.
 
