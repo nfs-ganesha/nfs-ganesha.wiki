@@ -4,23 +4,24 @@ Many of these tests are run on every gerrithub patch submission, others run unde
 
 # CEA #
 
-Insert a general description here of the configurations and tests run
+CEA runs two series of tests:
+* FSAL VFS compiled with ASAN and clang, with 9P client (cthon and a few other basic tests), and some pynfs tests for NFS 4.0 and 4.1
+* FSAL PROXY with NFS clients (cthon on 4.1 and 4.0 client)
 
-## Insert specifics of one suite that presents one comment stream and Verify vote to gerrithub ##
+Both series are linked to each other, and will only +1 if all tests succeeded. The exact script being run should be available [here](https://github.com/nfs-ganesha/ci-tests/tree/CEA/CEA) but are known not to be up to date.
 
-{please document how to re-trigger tests}
+Anyone can retrigger a test by leaving a comment on gerrit that contains 'recheck CEA'
 
 # Centos CI #
 
-Insert a general description here of the configurations and tests run
+CentOS CI tests are visible [here](https://ci.centos.org/view/NFS-Ganesha/) ; the tests scripts are run straight from github [in here](https://github.com/nfs-ganesha/ci-tests/tree/centos-ci)
 
-## Insert specifics of one suite that presents one comment stream and Verify vote to gerrithub ##
+There are three independant tests on this platform:
+* checkpatch
+* cthon04 (on what?)
+* gluster (what tests?)
 
-{please document how to re-trigger tests}
-
-## Insert specifics of another suite that presents one comment stream and Verify vote to gerrithub ##
-
-{please document how to re-trigger tests}
+Anyone can retrigger cthon04 and gluster by leaving a comment on gerrit that contains either 'recheck cthon04' or 'recheck gluster'. Something like 'infra problems - recheck cthon04, recheck gluster' will retrigger both.
 
 # Ceph CI #
 
