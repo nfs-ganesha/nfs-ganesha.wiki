@@ -16,6 +16,7 @@
    * [ZFS](https://github.com/nfs-ganesha/nfs-ganesha/wiki/ZFS)
    * [XFS LUSTRE](https://github.com/nfs-ganesha/nfs-ganesha/wiki/XFSLUSTRE)
    * [RadosGW](https://github.com/ceph/ceph/blob/master/doc/radosgw/nfs.rst)
+   * [Stacked FSAL](https://github.com/nfs-ganesha/nfs-ganesha/wiki/Stacked-FSAL)
 8. DBus:
    * [DBus Interface](https://github.com/nfs-ganesha/nfs-ganesha/wiki/Dbusinterface)
    * [DBus Exports](https://github.com/nfs-ganesha/nfs-ganesha/wiki/DBusExports)
