@@ -1,4 +1,7 @@
 1. [Release Cycle](https://github.com/nfs-ganesha/nfs-ganesha/wiki/Release-Cycle)
+   * [Current Stable Release](https://github.com/nfs-ganesha/nfs-ganesha/wiki/Release-Cycle#current-stable-release)
+   * [Developer Release](https://github.com/nfs-ganesha/nfs-ganesha/wiki/Release-Cycle#developer-releases)
+   * [Older Releases](https://github.com/nfs-ganesha/nfs-ganesha/wiki/Release-Cycle#older-releases)
 2. [Downloads](https://github.com/nfs-ganesha/nfs-ganesha/wiki/Downloads)
 3. [Developer Guide](https://github.com/nfs-ganesha/nfs-ganesha/wiki/Developers)  
    * [How to contribute](https://github.com/nfs-ganesha/nfs-ganesha/wiki/DevPolicy)  
