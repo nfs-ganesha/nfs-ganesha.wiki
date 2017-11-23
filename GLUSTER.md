@@ -2,7 +2,7 @@
 
 The FSAL_GLUSTER allows you to export GlusterFS volumes with NFS-Ganesha. It relies on `libgfapi` user-space library to access the data stored in GlusterFS volume. This library is distributed by most recent Linux distributions, and called `glusterfs-api` in Fedora and RHEL based systems.
 
-Before using this feature make sure that GlusterFS volumes are created and ready to be exported. Refer to the [Gluster QuickStart Guide](http://www.gluster.org/community/documentation/index.php/QuickStart) to setup and create glusterfs volumes.
+Before using this feature make sure that GlusterFS volumes are created and ready to be exported. Refer to the [Gluster QuickStart Guide](http://docs.gluster.org/en/latest/Quick-Start-Guide/Quickstart/) to setup and create glusterfs volumes.
 
 ## Compiling NFS-GANESHA with the FSAL_GLUSTER
 If using `cmake`,
