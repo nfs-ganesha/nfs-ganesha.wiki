@@ -8,6 +8,8 @@ B exports directories /export and /export/refer that are nfs-exported. From the 
 
 The server A exports /home . In A's namespace, we create a directory /home/ref/nfs_referral to be used as referral. We'll then setup nfs-ganesha so that, when directory nfs_referral is traversed, the client is directed to A:/refer transparently.
 
+NFS referrals are described in https://tools.ietf.org/html/rfc7530
+
 The code which made the following configuration possible was removed from nfs-ganesha some time ago.
 
 In nfs-ganesha's configuration file on server A, you must define two different 'Export' block.
