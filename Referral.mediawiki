@@ -10,7 +10,23 @@ The server A exports /home . In A's namespace, we create a directory /home/ref/n
 
 NFS referrals are described in https://tools.ietf.org/html/rfc7530
 
-The code which made the following configuration possible was removed from nfs-ganesha some time ago.
+Starting with nfs-ganesha version 2.5.1 a new implementation for nfs referrals on top of the vfs FSAL was added. This implementation is not based on entries in the configuration files but on extended attributes on the directory from where the referral should be delivered.
+
+In the above example on server A the directory /home/ref/nfs_referral must have the executable bits removed and the sticky bit set on the other permission bits. 
+
+<pre>
+chmod 1644 /home/ref/nfs_referral
+</pre>
+
+This is the trigger for nfs-ganesha to look for referrals. The referral destination has to be set via extended attributes. The attribute user.fs_location gets a value with <destination-server>:<exported path on destination server>. In our example this is:
+
+<pre>
+setfattr -n user.fs_location -v 123.456.789.123:/refer@ /home/ref/nfs_referral
+</pre>
+
+=======================
+
+The code which made the below configuration possible was removed from nfs-ganesha some time ago.
 
 In nfs-ganesha's configuration file on server A, you must define two different 'Export' block.
 
