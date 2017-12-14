@@ -21,7 +21,7 @@ chmod 1644 /home/ref/nfs_referral
 This is the trigger for nfs-ganesha to look for referrals. The referral destination has to be set via extended attributes. The attribute user.fs_location gets a value with <destination-server>:<exported path on destination server>. In our example this is:
 
 <pre>
-setfattr -n user.fs_location -v 123.456.789.123:/refer /home/ref/nfs_referral
+setfattr 
 </pre>
 
 =======================
