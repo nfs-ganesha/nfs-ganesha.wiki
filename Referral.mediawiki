@@ -1,15 +1,16 @@
 == Using NFSv4 referrals with NFS-GANESHA == 
 
-NFSv4 referral is a NFSv4 specific mechanism that makes it possible for a server to redirect a client to another another as it crosses
-a directory. This is no "mount points within mount points" as you can make in NFSv3, the client is actually redirected to the new server and stop accessing the first one.
+NFSv4 referral is a NFSv4 specific mechanism that makes it possible for a server to redirect a client to another server as it crosses a directory. This is no "mount points within mount points" as you can make in NFSv3, the client is actually redirected to the new server and stop accessing the first one.
 
 A small example: let be server A and server B, and imagine that B's IP address is 123.456.789.123 (OK, this is a dumb address, but this is an example). The client will access A, find a referral a be redirected to B.
 
-B exports directories /export and /export/refer that are nfs-exported. From the mount point, this last directory is accessed as path (moutpoint)/refer
+B exports directories /export and /export/refer that are nfs-exported. From the mount point, this last directory is accessed as path (mountpoint)/refer
 
-The server A exports /home . In A's namespace, we create a directory /home/ref/nfs_referral to be used a referral. We'll then setup nfs-ganesha so that, when directory nfs_referral is traversed, the client is directed to A:/refer transparently.
+The server A exports /home . In A's namespace, we create a directory /home/ref/nfs_referral to be used as referral. We'll then setup nfs-ganesha so that, when directory nfs_referral is traversed, the client is directed to A:/refer transparently.
 
-In nfs-ganesha's configuration file on server A, you must defined two different 'Export' block.
+The code which made the following configuration possible was removed from nfs-ganesha some time ago.
+
+In nfs-ganesha's configuration file on server A, you must define two different 'Export' block.
 
 The first one in related to /home, it should contain this:
 <pre>
