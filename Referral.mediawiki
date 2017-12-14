@@ -18,10 +18,10 @@ In the above example on server A the directory /home/ref/nfs_referral must have 
 chmod 1644 /home/ref/nfs_referral
 </pre>
 
-This is the trigger for nfs-ganesha to look for referrals. The referral destination has to be set via extended attributes. The attribute user.fs_location gets a value with <destination-server>:<exported path on destination server>. In our example this is:
+This is the trigger for nfs-ganesha to look for referrals. The referral destination has to be set via extended attributes. The attribute user.fs_location gets a value with destination-server:exported-path-on-destination server. In our example this is:
 
 <pre>
-setfattr 
+setfattr -n user.fs_location -v 123.456.789.123:/refer /home/ref/nfs_referral
 </pre>
 
 =======================
