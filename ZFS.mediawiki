@@ -1,4 +1,5 @@
 == Exporting a ZFS filesystem with GANESHA  ==
+Note: For nfs-ganesha version 2.6 and above, FSAL ZFS has been removed.
 
 === Introduction ===
 
