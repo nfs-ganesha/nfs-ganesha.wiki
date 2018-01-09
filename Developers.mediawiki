@@ -104,11 +104,11 @@ The people in this table have been chosen based on their past contributions in t
 Everything developer that does not fit a category all its own ends up here...
 
 == Phone Conferences's minutes ==
-A weekly phone conference takes place every Tuesday at 8:30AM Pacific Local time (15:30 UTC during the summer, 16:30 UTC during the winter). 
+A weekly phone conference takes place every Tuesday at 7:30AM Pacific Local time (15:30 UTC during the summer, 16:30 UTC during the winter). 
 
 Here are the call in details:
 
-* To join the Meeting: https://bluejeans.com/373354489/6397
+* To join the Meeting: https://bluejeans.com/373354489/
 * To join via Browser: https://bluejeans.com/373354489/6397/browser
 * To join with Lync: https://bluejeans.com/373354489/6397/lync
 * To join via Phone:
