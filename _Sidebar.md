@@ -3,13 +3,14 @@
    * [Developer Release](https://github.com/nfs-ganesha/nfs-ganesha/wiki/Release-Cycle#developer-releases)
    * [Older Releases](https://github.com/nfs-ganesha/nfs-ganesha/wiki/Release-Cycle#older-releases)
 2. [Downloads](https://github.com/nfs-ganesha/nfs-ganesha/wiki/Downloads)
-3. [Developer Guide](https://github.com/nfs-ganesha/nfs-ganesha/wiki/Developers)  
+3. [Architecture] https://github.com/nfs-ganesha/nfs-ganesha/wiki/NFS-Ganesha-Architecture
+4. [Developer Guide](https://github.com/nfs-ganesha/nfs-ganesha/wiki/Developers)  
    * [How to contribute](https://github.com/nfs-ganesha/nfs-ganesha/wiki/DevPolicy)  
    * [Compiling](https://github.com/nfs-ganesha/nfs-ganesha/wiki/Compiling)
-4. [Continuous Integration](https://github.com/nfs-ganesha/nfs-ganesha/wiki/Continuous-Integration)
-5. [Static Analysis](https://github.com/nfs-ganesha/nfs-ganesha/wiki/Coverity)
-6. [Configuration Files](https://github.com/nfs-ganesha/nfs-ganesha/tree/next/src/doc/man)
-7. FSALs:  
+5. [Continuous Integration](https://github.com/nfs-ganesha/nfs-ganesha/wiki/Continuous-Integration)
+6. [Static Analysis](https://github.com/nfs-ganesha/nfs-ganesha/wiki/Coverity)
+7. [Configuration Files](https://github.com/nfs-ganesha/nfs-ganesha/tree/next/src/doc/man)
+8. FSALs:  
    * [Gluster](https://github.com/nfs-ganesha/nfs-ganesha/wiki/GLUSTER)  
    * [GPFS](https://github.com/nfs-ganesha/nfs-ganesha/wiki/GPFS)  
    * [VFS](https://github.com/nfs-ganesha/nfs-ganesha/wiki/VFS)  
@@ -17,6 +18,6 @@
    * [XFS LUSTRE](https://github.com/nfs-ganesha/nfs-ganesha/wiki/XFSLUSTRE)
    * [RadosGW](https://github.com/ceph/ceph/blob/master/doc/radosgw/nfs.rst)
    * [Stacked FSAL](https://github.com/nfs-ganesha/nfs-ganesha/wiki/Stacked-FSAL)
-8. DBus:
+9. DBus:
    * [DBus Interface](https://github.com/nfs-ganesha/nfs-ganesha/wiki/Dbusinterface)
    * [DBus Exports](https://github.com/nfs-ganesha/nfs-ganesha/wiki/DBusExports)
