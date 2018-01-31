@@ -1,0 +1,1 @@
+![NFS-Ganesha Architecture](https://raw.githubusercontent.com/wiki/nfs-ganesha/nfs-ganesha/images/nfs-arch.png)
