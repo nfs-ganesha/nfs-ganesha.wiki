@@ -26,3 +26,4 @@
    * [DBus Interface](https://github.com/nfs-ganesha/nfs-ganesha/wiki/Dbusinterface)
    * [DBus Exports](https://github.com/nfs-ganesha/nfs-ganesha/wiki/DBusExports)
 10. [Kerberos Authenication](https://github.com/nfs-ganesha/nfs-ganesha/wiki/RPCSEC_GSS)
+11. [Additional Resources](https://github.com/nfs-ganesha/nfs-ganesha/wiki/NFS-Ganesha:-Talks,-Papers-and-Blogs)
