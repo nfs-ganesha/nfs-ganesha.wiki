@@ -1,0 +1,12 @@
+This page contains a list of talks, papers and blogs surrounding nfs-ganesha. Its in chronological order.
+
+Talks:
+* [FOSDEM 2018: CephFS Gateways - Samba and NFS-Ganesha](https://fosdem.org/2018/schedule/event/cephfs_gateways/)
+* [FOSDEM 2018: OpenStack and NFS-Ganesha](https://fosdem.org/2018/schedule/event/vai_distributed_file_storage/)
+* [Linux Collaboration Summit 2014](https://events.static.linuxfound.org/sites/events/files/slides/Collab14_nfsGanesha.pdf)
+
+
+Papers:
+
+Blogs:
+* [Jeff Layton's blog](https://jtlayton.wordpress.com/)
