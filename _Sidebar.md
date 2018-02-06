@@ -9,6 +9,7 @@
    * [DRC](https://github.com/nfs-ganesha/nfs-ganesha/wiki/Cluster-DRC)
    * [MDCACHE](https://github.com/nfs-ganesha/nfs-ganesha/wiki/Stacked-FSAL#mdcache-fsal)
 4. [Developer Guide](https://github.com/nfs-ganesha/nfs-ganesha/wiki/Developers)  
+   * [Kanban style board](https://github.com/orgs/nfs-ganesha/projects)
    * [How to contribute](https://github.com/nfs-ganesha/nfs-ganesha/wiki/DevPolicy)  
    * [Compiling](https://github.com/nfs-ganesha/nfs-ganesha/wiki/Compiling)
 5. [Continuous Integration](https://github.com/nfs-ganesha/nfs-ganesha/wiki/Continuous-Integration)
