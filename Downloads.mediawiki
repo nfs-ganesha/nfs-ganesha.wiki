@@ -1,6 +1,7 @@
 = Downloads=
 Tarballs of Ganesha releases (hosted by SourceForge.net).
 
+* Latest gluster+nfs-ganesha repo: http://download.gluster.org/pub/gluster/glusterfs
 == Current Release ==
 This is the actively supported release.
 * [http://sourceforge.net/projects/nfs-ganesha/files/nfs-ganesha/2.2.0 NFS-GANESHA v 2.2.0]
