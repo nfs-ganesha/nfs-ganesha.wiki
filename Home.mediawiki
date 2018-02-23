@@ -8,7 +8,9 @@ This Wiki is the primary location for all current information about the project 
 == Release Status ==
 Releases occur more often than updates to this section. To get the most up to date release information, browse the NFS-Ganesha GitHub [[Releases|https://github.com/nfs-ganesha/nfs-ganesha/releases]] history.
 
-The current 2.5 release is [[2.5.2|https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V2.5.2]]. We recommend users upgrade to this version. Read [[2.5.0|https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V2.5.0]] for additional 2.5 details.
+The current 2.6 release is [[2.6.0|https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V2.6.0]]. We recommend users upgrade to this version. Read [[2.6.0|https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V2.6.0]] for additional 2.6 details.
+
+The current 2.5 release is [[2.5.5|https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V2.5.5]]. Read [[2.5.0|https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V2.5.0]] for additional 2.5 details.
 
 The current 2.4 release is [[2.4.1|https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V2.4.1]]. Read [[2.4.0|https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V2.4.0]] for additional 2.4 details.
 
