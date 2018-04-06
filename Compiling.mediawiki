@@ -6,7 +6,7 @@ On a red-hat based linux distribution, this should be enough for most of it:
  # Common things
  yum install gcc git cmake autoconf libtool bison flex
  # More nfs-ganesha specific
- yum install libgssglue-devel openssl-devel nfs-utils-lib-devel doxygen
+ yum install libgssglue-devel openssl-devel nfs-utils-lib-devel doxygen redhat-lsb
 
 If you run into cmake problems get the source and compile it on your system:
  $ sudo yum install cmake flex bison
