@@ -28,4 +28,4 @@
    * [DBus Exports](https://github.com/nfs-ganesha/nfs-ganesha/wiki/DBusExports)
 10. [Kerberos Authenication](https://github.com/nfs-ganesha/nfs-ganesha/wiki/RPCSEC_GSS)
 11. [High Availability](https://github.com/nfs-ganesha/nfs-ganesha/wiki/NFS-Ganesha-and-High-Availability)
-12. [Additional Resources](https://github.com/nfs-ganesha/nfs-ganesha/wiki/NFS-Ganesha:-Talks,-Papers-and-Blogs)
+12. [Talks, Papers and Blogs](https://github.com/nfs-ganesha/nfs-ganesha/wiki/NFS-Ganesha:-Talks,-Papers-and-Blogs)
