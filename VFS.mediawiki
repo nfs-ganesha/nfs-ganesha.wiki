@@ -15,7 +15,7 @@ This will produce the binaries vfs.ganesha.nfsd and vfs.ganeshell
 
 
 === Configuring the specific stuff for FSAL_VFS ===
-And... Well... That's all !!! There is no specific Stuff to be set in the configuration for VFS. Just export the path in a 'EXPORT' block. Nothing else is to be set. The program will check in /etc/mtab to verify if the exported path is actually within a XFS or a LUSTRE filesystem one and will get the information on it from there.
+And... Well... That's all !!! There is no specific Stuff to be set in the configuration for VFS. Just export the path in a 'EXPORT' block. Nothing else is to be set.
 
 This FSAL has been checked for use with ext*. Other FS will be tested (like btrfs), but for the moment only ext* file systems are "officially" supported 
 
