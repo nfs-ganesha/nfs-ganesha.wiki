@@ -51,7 +51,7 @@ User and developer information can be found [[Docs|here]].
 The community maintains an active, open IRC channel on [http://freenode.net Freenode #ganesha].  Most of
 our developers keep in touch on this channel.
 
-We also maintain an email list on [https://lists.sourceforge.net/lists/listinfo/nfs-ganesha-devel].  Release
+We also maintain an email list on [https://lists.nfs-ganesha.org/lists/listinfo/nfs-ganesha-devel].  Release
 announcements, technical discussions, and user questions are handled here.
 
 == Other Useful Links ==
