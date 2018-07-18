@@ -54,9 +54,8 @@ We also maintain an email list on [https://lists.nfs-ganesha.org/archives/list/d
 announcements, technical discussions, and user questions are handled here.
 
 == Other Useful Links ==
-*[http://lists.sourceforge.net/lists/listinfo/nfs-ganesha-announce NFS-GANESHA's announcement mailing-list]
-*[http://lists.sourceforge.net/lists/listinfo/nfs-ganesha-devel NFS-GANESHA's development mailing-list]
-*[http://lists.sourceforge.net/lists/listinfo/nfs-ganesha-support NFS-GANESHA's support mailing-list]
+*[https://lists.nfs-ganesha.org/archives/list/devel@lists.nfs-ganesha.org/ NFS-Ganesha devel mailing list]
+*[https://lists.nfs-ganesha.org/archives/list/support@lists.nfs-ganesha.org/ NFS-GANESHA's support mailing-list]
 *[[Network File System (NFS) version 4 Protocol|https://www.ietf.org/rfc/rfc3530.txt]]
 *[[Network File System (NFS) Version 4 Minor Version 1 Protocol|https://www.ietf.org/rfc/rfc5661.txt]]
 *[[Network File System (NFS) Version 4 Minor Version 2 Protocol|https://www.rfc-editor.org/rfc/rfc7862.txt]]
