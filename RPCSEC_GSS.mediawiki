@@ -23,9 +23,9 @@ The principal name should contain the nfs server hostname, the keytab must conta
 ***No rpc.gssd or rpc.svcgssd or rpc.ipmad is required on the host running NFS-GANESHA, it does what these daemons do internally
 ***Perform your mount command
 <pre>
-       mount -t nfs4 -o sec=krb5 <nfs-ganesha server>:<path> /mnt <br>
-       mount -t nfs4 -o sec=krb5i <nfs-ganesha server>:<path> /mnt <br>
-       mount -t nfs4 -o sec=krb5p <nfs-ganesha server>:<path> /mnt <br>
+        mount -t nfs4 -o sec=krb5 <nfs-ganesha server>:<path> /mnt
+        mount -t nfs4 -o sec=krb5i <nfs-ganesha server>:<path> /mnt
+        mount -t nfs4 -o sec=krb5p <nfs-ganesha server>:<path> /mnt
 </pre>
 
 Remember: when a user traverse a kerberized mount point, it must have a valid kerberos ticket (basically, he used kinit to generate it), otherwise he will receive a EPERM error.
