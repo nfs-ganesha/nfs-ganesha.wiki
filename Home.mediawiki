@@ -10,7 +10,7 @@ Releases occur more often than updates to this section. To get the most up to da
 
 Development of 2.7 is under way. Tentative GA is around September 2018.
 
-The current 2.6 release is [[2.6.2|https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V2.6.2]]. Read [[2.6.2|https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V2.6.2]] for additional 2.6 details. 
+The current 2.6 release is [[2.6.3|https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V2.6.3]]. Read [[2.6.3|https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V2.6.3]] for additional 2.6 details. 
 
 The latest 2.5 release is [[2.5.5|https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V2.5.5]]. Users of this and earlier releases are encouraged to upgrade as we are unable to devote resources to fix issues with these releases. 
 
