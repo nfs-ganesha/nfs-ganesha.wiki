@@ -66,3 +66,17 @@ The compilation is done this way
 </pre>
 
 You will produce binaries dynfsal.ganesha.nfsd and dynfsal.ganeshell. See document about the configuration of such binaries (in the documentation section of this website) for instructions on how to use this kind of daemon.
+
+== Compiling NFS-GANESHA on FreeBSD ==
+
+nfs-ganesha is available in FreeBSD ports starting from V2.7.
+
+<pre>
+  # cd /usr/ports/net/nfs-ganesha
+  # make
+  # make install
+</pre>
+
+Note that the following FSALs are currently supported out of the box: FSAL_VFS, FSAL_MEM.
+
+Support for other FSALs such as GlusterFS, CephFS require more recent ports.
