@@ -1,22 +1,40 @@
-== Configuring a NFS-GANESHA server for a native use of VFS ==
+== Configuring a NFS-GANESHA server for native use of VFS ==
 
-The FSAL_XFS allows you to export a VFS based filesystems with NFS-Ganesha. It relies on new syscalls introduced in kernel 2.6.39. So, to use this feature make sure you have a recent enough kernel and that "CONFIG_FHANDLE=y" is set in your .config file. If not, using the related syscalls will result in getting error ENOSYS.
+The FSAL_VFS allows you to export VFS based filesystems with NFS-Ganesha. It relies on new syscalls introduced in kernel 2.6.39. So, to use this feature, make sure you have a recent enough kernel and that "CONFIG_FHANDLE=y" is set in your .config file. If not, using the related syscalls will result in error ENOSYS.
 
 
 === Compiling NFS-GANESHA with the FSAL_VFS ===
-This is very simple, just proceed as follow:
+This is very simple, just proceed as follows:
+
+V1:
 <pre>
 # ./configure --with-fsal=VFS
+</pre>
+V2:
+<pre>
+# cmake -DUSE_FSAL_VFS=ON $GANESHA-SRC-DIR
+</pre>
+Both:
+<pre>
 # make
 # make install
 </pre>
 
-This will produce the binaries vfs.ganesha.nfsd and vfs.ganeshell
+This will produce the binaries vfs.ganesha.nfsd and vfs.ganeshell for V1 and libfsalvfs.so for V2.
 
 
 === Configuring the specific stuff for FSAL_VFS ===
-And... Well... That's all !!! There is no specific Stuff to be set in the configuration for VFS. Just export the path in a 'EXPORT' block. Nothing else is to be set.
+And... Well... That's all !!! There is no specific stuff to be set in the configuration for VFS. Just export the path in a 'EXPORT' block. Nothing else is to be set.
 
-This FSAL has been checked for use with ext*. Other FS will be tested (like btrfs), but for the moment only ext* file systems are "officially" supported 
+For V2, the 'EXPORT' block needs to set the FSAL it will use:
+<pre>
+EXPORT
+{
+...
+    FSAL {
+        Name = VFS;
+    }
+}
+</pre>
 
-
+This FSAL has been checked for use with ext*. Other filesystems will be tested (like btrfs), but for the moment only ext* file systems are "officially" supported 
