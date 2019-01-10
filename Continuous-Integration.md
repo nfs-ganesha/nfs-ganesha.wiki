@@ -30,3 +30,10 @@ NFS-Ganesha is built with the Ceph and RGw FSALS on Ceph's on Ceph's CI infrastr
 There are also stable NFS-Ganesha (starting with 2.5) packages with the RGW and Ceph FSAL's for versions of Ceph (starting with Luminous) here: http://download.ceph.com/nfs-ganesha/.
 
 For more information on the Ceph CI reach out to Ali Maredia at amaredia@redhat.com.
+
+# [Gandi CI for FreeBSD](https://ganesha-ci.gandi-cloud.net/#/) #
+
+nfs-ganesha built with `FSAL_VFS`, built and run on FreeBSD server and linux client. We test `nfstest`, if everything is of it will +1, otherwise -1.
+All configuration and infrastructure is kept in [here](https://github.com/nfs-ganesha/ci-tests/tree/gandi-ci)
+
+For more information please reach out to Jack Halford at jack@gandi.net (jzck on freenode)
