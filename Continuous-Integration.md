@@ -36,4 +36,4 @@ For more information on the Ceph CI reach out to Ali Maredia at amaredia@redhat.
 nfs-ganesha built with `FSAL_VFS`, built and run on FreeBSD server and linux client. We test `nfstest`, if everything is of it will +1, otherwise -1.
 All configuration and infrastructure is kept in [here](https://github.com/nfs-ganesha/ci-tests/tree/gandi-ci)
 
-For more information please reach out to Jack Halford at jack@gandi.net (jzck on freenode)
+For more information please reach out to ganesha@gandi.net
