@@ -11,7 +11,7 @@
   Stable 2.6 release is [2.6.3](https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V2.6.3). Refer to [V2.6.0 Release notes](https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V2.6.0)  Users of these and earlier releases are urged to upgrade as we are unable to devote resources to fix issues with these releases. 
 * 2.5
 
-  Stable 2.5 release is [2.5.5](https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V2.5.5). Refer to [V2.5.0 Release notes](https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V2.5.0)  Users of these and earlier releases are urged to upgrade as we are unable to devote resources to fix issues with these releases. 
+  Stable 2.5 release is [2.5.5](https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V2.5.5). Refer to [V2.5.0 Release notes](https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V2.5.0) 
 * 2.4
 
   Stable 2.4 release is [2.4.5](https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V2.4.5). Refer to [V2.4.0 Release notes](https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V2.4.0)
