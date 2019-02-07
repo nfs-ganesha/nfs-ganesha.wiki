@@ -10,4 +10,4 @@ Here's how to collect the info necessary to resolve the AVC:
 1. Set SELINUX to "permissive" in /etc/selinux/config and reboot. 
 2. Run nfs-ganesha until the AVC is observed. 
 3. Run `audit2allow` and attach the output to the issue. 
-3. Attach AVC from /var/log/audit/audit.log to the issue. 
+3. Attach the AVC log messages from /var/log/audit/audit.log to the issue. 
