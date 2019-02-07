@@ -1,4 +1,4 @@
-Beginning with NFS-Ganesha-2.7 Ganesha provides its own SELinux policy subpackage when building RPMs. This package is derived from the RHEL 7 and Fedora SELinux policies. The subpackage is only built on RHEL 8 and Fedora 30 and later, although it could be enabled for RHEL 7 and Fedora 29.
+Beginning with NFS-Ganesha-2.7 Ganesha provides its own SELinux policy subpackage when building RPMs for RHEL, CentOS, and Fedora. This package is derived from the RHEL 7 and Fedora SELinux policies. The subpackage is only built on RHEL 8 and Fedora 30 and later, although it could be enabled for RHEL 7 and Fedora 29.
 
 RHEL 8 and Fedora 30 (will) no longer include policies for NFS-Ganesha in their selinux-policy-* packages. To use NFS-Ganesha on these platforms you must install the nfs-ganesha-selinux subpackage.
 
