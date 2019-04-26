@@ -287,6 +287,10 @@ The clents table is an array of structs where each row describes the statistics 
 | boolean
 | true if there has been any NFSv4.1 activity
 |-
+| nfsv42
+| boolean
+| true if there has been any NFSv4.2 activity
+|-
 | 9P
 | boolean
 | true if there has been any 9P activity
@@ -459,6 +463,10 @@ of the export.  There is one row per export of the following form:
 | nfsv41
 | boolean
 | true if there has been any NFSv4.1 activity
+|-
+| nfsv42
+| boolean
+| true if there has been any NFSv4.2 activity
 |-
 | 9P
 | boolean
