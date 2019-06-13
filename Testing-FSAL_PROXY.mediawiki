@@ -39,6 +39,8 @@ EXPORT
         # Exporting FSAL   
         FSAL {
                 Name = PROXY;
+                Srv_Addr = 127.0.0.1;
+                Use_Privileged_Client_Port = true;
         }
 }
 
@@ -54,16 +56,16 @@ NFSV4 {
 
 PROXY {
         Remote_Server {
-                Srv_Addr = 127.0.0.1;
+                
         }
 }
 </pre>
 
-You can run ganesha in foreground or not, in gdb or not ...
+You can run ganesha as root in foreground or not, in gdb or not ...
 
 ==Mount your local client==
 
-For example to mount a local NFSv4.1 client on "/mnt/tmp" , you can do it with the following command :
+For example to mount a local NFSv4.1 client on "/mnt/tmp" , you can do it with the following root command :
 <pre>
 mount -t nfs -o vers=4.1,port=2050 localhost:/tmp_proxy /mnt/tmp
 </pre>
