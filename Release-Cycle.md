@@ -1,6 +1,5 @@
 ## Current Stable Release
-  The current stable 2.7 release version is [2.7.1](https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V2.7.1)
-  Refer to [V2.7.0 Release notes](https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V2.7.0)
+  The current stable release status can be found [here] (https://github.com/nfs-ganesha/nfs-ganesha/wiki#Release_Status)
 
 ##  Developer Releases
   The 'next' branch contains the latest development work. The latest developer release can be found [here](https://github.com/nfs-ganesha/nfs-ganesha/releases)
