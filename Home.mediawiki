@@ -1,6 +1,6 @@
 Welcome to NFS-Ganesha Wiki
 ----
-Nfs-ganesha is a user-mode file server for NFS (v3, 4.0, 4.1, 4.1 pNFS, 4.2) and for 9P from the Plan9 operating system. It can support all these protocols concurrently. 
+Nfs-ganesha is a user-mode file server for NFS v3, 4.0, 4.1, 4.1 pNFS, and 4.2; and for 9P from the Plan9 operating system. It can support all these protocols concurrently. 
 
 This is an Open Source project with an active community of both company sponsored and independent developers.
 This Wiki is the primary location for all current information about the project and its software releases.
@@ -8,11 +8,11 @@ This Wiki is the primary location for all current information about the project 
 == Release Status ==
 Releases occur more often than updates to this section. To get the most up to date release information, browse the NFS-Ganesha GitHub [[Releases|https://github.com/nfs-ganesha/nfs-ganesha/releases]] history.
 
-The current 2.8 release is [[2.8.1.1|https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V2.8.1.1]]. Read [[2.8.1.1|https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V2.8.1.1]] for additional 2.8 details. 
+The current 2.8 release is [[2.8.2|https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V2.8.2]]. Read [[2.8.2|https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V2.8.2]] for additional 2.8 details.  
 
-The current 2.7 release is [[2.7.5|https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V2.7.5]]. Read [[2.7.5|https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V2.7.5]] for additional 2.7 details. 
+The last 2.7 release is [[2.7.6|https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V2.7.6]]. Users of this and earlier releases are encouraged to upgrade as we are unable to devote resources to fix issues with these releases. 
 
-The last 2.6 release is [[2.6.3|https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V2.6.3]]. Users of this and earlier releases are encouraged to upgrade as we are unable to devote resources to fix issues with these releases. 
+The last 2.6 release is [[2.6.3|https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V2.6.3]]. 
 
 The last 2.5 release is [[2.5.5|https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V2.5.5]]. 
 
