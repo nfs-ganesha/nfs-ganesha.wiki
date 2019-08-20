@@ -136,7 +136,7 @@ Next, you need to set up LTTng before running Ganesha.  LTTng aggregates tracepo
 Optionally, if you want trace lines to include thread IDs, you can have LTTng add them:
  lttng add-context -u -t pthread_id -v vtid
 
-Next, you need to enable events from Ganesha.  By default, all events are enabled, so you only need this if you want a sub-set of events.  In Ganesha, all logging is converted to events, so having logging on can send a lot of events.  Events themselves are in src/include/gsh_lttng/* or in src/libntirpc/ntirpc/lttng/*.  Events are in the form "provider:event", with * as a wildcard.  So, "*:*" enables all events, "mdcache:*" enables all mdcache events, and "mdcache:mdc_lru_ref" enables the single event.
+Next, you need to enable events from Ganesha.  If no events are specifically enabled, then all events are enabled, so you only need this if you want a sub-set of events.  In Ganesha, all logging is converted to events, so having logging on can send a lot of events.  Events themselves are in src/include/gsh_lttng/* or in src/libntirpc/ntirpc/lttng/*.  Events are in the form "provider:event", with * as a wildcard.  So, "*:*" enables all events, "mdcache:*" enables all mdcache events, and "mdcache:mdc_lru_ref" enables the single event.
  lttng enable-event --channel=channel0 -u mdcache:mdc_lru_ref
  lttng enable-event --channel=channel0 -u mdcache:mdc_lru_unref
 
