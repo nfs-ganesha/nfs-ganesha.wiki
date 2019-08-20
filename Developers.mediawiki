@@ -124,3 +124,30 @@ Minutes to these phone call can be found here.
 
 == Testing ==
 [[testing| tests, criteria, results, etc.]]
+
+== LTTng ==
+Using LTTng with Ganesha is fairly straight forward.  First, build with LTTng enabled by adding this to your cmake:
+ -DUSE_LTTNG=ON
+
+Next, you need to set up LTTng before running Ganesha.  LTTng aggregates tracepoints via a channel into a session.  For Ganesha, we only need a single channel within the session.  Set it up like this:
+ lttng create <sessionname>
+ lttng enable-channel -u --session=<sessionname> --subbuf=size="128k" channel0
+
+Optionally, if you want trace lines to include thread IDs, you can have LTTng add them:
+ lttng add-context -u -t pthread_id -v vtid
+
+Next, you need to enable events from Ganesha.  By default, all events are enabled, so you only need this if you want a sub-set of events.  In Ganesha, all logging is converted to events, so having logging on can send a lot of events.  Events themselves are in src/include/gsh_lttng/* or in src/libntirpc/ntirpc/lttng/*.  Events are in the form "provider:event", with * as a wildcard.  So, "*:*" enables all events, "mdcache:*" enables all mdcache events, and "mdcache:mdc_lru_ref" enables the single event.
+ lttng enable-event --channel=channel0 -u mdcache:mdc_lru_ref
+ lttng enable-event --channel=channel0 -u mdcache:mdc_lru_unref
+
+Finally, you need to start lttng
+ lttng start
+
+Next, run Ganesha like normal, preloading the Ganesha LTTng library:
+ LD_PRELOAD=/path/to/libganesha_trace.so:/path/to/libntirpc_tracepoints.so ganesha.nfsd
+
+Do your workload.  When it's done, stop Ganesha.  The results of tracing are in binary format in ~/lttng-traces and are processed into text with babeltrace:
+
+ babeltrace ~/lttng-traces/<sessionname>-<timestamp> > trace.log
+
+You can then look at trace.log with whatever tool you want.
