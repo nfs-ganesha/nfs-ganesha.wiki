@@ -65,5 +65,5 @@ announcements, technical discussions, and user questions are handled here.
 These links are approaching obsolete but may be of interest.
 
 *[http://sourceforge.net/projects/nfs-ganesha Sourceforge project's page]
-*[http://www.linux.com/feature/153789 Article about NFS-GANESHA on linux.com]
+*[https://www.linux.com/news/run-your-nfs-server-user-address-space-nfs-ganesha/ Article about NFS-GANESHA on linux.com]
 *[http://nfs-ganesha.git.sourceforge.net/ NFS-GANESHA GitWeb (hosted by SourceForge)]
