@@ -43,7 +43,7 @@ As our user base and development community have expanded, we have had to put som
 Our [[DevPolicy|Development Policies]] page describes how we go about our business, developing Open Source software.
 
 == Documentation ==
-User and developer information can be found [[Docs|here]].
+
 
 == Developer Documentation ==
 
