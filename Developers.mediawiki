@@ -91,7 +91,7 @@ particular areas.  Their review and suggestions are important.
 |-
 | GPFS FSAL and pNFS
 | Marc Eshel or Malahal Naineni
-| eshel at us.ibm.com or mnaineni@in.ibm.com
+| eshel at us.ibm.com or mnaineni at in.ibm.com
 |-
 | GLUSTER FSAL
 | Kaleb Keithley
