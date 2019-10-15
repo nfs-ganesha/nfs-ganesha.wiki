@@ -57,7 +57,7 @@ EXPORT {
 		Access_type = RW;
 	}
 	CLIENT {
-		Access = 192.168.3.0/24;
+		Access = 192.168.3.0/16;
 		Access_type = RO;
 	}
 }
