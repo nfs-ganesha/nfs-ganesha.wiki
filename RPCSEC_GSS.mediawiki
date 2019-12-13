@@ -1,6 +1,6 @@
 == Using RPCSEC_GSS with NFS-GANESHA == 
 
-NFS-GANESHA supports RPCSEC_GSS with krb5 authentication. It use the libgssrpc library provided with the krb5 distribution. For having a clean distribution of this libraray you must install krb5-1.6 at least.
+NFS-GANESHA supports RPCSEC_GSS with krb5 authentication. It use the libgssrpc library provided with the krb5 distribution. For having a clean distribution of this library you must install krb5-1.6 at least.
 
 Enabling RPCSEC_GSS support is done at "./configure" time. You should use something like
 <pre>
