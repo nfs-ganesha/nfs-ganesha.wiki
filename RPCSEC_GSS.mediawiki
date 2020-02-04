@@ -8,8 +8,8 @@ Enabling RPCSEC_GSS support is done at "./configure" time. You should use someth
 </pre>
 
 Configuration follows several steps:
-***Your client is to be configured as if it would mount a linux nfsd server. You have to set up the kernel modules, the keytabs, the rpc.gssd and rpc.ipmapd must be running
-***In the configuration file for NFS-GANESHA you must have the following block
+***Your client is to be configured as if it would mount a linux kernel nfs server. You have to set up the kernel modules, the keytabs, the rpc.gssd and rpc.ipmapd must be running
+***In the configuration file for NFS-GANESHA you may need to have the following block if deviating from defaults
 <pre>
 NFS_KRB5
 {
