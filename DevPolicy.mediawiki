@@ -413,9 +413,7 @@ so taking an example:
  nfs-ganesha$ ./src/scripts/git_hooks/install_git_hooks.sh
  nfs-ganesha$ git log gerrit/next..HEAD
  # this should ONLY list the commits you want to push!
- # Also, all should have a Change-Id, please install the githook (we
- # need to update the script on our repo, but use the one gerrit offers:
- # scp -p -P 29418 USERNAMEHERE@review.gerrithub.io:hooks/commit-msg /path/to/.git/hooks/
+
 
  nfs-ganesha$ git push gerrit HEAD:refs/for/next
 
