@@ -19,7 +19,7 @@ If you run into cmake problems get the source and compile it on your system:
 
 With cmake things are pretty straightforward:
  mkdir build
- ccmake ../path/to/nfs-ganesha/src
+ cmake ../path/to/nfs-ganesha/src
  # set options there, such as selecting which FSAL you want to enable.
  # Alternatively, this can be done with cmake ../path/to/nfs-ganesha/src -DUSE_FSAL_XYZ=ON or OFF
  make
