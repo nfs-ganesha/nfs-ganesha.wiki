@@ -27,7 +27,7 @@ Some FSALs do not correctly implement lookup_path method, and just return the ro
 
 Needs equivalent function: FSAL_PT, FSAL_PROXY Needs Work to support sub-directory mounting: FSAL_GLUSTER, FSAL_CEPH, FSAL_ZFS Fixed in: FSAL_GPFS, FSAL_VFS, FSAL_XFS, FSAL_LUSTRE
 
-## fsal_filesystem
+## fsal_filesystem (github issue created)
 
 It would be nice for all the FSALs convert to using these. Note that for the FSALs below, the filesytems will not exist in /etc/mtab, but they can still be maintained in the table of filesystems (which would help identify duplicate fsids).
 
@@ -44,7 +44,7 @@ Ganesha sort of assumes an export exports a single filesystem. FSAL_VFS is a mod
 
 When you get an fsal lookup call, check if st_dev has changed. If so, call lookup_dev to get the filesystem and associate the fsal_obj_handle (in your FSAL's private handle structure) with the new filesystem. You may have to do some work for getattr (to report the correct fsid for each handle) and for producing the wire handle (to get the right fsid into your wire handle).
 
-Fixed in FSAL_VFS, FSAL_XFS, FSAL_GPFS, FSAL_PT Maybe fixed in: FSAL_LUSTRE May be an issue for: FSAL_GLUSTER, FSAL_CEPH, FSAL_PROXY
+Fixed in FSAL_VFS, FSAL_XFS, FSAL_GPFS. May be an issue for: FSAL_GLUSTER, FSAL_CEPH, FSAL_PROXY
 
 ## Multiple Filesystems in MDCACHE
 
@@ -54,7 +54,7 @@ Not all FSALs encode an fsid into their handle. Those that do not MAY not have u
 
 If an ESTALE occurs during building the PseudoFS, there is a deadlock issue. I don't know if this still happens.
 
-## Deal with FSID spoofing in filehandles
+## Deal with FSID spoofing in filehandles (github issue created)
 
 Currently nothing is done to prevent a rogue client from spoofing handles and inserting an fsid into a handle with an export_id that was not intended to export that filesystem. It may be possible to access filesystems that weren't even intended for export at all. FSAL_VFS provides a particular exposure here since the root filesystem is almost certainly exportable by FSAL_VFS.
 
@@ -72,7 +72,7 @@ The solution is when name_to_handle_at (or equivalent) cannot produce a handle, 
 This allows cache_inode and the client to instantiate an inode in the parent export that can serve as a mount point for the new export (with new FSAL).
 
 Fixed for FSAL_VFS, FSAL_XFS
-Still and issue for FSAL_GPFS, FSAL_LUSTRE
+Still an issue for FSAL_GPFS
 
 One issue that still arises is how mounted_on_fileid should be set. I'm unclear how AIX depends on mounted_on_fileid, and I don't know if any other client depends on it. Sadly, we can't get the mountpoint inode in /gpfs0 to get an inode number that is unique in /gpfs0 to use.
 
@@ -96,7 +96,7 @@ Similar to get dynamic fs info, get/set quota needs to deal with sub-mounted fil
 
 ## MAXREAD and MAXWRITE
 
-We should also examine how thigns like MaxRead/MaxWrite get reported, those maybe should actually be per-filesystem if there isn't an export override.
+We should also examine how things like MaxRead/MaxWrite get reported, those maybe should actually be per-filesystem if there isn't an export override.
 
 We should also convert the export config for these to use the new "option was set" notation.
 
