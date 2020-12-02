@@ -20,7 +20,6 @@
    * [Gluster](https://github.com/nfs-ganesha/nfs-ganesha/wiki/GLUSTER)  
    * [GPFS](https://github.com/nfs-ganesha/nfs-ganesha/wiki/GPFS)  
    * [VFS](https://github.com/nfs-ganesha/nfs-ganesha/wiki/VFS)  
-   * [ZFS](https://github.com/nfs-ganesha/nfs-ganesha/wiki/ZFS)
    * [XFS LUSTRE](https://github.com/nfs-ganesha/nfs-ganesha/wiki/XFSLUSTRE)
    * [RadosGW](https://github.com/ceph/ceph/blob/master/doc/radosgw/nfs.rst)
    * [Stacked FSAL](https://github.com/nfs-ganesha/nfs-ganesha/wiki/Stacked-FSAL)
