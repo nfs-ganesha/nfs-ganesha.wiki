@@ -1,3 +1,7 @@
+**The RDMA effort for Ganesha has been long abandoned, the current code may or may not compile but is most likely not functional and certainly is not supported by the active development team. If anyone develops an interest in actively developing and supporting RDMA, we would welcome you.**
+
+***
+
 At the moment we have an NFS-RDMA prototype developed by Dominique Martinet using SoftiWARP, Mooshika, Ganesha, and libntirpc.
 
 SoftiWARP is a software implementation of the iWARP protocol. This offers a common environment for developers. SoftiWARP main website: https://www.gitorious.org/softiwarp
