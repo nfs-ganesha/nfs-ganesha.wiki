@@ -1,9 +1,12 @@
 Welcome to NFS-Ganesha Wiki
 ----
-Nfs-ganesha is a user-mode file server for NFS v3, 4.0, 4.1, 4.1 pNFS, and 4.2; and for 9P from the Plan9 operating system. It can support all these protocols concurrently. 
+Nfs-ganesha is a user-mode file server for NFS v3, 4.0, 4.1, and 4.2; and for 9P from the Plan9 operating system. It can support all these protocols concurrently. 
 
 This is an Open Source project with an active community of both company sponsored and independent developers.
 This Wiki is the primary location for all current information about the project and its software releases.
+
+== pNFS ==
+NFS-Ganesha has support infrastructure for pNFS but efforts in this area have not been active for many years and pNFS is not currently supported by the active community.
 
 == Release Status ==
 Releases occur more often than updates to this section. To get the most up to date release information, browse the NFS-Ganesha GitHub [[Releases|https://github.com/nfs-ganesha/nfs-ganesha/releases]] history.
