@@ -8,12 +8,19 @@ https://github.com/nfs-ganesha/nfs-ganesha/blob/next/src/doc/man/ganesha-gpfs-co
 
 https://github.com/nfs-ganesha/nfs-ganesha/blob/next/src/doc/man/ganesha-gluster-config.rst 
 
-* https://github.com/nfs-ganesha/nfs-ganesha/blob/next/src/doc/man/ganesha-ceph-config.rst 
-* https://github.com/nfs-ganesha/nfs-ganesha/blob/next/src/doc/man/ganesha-kvsfs-config.rst 
-* https://github.com/nfs-ganesha/nfs-ganesha/blob/next/src/doc/man/ganesha-lustre-config.rst 
-* https://github.com/nfs-ganesha/nfs-ganesha/blob/next/src/doc/man/ganesha-proxy-v3-config.rst 
-* https://github.com/nfs-ganesha/nfs-ganesha/blob/next/src/doc/man/ganesha-proxy-v4-config.rst 
-* https://github.com/nfs-ganesha/nfs-ganesha/blob/next/src/doc/man/ganesha-rgw-config.rst 
-* https://github.com/nfs-ganesha/nfs-ganesha/blob/next/src/doc/man/ganesha-vfs-config.rst 
-* https://github.com/nfs-ganesha/nfs-ganesha/blob/next/src/doc/man/ganesha-xfs-config.rst 
+https://github.com/nfs-ganesha/nfs-ganesha/blob/next/src/doc/man/ganesha-ceph-config.rst 
+
+https://github.com/nfs-ganesha/nfs-ganesha/blob/next/src/doc/man/ganesha-kvsfs-config.rst 
+
+https://github.com/nfs-ganesha/nfs-ganesha/blob/next/src/doc/man/ganesha-lustre-config.rst 
+
+https://github.com/nfs-ganesha/nfs-ganesha/blob/next/src/doc/man/ganesha-proxy-v3-config.rst 
+
+https://github.com/nfs-ganesha/nfs-ganesha/blob/next/src/doc/man/ganesha-proxy-v4-config.rst 
+
+https://github.com/nfs-ganesha/nfs-ganesha/blob/next/src/doc/man/ganesha-rgw-config.rst 
+
+https://github.com/nfs-ganesha/nfs-ganesha/blob/next/src/doc/man/ganesha-vfs-config.rst 
+
+https://github.com/nfs-ganesha/nfs-ganesha/blob/next/src/doc/man/ganesha-xfs-config.rst 
 
