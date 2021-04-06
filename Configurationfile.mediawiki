@@ -42,22 +42,20 @@ If the parameter value is a string, it must be enclosed in double quotes (").
 == Configuration Parameters ==
 The following sections document all of the configuration parameters by block.  Each section identifies the block's name followed by a table of all its parameters. Please refer to https://github.com/nfs-ganesha/nfs-ganesha/blob/next/src/config_samples/config.txt for the latest valid blocks and their stanzas.
 
-* Server core parameters: control the central parts of the server. https://github.com/nfs-ganesha/nfs-ganesha/blob/next/src/doc/man/ganesha-core-config.rst
+Server core parameters: control the central parts of the server. https://github.com/nfs-ganesha/nfs-ganesha/blob/next/src/doc/man/ganesha-core-config.rst
 
-* Event and Error Logging parameters: set up the logging facility. https://github.com/nfs-ganesha/nfs-ganesha/blob/next/src/doc/man/ganesha-log-config.rst
+Event and Error Logging parameters: set up the logging facility. https://github.com/nfs-ganesha/nfs-ganesha/blob/next/src/doc/man/ganesha-log-config.rst
 
-* IP Name Parameters: configure the IP name cache. https://github.com/nfs-ganesha/nfs-ganesha/blob/next/src/doc/man/ganesha-core-config.rst
+IP Name Parameters: configure the IP name cache. https://github.com/nfs-ganesha/nfs-ganesha/blob/next/src/doc/man/ganesha-core-config.rst
 
-* FSAL Parameters: configure the FSAL loading and initialization.
+FSAL Parameters: configure the FSAL loading and initialization.
 
-* Kerberos Parameters: set up Kerberos authentication. https://github.com/nfs-ganesha/nfs-ganesha/blob/next/src/doc/man/ganesha-core-config.rst
+Kerberos Parameters: set up Kerberos authentication. https://github.com/nfs-ganesha/nfs-ganesha/blob/next/src/doc/man/ganesha-core-config.rst
 
-* NFSv4 Specific Parameters: https://github.com/nfs-ganesha/nfs-ganesha/blob/next/src/doc/man/ganesha-core-config.rst
+NFSv4 Specific Parameters: https://github.com/nfs-ganesha/nfs-ganesha/blob/next/src/doc/man/ganesha-core-config.rst
 
-* Plan 9 remote protocol Parameters: https://github.com/nfs-ganesha/nfs-ganesha/blob/next/src/doc/man/ganesha-9p-config.rst
+Plan 9 remote protocol Parameters: https://github.com/nfs-ganesha/nfs-ganesha/blob/next/src/doc/man/ganesha-9p-config.rst
 
-* Metadata Cache Parameters: https://github.com/nfs-ganesha/nfs-ganesha/blob/next/src/doc/man/ganesha-cache-config.rst
+Metadata Cache Parameters: https://github.com/nfs-ganesha/nfs-ganesha/blob/next/src/doc/man/ganesha-cache-config.rst
 
-* [[ExportParams | Export Definitions ]] defines the parameters for exporting a filesystem.  There can be multiple exports in a configuration.
-
-
+[[ExportParams | Export Definitions ]] defines the parameters for exporting a filesystem.  There can be multiple exports in a configuration.
