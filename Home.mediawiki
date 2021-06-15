@@ -54,7 +54,7 @@ Our [[DevPolicy|Development Policies]] page describes how we go about our busine
 
 
 == Contacting Us ==
-The community maintains an active, open IRC channel on [http://freenode.net Freenode #ganesha].  Most of
+The community maintains an active, open IRC channel on [https://libera.chat Libera #ganesha].  Most of
 our developers keep in touch on this channel.
 
 We also maintain an email list on [https://lists.nfs-ganesha.org/archives/list/devel@lists.nfs-ganesha.org/].  Release
