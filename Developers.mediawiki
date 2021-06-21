@@ -62,8 +62,8 @@ particular areas.  Their review and suggestions are important.
 | ffilz at redhat.com or jlayton at redhat.com
 |-
 | DRC/TIRPC
-| Matt Benjamin
-| mbenjamin at redhat.com
+| Daniel Gryniewicz or Matt Benjamin
+| dang at redhat.com or mbenjamin at redhat.com
 |-
 | RGW FSAL
 | Matt Benjamin
@@ -77,21 +77,19 @@ particular areas.  Their review and suggestions are important.
 | Frank Filz
 | ffilz at redhat.com
 |-
-| Version 2.3-stable
-| Malahal Naineni (2.3 release manager)
-| malahal at us.ibm.com
-|-
-| Version 2.2-stable
-| Malahal Naineni (2.2 release manager)
-| malahal at us.ibm.com
+| V2.8.x and V3.x Stable Versions
+| Daniel Gryniewicz
+| dang at redhat.com
 |-
 | 9P protocol, LUSTRE FSAL, ZFS FSAL
 | Philippe Deniel
 | philippe.deniel at cea.fr>
 |-
-| GPFS FSAL and pNFS
-| Marc Eshel or Malahal Naineni
-| eshel at us.ibm.com or mnaineni at in.ibm.com
+| pNFS
+| -
+| GPFS FSAL
+| Yogendra 
+| yogendra858 at yahoo.com
 |-
 | GLUSTER FSAL
 | Kaleb Keithley
