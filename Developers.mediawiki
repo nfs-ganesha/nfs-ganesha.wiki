@@ -86,7 +86,7 @@ particular areas.  Their review and suggestions are important.
 | philippe.deniel at cea.fr>
 |-
 | pNFS
-| -
+|-
 | GPFS FSAL
 | Yogendra 
 | yogendra858 at yahoo.com
