@@ -60,10 +60,10 @@ our developers keep in touch on this channel.
 We also maintain an email list on [https://lists.nfs-ganesha.org/archives/list/devel@lists.nfs-ganesha.org/].  Release
 announcements, technical discussions, and user questions are handled here.
 
-We have a weekly video conference call on Tuesdays at 7:00 AM PST/PDT.
-  https://bluejeans.com/373354489
-  +1 800 451 8679, meeting ID 373354489
-  other phone numbers at https://www.redhat.com/en/conference-numbers
+We have a weekly 30 minute video conference call on Tuesdays at 7:00 AM PST/PDT on Google Meet:
+  https://meet.google.com/mkh-ctnj-tqz
+  phone (US) +1 401-702-0462 (PIN: 495972631)
+  other phone numbers at https://meet.google.com/mkh-ctnj-tqz
 
 == Other Useful Links ==
 *[https://lists.nfs-ganesha.org/archives/list/devel@lists.nfs-ganesha.org/ NFS-Ganesha devel mailing list]
