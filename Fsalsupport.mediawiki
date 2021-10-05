@@ -57,8 +57,7 @@ Here are some recipes for building support for some FSALs:
 This FSAL requires kvsns:
 
 * git clone https://github.com/phdeniel/kvsns.git
-* dnf install -y libini_config-devel libini_config
-* dnf install -y hiredis-devel hiredis
+* dnf install -y libini_config-devel libini_config hiredis-devel hiredis
 * cd kvsns/
 * cmake ./
 * make install
@@ -76,7 +75,6 @@ This FSAL requires kvsns:
 === FSAL_GLUSTER ===
 
 * dnf install -y libgfapi-devel
-* dnf install -y libglusterfs-devel
 
 == FSAL API ==
 The FSAL API is the interface between the core server and the shared object library that implements the backend filesystem support of the FSAL.  This interface is a set of defined data structures and function calls along the model of the VFS layer of the Linux kernel.  The API is versioned and the server will detect a version missmatch at initialization time but there is no defined, unchangeable ABI for this interface.  A newer version server can load and use an older FSAL under certain circumstances but this version linkage is not guaranteed in the way that enterprise Linux kernels guarantee a driver ABI.
