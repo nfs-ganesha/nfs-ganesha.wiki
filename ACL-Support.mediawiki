@@ -1,0 +1,45 @@
+= ACL SUPPORT =
+NFS Ganesha supports ACLs with specific FSALs. From the client side, NFS Ganesha ONLY supports ACLs via the NFSv4 ACL attribute, it DOES NOT support the POSIX ACL side band protocol the kernel supports. On the back end (FSAL), NFS Ganesha supports NFSv4 or POSIX ACLs depending on the FSAL. The support matrix is:
+
+{|
+!FSAL
+!Type of ACL
+!Ganesha Verson
+|-
+|FSAL_CEPH
+|POSIX
+|V4.0+
+|-
+|FSAL_GLUSTER
+|POSIX
+|
+|-
+|FSAL_GPFS
+|NFSv4
+|V1.5?+
+|-
+|FSAL_KVSFS
+|????
+|????
+|-
+|FSAL_LIZARDFS
+|????
+|????
+|-
+|FSAL_MEM
+|none
+|none
+|-
+|FSAL_PSEUDO
+|none
+|none
+|-
+|FSAL_RGW
+|none
+|none
+|-
+|FSAL_VFS
+|none (1)
+|none (1)
+|}
+(1) FSAL_VFS can be compiled for in memory only NFSv4 ACLs for testing purposes.
