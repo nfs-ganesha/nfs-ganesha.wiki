@@ -49,6 +49,9 @@ Our [[DevPolicy|Development Policies]] page describes how we go about our busine
 
 == Documentation ==
 
+Documentation from the "next" branch: https://github.com/nfs-ganesha/nfs-ganesha/tree/next/src/doc/man
+
+From V3-stable: https://github.com/nfs-ganesha/nfs-ganesha/tree/V3-stable/src/doc/man
 
 == Developer Documentation ==
 
