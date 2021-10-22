@@ -26,6 +26,10 @@ NFS Ganesha supports ACLs with specific FSALs. From the client side, NFS Ganesha
 |????
 |????
 |-
+|FSAL_LUSTRE
+|none
+|none
+|-
 |FSAL_MEM
 |none
 |none
@@ -49,5 +53,9 @@ NFS Ganesha supports ACLs with specific FSALs. From the client side, NFS Ganesha
 |FSAL_VFS
 |none (1)
 |none (1)
+|-
+|FSAL_XFS
+|none (1)
+|none (1)
 |}
-(1) FSAL_VFS can be compiled for in memory only NFSv4 ACLs for testing purposes.
+(1) FSAL_VFS/XFS can be compiled for in memory only NFSv4 ACLs for testing purposes.
