@@ -26,27 +26,36 @@ GlusterFS is a filesystem distributed by Red Hat in both the Fedora distribution
 === GPFS ===
 GPFS is a clustered filesystem developed and supported by IBM.  They are currently shipping products based on GPFS and an pre-2.0 version of the server.  The version 2.0 FSAL supports files layout pNFS.  As with CEPH, NFS Ganesha serves as both the metadata and data server.
 
-=== HPSS ===
-The HPSS uses a proprietary IBM tape library product, also called HPSS, as it's backend.  It is in use at CEA, Paris but it is not supported beyond CEA.
+=== PROXY_V3 ===
+The PROXY FSAL operates as an NFSv3 client of other NFS servers.  One of its uses is to act as a gateway (proxy) for NFSv4.x and 9P (Plan 9 remote filesystem) clients to NFSv3 servers.  It can not support pNFS.
 
-=== LUSTRE ===
-This FSAL uses the LUSTRE distributed filesystem as its backend. It does not currently support pNFS but file layout support is planned for a future version.
-
-=== PROXY ===
-The PROXY FSAL operates as an NFSv4.0 client of other NFS servers.  One of its uses is to act as a gateway (proxy) for NFSv3 and 9P (Plan 9 remote filesystem) clients to NFSv4.0 servers.  It does not support pNFS.
-
-=== PT ===
-This FSAL for use with IBM's Protectier appliance.  It requires the PT server to complete its fsal operations and is not intended for use outside a Protectier environment.
+=== PROXY_V4 ===
+The PROXY FSAL operates as an NFSv4.1 client of other NFS servers.  One of its uses is to act as a gateway (proxy) for NFSv3 and 9P (Plan 9 remote filesystem) clients to NFSv4.1 servers.  It does not support pNFS.
 
 === VFS ===
 This is the workhorse FSAL for Ganesha.  It supports any POSIX compliant operating system that has support for ''file handles''.  For Linux it supports any local filesystem running on kernels later than 2.6.39.  For earlier kernels it can only support XFS natively.  It also supports FreeBSD 8.1 and above if the kernel has been patched with the necessary system calls for supporting ''file handles''.
 
-This FSAL also supports pNFS. It is enabled by a file system specific parameter in the configuration file. Its system call API for managing filesystem layouts will be submitted to the Linux mainline at some point.
+This FSAL does not support pNFS.
 
-XFS support for an export from this FSAL is set by a filesystem specific parameter.
+=== XFS ===
+This is a variant of FSAL_VFS that works only with xfs filesystems. It is NOT dependent on the open_by_handle_at/name_to_handle_at interfaces of the kernel since xfs provides it's own interface for working with NFS handles.
 
-=== ZFS ===
-The ZFS filesystem is available on Linux via a user-mode library.  This FSAL uses that library as its backend.  The storage ''pools'' are regular files in the native Linux filesystem.
+=== LUSTRE ===
+This FSAL which is also a variant of FSAL_VFS uses the LUSTRE distributed filesystem as its backend. It does not currently support pNFS but file layout support is planned for a future version. This is a specific implementation of FSAL_VFS and current support is limited.
+
+=== RGW ===
+This FSAL uses the Ceph RGW store as a backend.
+
+More text needed...
+
+=== KVSFS ===
+Description needed
+
+=== LIZARDFS ===
+Description needed
+
+== ACL Support ==
+See https://github.com/nfs-ganesha/nfs-ganesha/wiki/ACL-Support
 
 == Building support files for FSALS ==
 
