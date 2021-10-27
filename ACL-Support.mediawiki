@@ -22,8 +22,8 @@ NFS Ganesha supports ACLs with specific FSALs. From the client side, NFS Ganesha
 |none
 |-
 |FSAL_LIZARDFS
-|????
-|????
+|NFSv4
+|V3.0+
 |-
 |FSAL_LUSTRE
 |none
