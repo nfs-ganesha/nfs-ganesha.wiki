@@ -72,7 +72,7 @@ Description needed
 
 NFS-Ganesha supports a stacked FSAL architechture with additional documentation here: [[Stacked-FSAL]]
 
-=== FSAL_MDCACHE ==
+=== FSAL_MDCACHE ===
 
 MDCACHE is a built in stacked FSAL used on top of every FSAL. It provides the basic handle cache as well as attribute and directory entry caching. The attribute and directory caching can be configured to have minimal or no impact however, NFS Ganesha MUST always have a handle cache in order to map NFS wire handles into FSAL objects such as files and directories.
 
