@@ -53,6 +53,8 @@ Documentation from the "next" branch: https://github.com/nfs-ganesha/nfs-ganesha
 
 From V3-stable: https://github.com/nfs-ganesha/nfs-ganesha/tree/V3-stable/src/doc/man
 
+Some documentation on setting up NFS-Ganesha: [[Setup]]
+
 == Developer Documentation ==
 
 Compiling: https://github.com/nfs-ganesha/nfs-ganesha/blob/next/src/COMPILING_HOWTO.txt
