@@ -55,6 +55,17 @@ From V3-stable: https://github.com/nfs-ganesha/nfs-ganesha/tree/V3-stable/src/do
 
 == Developer Documentation ==
 
+Compiling: https://github.com/nfs-ganesha/nfs-ganesha/blob/next/src/COMPILING_HOWTO.txt
+
+Contributing: https://github.com/nfs-ganesha/nfs-ganesha/blob/next/src/CONTRIBUTING_HOWTO.txt
+
+Some notes on coding style: https://github.com/nfs-ganesha/nfs-ganesha/blob/next/src/doc/coding_style/doxygen.txt
+
+Note that we follow many of the Linux Kernel style requirements, using checkpatch.pl to verify style. Patch submissions are generally expected to conform to the style. There are a few places we make exceptions. Continuous Integration will run checkpatch.pl on your submissions and they will be reported. Any exceptions will be noted during code review, otherwise we expect these errors and warnings to be cleaned up.
+
+Install git hook to run checkpatch.pl: https://github.com/nfs-ganesha/nfs-ganesha/blob/next/src/scripts/git_hooks/install_git_hooks.sh 
+
+The checkpatch.pl script: https://github.com/nfs-ganesha/nfs-ganesha/blob/next/src/scripts/checkpatch.pl
 
 == Contacting Us ==
 The community maintains an active, open IRC channel on [https://libera.chat Libera #ganesha].  Most of
