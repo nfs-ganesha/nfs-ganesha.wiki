@@ -48,6 +48,8 @@ This FSAL uses the Ceph RGW store as a backend.
 
 More text needed...
 
+Additional documentation here: https://github.com/ceph/ceph/blob/master/doc/radosgw/nfs.rst
+
 === KVSFS ===
 Description needed
 
