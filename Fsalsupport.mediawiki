@@ -27,10 +27,10 @@ GlusterFS is a filesystem distributed by Red Hat in both the Fedora distribution
 GPFS is a clustered filesystem developed and supported by IBM.  They are currently shipping products based on GPFS and an pre-2.0 version of the server.  The version 2.0 FSAL supports files layout pNFS.  As with CEPH, NFS Ganesha serves as both the metadata and data server.
 
 === PROXY_V3 ===
-The PROXY FSAL operates as an NFSv3 client of other NFS servers.  One of its uses is to act as a gateway (proxy) for NFSv4.x and 9P (Plan 9 remote filesystem) clients to NFSv3 servers.  It can not support pNFS.
+The PROXY FSAL operates as an NFSv3 client of other NFS servers.  One of its uses is to act as a gateway (proxy) for NFSv4.x and 9P (Plan 9 remote filesystem) clients to NFSv3 servers.  It can not support pNFS. Additional documentation here: [[PROXY_V3-and-PROXY_V4]]
 
 === PROXY_V4 ===
-The PROXY FSAL operates as an NFSv4.1 client of other NFS servers.  One of its uses is to act as a gateway (proxy) for NFSv3 and 9P (Plan 9 remote filesystem) clients to NFSv4.1 servers.  It does not support pNFS.
+The PROXY FSAL operates as an NFSv4.1 client of other NFS servers.  One of its uses is to act as a gateway (proxy) for NFSv3 and 9P (Plan 9 remote filesystem) clients to NFSv4.1 servers.  It does not support pNFS. Additional documentation here: [[PROXY_V3-and-PROXY_V4]]
 
 === VFS ===
 This is the workhorse FSAL for Ganesha.  It supports any POSIX compliant operating system that has support for ''file handles''.  For Linux it supports any local filesystem running on kernels later than 2.6.39.  For earlier kernels it can only support XFS natively.  It also supports FreeBSD 8.1 and above if the kernel has been patched with the necessary system calls for supporting ''file handles''.
