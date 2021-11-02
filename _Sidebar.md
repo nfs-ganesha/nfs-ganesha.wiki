@@ -22,6 +22,7 @@
    * [GPFS](https://github.com/nfs-ganesha/nfs-ganesha/wiki/GPFS)  
    * [VFS](https://github.com/nfs-ganesha/nfs-ganesha/wiki/VFS)  
    * [XFS LUSTRE](https://github.com/nfs-ganesha/nfs-ganesha/wiki/XFSLUSTRE)
+   * [File Systems for VFS, XFS, LUSTRE, and GPFS](https://github.com/nfs-ganesha/nfs-ganesha/wiki/FileSystems)
    * [RadosGW](https://github.com/ceph/ceph/blob/master/doc/radosgw/nfs.rst)
    * [Stacked FSAL](https://github.com/nfs-ganesha/nfs-ganesha/wiki/Stacked-FSAL)
    * [v3 and v4 PROXY](https://github.com/nfs-ganesha/nfs-ganesha/wiki/PROXY_V3-and-PROXY_V4)
