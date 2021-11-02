@@ -83,6 +83,12 @@ This is a do nothing stackable FSAL to illustrate the concept.
 == ACL Support ==
 See https://github.com/nfs-ganesha/nfs-ganesha/wiki/ACL-Support
 
+== POSIX File Systems ==
+
+FSAL_GPFS, FSAL_VFS, FSAL_XFS, and FSAL_LUSTRE all utilize POSIX file systems mounted on the Ganesha host. Please see this page for additional details regarding POSIX file systems and how they are used by those FSALs.
+
+https://github.com/nfs-ganesha/nfs-ganesha/wiki/File-Systems
+
 == Building support files for FSALS ==
 
 Here are some recipes for building support for some FSALs:
