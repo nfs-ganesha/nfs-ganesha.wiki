@@ -8,7 +8,7 @@ This documentation applies to NFS Ganesha for Version 2.0 and later.  Prior vers
 
 A FSAL is a dynamically loaded shared object library.  The server will load and initialize  all of the FSALs defined in its configuration file.  There must be at least one FSAL loaded and initialized for the server to start.
 
-Most of the FSALs take or require configuration parameters for their proper initialization.  See the [[FsalParams | Configuration File]] page for details.
+Most of the FSALs take or require configuration parameters for their proper initialization.  See the [[Configurationfile | Configuration File]] page for details.
 
 == Supported FSAL Backends ==
 As of the release of Version 2.0, there are nine supported FSALs.  Any and all of them can be loaded and used in the running server.  The functions and capabilities of each is documented below.
