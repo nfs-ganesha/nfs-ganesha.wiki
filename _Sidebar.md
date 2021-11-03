@@ -20,7 +20,7 @@
    * [cephfs](https://github.com/ceph/ceph/blob/master/doc/cephfs/nfs.rst)
    * [Gluster](https://github.com/nfs-ganesha/nfs-ganesha/wiki/GLUSTER)  
    * [GPFS](https://github.com/nfs-ganesha/nfs-ganesha/wiki/GPFS)  
-   * [VFS](https://github.com/nfs-ganesha/nfs-ganesha/wiki/VFS)  
+   * [VFS - host local file system export](https://github.com/nfs-ganesha/nfs-ganesha/wiki/VFS)  
    * [XFS LUSTRE](https://github.com/nfs-ganesha/nfs-ganesha/wiki/XFSLUSTRE)
    * [File Systems for VFS, XFS, LUSTRE, and GPFS](https://github.com/nfs-ganesha/nfs-ganesha/wiki/File-Systems)
    * [RadosGW](https://github.com/ceph/ceph/blob/master/doc/radosgw/nfs.rst)
