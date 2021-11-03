@@ -1,1 +1,39 @@
-bblghdhgdh
+The GPFS, VFS, XFS, and LUSTRE FSALs all use POSIX file systems that are mounted on the NFS Ganesha host. When processing exports for these FSALs, NFS Ganesha will read the mount table using the getmntent system call to discover file systems and then prepare them for NFS export.
+
+== FSID ==
+NFS file systems all must be identified over the protocol by an fsid attribute for each object. For NFSv3 this is a single 64 bit number, for NFSv4 this is two 64 bit numbers. NFS Ganesha also inserts an fsid into the file handles so it can distinguish multiple file systems within a single export. NFS Ganesha has several ways to derive an fsid, and these ways may not work in all environments. Ultimately, the fsid for each file system that is to be exported must be unique. Also, NFS Ganesha must be able to discover all the file systems of interest.
+
+=== Folding fsid for NFSv3 ===
+
+The first hurdle is fitting what might be a 128 bit value (or 2 64 bit values) into the 64 bit NFSv3 fsid. The NFSv4 fsid is split into a major and minor part. NFS Ganesha provides various ways to indicate how an fsid is fit into major and minor. To fit into the single 64 bit NFSv3 fsid, these major and minor values are folded by taking major and xoring it with minor rotated by 32 bits. This has the effect that if major and minor are actually only 32 bits each of not losing anything (since the 32 bit minor will be rotated into the high 32 bits).
+
+=== fsid derived from blkid ===
+
+If the NFS Ganesha host has blkid available, NFS Ganesha will prefer to use that to get the 128 bit UUID for a file system. By default this can then be split into two 64 bit values (major and minor) for NFSv4 (and then folded as above for NFSv3).
+
+=== fsid derived from statfs f_fsid ===
+
+By default, if blkid is not available or fails, NFS Ganesha derives fsid from the f_fsid field returned by the statfs system call. By convention, f_fsid is an array of 2 integers and is divided by NFS Ganesha into major and minor.
+
+=== fsid derived from device id ===
+
+The final method is only available by configuration. If the NFS_CORE_PARAM fsid_device is set to true (it defaults to false), blkid and statfs are not used, instead, NFS Ganesha will use st_dev from a stat system call and divide it into major and minor. This option may be required in some circumstances in order to get all the file systems to register properly.
+
+=== Fitting fsid into handles ===
+
+NFSv3 has a 64 byte handle limit, and the 16 bytes of a 128 bit fsid can strain that for some local filesystems. Because of this, FSAL_VFS has an export option to change the format of the fsid. These options are set in the EXPORT { FSAL { fsid_type } } config option within a VFS export. They can be used for XFS and LUSTRE exports also. In most cases, changing the fsid type also changes the fsid attribute.
+
+* None - no fsid is encoded in the handle, the export will only be capable of exporting a single file system, the fsid reported as an attribute is unchanged.
+* One64 - the fsid is reduced to a single 64 bit number using the folding process described above as major with minor being 0 (thus further folding will have no effect).
+* Major64 - the fsid attribute is maintained as 64 bit major and minor, however, only major is included in the handle and also the internal indexing of the filesystem. If multiple file systems have the same major, there will be problems.
+* Two64 - the default 64 bit major and minor.
+* Device - Use st_dev instead of the derived fsid. This allows use of st_dev on an export by export basis, however, it does not overcome the issue where file systems are ignored because f_fsid is identical.
+* Two32 - reduce the fsid to 32 bit major and minor. Each half of the 64 bit major is xored to make a 32 bit major, and the same for minor. This basically offers a different folding algorithm which conceivable would work better with some forms of 128 bit fsids.
+
+If you are exporting a file system with very large handles, you may need to explore one of these options to allow the handle to fit.
+
+== File System Discovery ==
+
+NFS Ganesha as mentioned uses getmntent system calls to discover file systems. It will skip over a variety of file systems not expected to be exported (nfs, autofs, sysfs, proc, devtmpfs, securityfs, cgroup, selinuxfs, debugfs, hugetlbfs, mqueue, pstore, devpts, configfs, binfmt_misc, rpc_pipefs, vboxsf). It will also skip file systems that seem to be the same (sharing the same st_dev, sharing the same f_fsid, or sharing the same uuid).
+
+
