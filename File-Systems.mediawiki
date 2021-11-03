@@ -32,6 +32,10 @@ NFSv3 has a 64 byte handle limit, and the 16 bytes of a 128 bit fsid can strain 
 
 If you are exporting a file system with very large handles, you may need to explore one of these options to allow the handle to fit.
 
+=== FileSystem_ID EXPORT Option ===
+
+There is an EXPORT config option, FileSystem_ID. This really should not be used, all it does it designate an fsid to be used with the attributes of all objects in the export. It will be folded to fit into NFSv3. Because it applies to the entire export, it prevents exporting multiple file systems since there will likely be issues with collision of inode numbers on the client.
+
 == File System Discovery ==
 
 NFS Ganesha as mentioned uses getmntent system calls to discover file systems. It will skip over a variety of file systems not expected to be exported (nfs, autofs, sysfs, proc, devtmpfs, securityfs, cgroup, selinuxfs, debugfs, hugetlbfs, mqueue, pstore, devpts, configfs, binfmt_misc, rpc_pipefs, vboxsf). It will also skip file systems that seem to be the same (sharing the same st_dev, sharing the same f_fsid, or sharing the same uuid).
@@ -49,5 +53,9 @@ Within those constraints, what is allowed can result in some pretty complex situ
 With NFS Ganesha V4.0+ changing the exports such that a file system or portion of a file system is now exported by a different export is supported. Clients that have handles to files with the old export will see stale file handle errors, however, a new directory traversal with the new structure will observe the newly visible files.
 
 NFS Ganesha detects file system boundaries during NFS operations when st_dev changes on a lookup from parent to child.
+
+=== BTRFS Subvolumes ===
+
+NFS Ganesha V4.0+ has support for BTRFS Subvolumes. On discovering a BTRFS file system, NFS Ganesha will enumerate the subvolumes and treat each subvolume as a separate filesystem. This may not be ideal for setups with a large number of subvolumes since the client will create a mount for each subvolume however it does prevent the client from tripping over duplicate inode numbers and allows FSAL_VFS to cross into the subvolume since each subvolume has a unique device ID (which FSAL_VFS uses to detect file system boundaries).
 
 
