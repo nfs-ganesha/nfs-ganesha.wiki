@@ -36,4 +36,18 @@ If you are exporting a file system with very large handles, you may need to expl
 
 NFS Ganesha as mentioned uses getmntent system calls to discover file systems. It will skip over a variety of file systems not expected to be exported (nfs, autofs, sysfs, proc, devtmpfs, securityfs, cgroup, selinuxfs, debugfs, hugetlbfs, mqueue, pstore, devpts, configfs, binfmt_misc, rpc_pipefs, vboxsf). It will also skip file systems that seem to be the same (sharing the same st_dev, sharing the same f_fsid, or sharing the same uuid).
 
+== Multiple File Systems, Multiple Exports ==
+
+NFS Ganesha supports many to many relationships between exports and file systems. It also supports situations where an export exports one file system that has another file system mounted below. It supports situations where an export contains another export within it's tree. There are some limits on all of this.
+
+* A file system may only be exported by one FSAL, though there may be many exports by that FSAL of a single file system
+* GPFS exports do not currently support crossing over into an export from a different FSAL (this is unlikely to be an issue in any real setup)
+* A single client is not allowed to acquire byte range locks on a single file via more than one export (this can occur if two separate directories are exported separately, and a file has hard links in both directory trees).
+
+Within those constraints, what is allowed can result in some pretty complex situations.
+
+With NFS Ganesha V4.0+ changing the exports such that a file system or portion of a file system is now exported by a different export is supported. Clients that have handles to files with the old export will see stale file handle errors, however, a new directory traversal with the new structure will observe the newly visible files.
+
+NFS Ganesha detects file system boundaries during NFS operations when st_dev changes on a lookup from parent to child.
+
 
