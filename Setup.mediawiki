@@ -16,6 +16,8 @@ To use numeric IDs on the Linux client:
 
 Echo Y > /sys/module/nfs/parameters/nfs4_disable_idmapping
 
+It also looks like the Linux client may use numeric IDs if the mount is -osec=sys.
+
 == ClientID Issues ==
 
 Normally the Linux client uses hostname as the clientid long form. If this is not unique among clients, this will cause problems. There is a Linux client parameter that can be used to change this:
