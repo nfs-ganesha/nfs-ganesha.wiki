@@ -1,9 +1,9 @@
 == Features ==
 * POSIX ACL support for FSAL_CEPH
 * Enhancements to Export Update (DBUS) and Reload (SIGHUP)
-  * protocol update (add/remove v3/v4 to export)
-  * Pseudo Path can be changed when reloading exports
-  * Refresh file system table (allows adding exports for new file systems)
+** protocol update (add/remove v3/v4 to export)
+** Pseudo Path can be changed when reloading exports
+** Refresh file system table (allows adding exports for new file systems)
 * FSAL_PROXY_V3
 * FSAL_CEPH enhancement to release inodes quicker
 * NFSACL POSIX ACL side-band protocol for NFSv3
