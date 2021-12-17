@@ -5,14 +5,15 @@
 ** Pseudo Path can be changed when reloading exports
 ** Refresh file system table (allows adding exports for new file systems)
 * FSAL_PROXY_V3
-* FSAL_CEPH enhancement to release inodes quicker
 * NFSACL POSIX ACL side-band protocol for NFSv3
+* Add xattr to FSAL_CEPH
+* Add xattr to FSAL_RGW
+* Match xattr support up with RFC 8276
+* FSAL_CEPH enhancement to release inodes quicker
 * Option to increase aggressiveness of MDCACHE releasing entries
 * Can actually disable RQUOTA and NFSv3 when building
 * Improvements to building on MacOS and other compilers
 * FSAL_KVSFS
-* Match xattr support up with RFC 8276
-* Add xattr to FSAL_CEPH
 * Support BTRFS subvolumes as if they are separate file systems
 
 == Configuration ==
@@ -25,6 +26,7 @@
 == Logging and Information ==
 * Log POSIX file system type
 * dbus query of mdcache utilization
+* dbus stats formatting changes to improve clarity
 * reduction log level for some noisy log messages
 * 4.1 and 4.2 operation stats
 * Additional debug and info logging for exports
@@ -36,6 +38,7 @@
 * Export config documentation improved
 * Option to display log timestamps in UTC
 * Info logging of socket binding
+
 
 == Areas of Fixes ==
 * Stats
@@ -50,7 +53,7 @@
 * total audit of export and other resource usage in op context and assure that op_ctx is set everywhere
 * state_lock usage fixups
 * Always provide wcc attributes for NFSv3
-* NFSv4.1 close/lock race fix
+* NFSv4.1 close/lock race fix and other lock fixes
 * Correct handling of errors during export config processing
 * Fix up EPERM vs EACCESS confusion
 * Block MOUNT if client won't have access to export
@@ -60,3 +63,4 @@
 * Various creds fixes in FSAL_CEPH
 * Fix EXCLUSIVE create
 * Fix issues of caller_name in NLM, proper handling of IPv4/IPv6 and when to use caller name vs. IP address
+* improved handling of duplicates of in progress requests
