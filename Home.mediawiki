@@ -11,7 +11,7 @@ NFS-Ganesha has support infrastructure for pNFS but efforts in this area have no
 == Release Status ==
 Releases occur more often than updates to this section. To get the most up to date release information, browse the NFS-Ganesha GitHub [[Releases|https://github.com/nfs-ganesha/nfs-ganesha/releases]] history.
 
-The version 4 release is coming real soon. [[ReleaseNotes_4|Release Notes]] 
+Version 4 is the latest release. [[ReleaseNotes_4|Release Notes]] 
 
 The current 3 release is [[3.5|https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V3.5]]. Read [[3.5|https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V3.5]] for additional 3 details.  
 
