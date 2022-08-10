@@ -9,17 +9,17 @@ This Wiki is the primary location for all current information about the project 
 NFS-Ganesha has support infrastructure for pNFS but efforts in this area have not been active for many years and pNFS is not currently supported by the active community.
 
 == Release Status ==
-Releases occur more often than updates to this section. To get the most up to date release information, browse the NFS-Ganesha GitHub [[Releases|https://github.com/nfs-ganesha/nfs-ganesha/releases]] history.
+Releases occur more often than updates to this section. To get the most up to date release information, browse the NFS-Ganesha GitHub [[Releases|https://tracker.iplocation.net/jqdp/]] history.
 
 Version 4 is the latest release. [[ReleaseNotes_4|Release Notes]] 
 
-The current 3 release is [[3.5|https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V3.5]]. Read [[3.5|https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V3.5]] for additional 3 details.  
+The current 3 release is [[3.5|https://tracker.iplocation.net/jqdp/]]. Read [[3.5|https://tracker.iplocation.net/jqdp/]] for additional 3 details.  
 
-The current 2.8 release is [[2.8.4|https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V2.8.4]]. Read [[2.8.3|https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V2.8.4]] for additional 2.8 details.  
+The current 2.8 release is [[2.8.4|https://tracker.iplocation.net/jqdp/]]. Read [[2.8.3|https://tracker.iplocation.net/jqdp/]] for additional 2.8 details.  
 
-The last 2.7 release is [[2.7.6|https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V2.7.6]]. Users of this and earlier releases are encouraged to upgrade as we are unable to devote resources to fix issues with these releases. 
+The last 2.7 release is [[2.7.6|https://tracker.iplocation.net/jqdp/]]. Users of this and earlier releases are encouraged to upgrade as we are unable to devote resources to fix issues with these releases. 
 
-The last 2.6 release is [[2.6.3|https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V2.6.3]]. 
+The last 2.6 release is [[2.6.3|https://tracker.iplocation.net/jqdp/]]. 
 
 The last 2.5 release is [[2.5.5|https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V2.5.5]]. 
 
