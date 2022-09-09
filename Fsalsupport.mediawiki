@@ -117,6 +117,32 @@ This FSAL requires kvsns:
 
 * dnf install -y libgfapi-devel
 
+=== FSAL_CEPH ===
+Some instructions for building Ganesha using a development build of ceph.
+
+When doing development with FSAL_CEPH and CephFS, it may be desirable to build nfs-ganesha against a developer build of ceph. Here are some suggestions on how to accomplish that.
+
+It's a bit hacky as the include dirs in the build tree are not quite what's needed.
+
+First, build ceph (at least the libraries), but don't do a make install. Then in your ceph directory:
+
+  cd $CEPHDDIR/build/include
+  ln -s ../../src/include/rados .
+  ln -s ../../src/include/cephfs .
+
+Then in the nfs-ganesha directory:
+
+  mkdir build
+  cd build
+  cmake -DRADOS_INCLUDE_DIR=$CEPHDDIR/build/include \
+        -DRADOS_LIBRARY_DIR=$CEPHDDIR/build/lib \
+        -DCEPHFS_INCLUDE_DIR=$CEPHDDIR/build/include \
+        -DCEPHFS_LIBRARY_DIR=$CEPHDDIR/build/lib ../src make
+
+When running Ganesha, you will also need to include $CEPHDDIR/build/lib in LD_LIBRARY_PATH:
+
+  export LD_LIBRARY_PATH=$CEPHDDIR/build/lib:$LD_LIBRARY_PATH
+
 == FSAL API ==
 The FSAL API is the interface between the core server and the shared object library that implements the backend filesystem support of the FSAL.  This interface is a set of defined data structures and function calls along the model of the VFS layer of the Linux kernel.  The API is versioned and the server will detect a version missmatch at initialization time but there is no defined, unchangeable ABI for this interface.  A newer version server can load and use an older FSAL under certain circumstances but this version linkage is not guaranteed in the way that enterprise Linux kernels guarantee a driver ABI.
 
