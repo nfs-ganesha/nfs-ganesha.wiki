@@ -64,3 +64,30 @@
 * Fix EXCLUSIVE create
 * Fix issues of caller_name in NLM, proper handling of IPv4/IPv6 and when to use caller name vs. IP address
 * improved handling of duplicates of in progress requests
+
+== New Features in V4.1 ==
+
+Normally we do not include new features in stable update releases, however, one feature has been included that is low risk and disabled by default.
+
+* POSIX ACL support for FSAL_VFS (conversion to NFSv4 ACL as necessary and exposure via NFSv3 POSIX ACL side band protocol).
+
+== Additional Areas of Fixes in V4.1 ==
+
+* Pick up ntirpc 4.1 with some minor fixes and a Coverity fix
+* Address almost all the issues raised by Coverity, some significant
+* Add SPDX License tags for all (well most) files and clear up some licenses for individual files
+* Update to latest Checkpatch and fixup new (and old) warnings and errors
+* Fixup reference counting of lock/open state
+* Clean up some typos and function documentation in comments
+* Avoid opening global FD for write when setting attributes, this helps with the ability to write an executable file via NFSv4 and then be able to execute the file locally.
+* Add a config to limit the number of entries returned in readdir
+* A number of build fixups
+* Various scripting fixes, ganesha_ctx, startup script, etc.
+* Allow listening on TCP only without IPv6 configured
+* Fix regression in POSIX ACL mapping code
+* Numerous fixes for attribute handling including avoiding unnecessary refresh
+* Fix a race in MDCACHE LRU
+* FSAL_GPFS updates
+* Configuration tweaks and fixes including properly handling use of legacy CACHE_INODE block or new MDCACHE block.
+* Some FSAL_PROXY_V3 fixes
+* Retry connection to rpc.statd
