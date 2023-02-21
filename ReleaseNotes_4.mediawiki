@@ -1,3 +1,7 @@
+== Latest Head ==
+
+Currently the head for Ganesha V4 is V4.3 in the V4_stable branch.
+
 == Features ==
 * POSIX ACL support for FSAL_CEPH
 * Enhancements to Export Update (DBUS) and Reload (SIGHUP)
@@ -91,3 +95,12 @@ Normally we do not include new features in stable update releases, however, one 
 * Configuration tweaks and fixes including properly handling use of legacy CACHE_INODE block or new MDCACHE block.
 * Some FSAL_PROXY_V3 fixes
 * Retry connection to rpc.statd
+
+== Additional Areas of Fixes in V4.2 ==
+
+''To be filled in...''
+
+== Additional Areas of Fixes in V4.3 ==
+
+''To be filled in...''
+
