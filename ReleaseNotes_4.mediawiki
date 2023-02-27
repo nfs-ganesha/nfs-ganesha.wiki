@@ -1,6 +1,6 @@
 == Latest Head ==
 
-Currently the head for Ganesha V4 is V4.3 in the V4_stable branch.
+Currently the head for Ganesha V4 is V4.4 in the V4_stable branch.
 
 == Features ==
 * POSIX ACL support for FSAL_CEPH
@@ -98,9 +98,37 @@ Normally we do not include new features in stable update releases, however, one 
 
 == Additional Areas of Fixes in V4.2 ==
 
-''To be filled in...''
+* pull up libntirpc v4.2
+** revert sx_fbtbc fix
+** use __THROW
+* remove recursion from some XDR code
+* check FSAL path to avoid termination because of error in EXPORT config
+* fix refcount of cid_client_record
+* ganesha_mgr fix
+
+== New Features in V4.3 ==
+
+* add include directory option in config, the config can now specify directory and wildcards to simplify inclusion - useful for including all exports that are in individual config files
+* add -I command line option to provide g_nodeid on the command line
+* add ServerOwner to configuration
 
 == Additional Areas of Fixes in V4.3 ==
 
-''To be filled in...''
+* pull up libntirpc v4.3
+** destroy XPRT when fd already exists
+* fix EXPORT_DEFAULTS to work as expected
+* make sure all EXPORTS are mounted in pseudo fs if they are NFSv4 exports no matter the order the exports are listed in the configuration
+* fix issue with fsal_filesystem multiple claims that was breaking nested exports and nested filesystems
+* fix crash with replayed requests
+* fix race with rpc callback
+* replace dec_nlm_state_ref with dec_state_t_ref to allow compilation without NLM
+* fix readdir memory leak
+* fix ganesha_mgr show clients
+* define __NR_name_to_handle_at and __NR_open_by_handle_at for Linux aarch64
+
+== Additional Features in V4.4 ==
+
+V4.4 consists solely of the following feature:
+
+* add Prometheus and Grafana monitoring stack
 
