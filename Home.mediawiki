@@ -13,6 +13,8 @@ Releases occur more often than updates to this section. To get the most up to da
 
 Version 4.4 is the current supported release. [[ReleaseNotes_4|Release Notes]] 
 
+Users of the following older releases are urged to upgrade as we are unable to devote resources to fix issues with these releases. There are no collated release notes for most of these older releases, the tag information for the latest update for each is listed, if you really need the full release history, also explore the tags from V3.0 to V3.4 or V2.x.0 to V2.x.y).
+
 The last Version 3 release is [[3.5|https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V3.5]].
 
 The last Version 2.8 release is [[2.8.4|https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V2.8.4]].
