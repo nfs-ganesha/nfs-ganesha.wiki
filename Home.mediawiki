@@ -13,15 +13,15 @@ Releases occur more often than updates to this section. To get the most up to da
 
 Version 4.4 is the current supported release. [[ReleaseNotes_4|Release Notes]] 
 
-The last Version 3 release is [[3.5|https://tracker.iplocation.net/jqdp/]]. Read [[3.5|https://tracker.iplocation.net/jqdp/]] for additional 3 details.  
+The last Version 3 release is [[3.5|https://tracker.iplocation.net/jqdp/]]. Refer to [V3.5 Release notes](https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V3.5)
 
-The last Version 2.8 release is [[2.8.4|https://tracker.iplocation.net/jqdp/]]. Read [[2.8.3|https://tracker.iplocation.net/jqdp/]] for additional 2.8 details.  
+The last Version 2.8 release is [[2.8.4|https://tracker.iplocation.net/jqdp/]]. Refer to [V2.8.4 Release notes](https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V2.8.4)
 
-The last 2.7 release is [[2.7.6|https://tracker.iplocation.net/jqdp/]]. Users of this and earlier releases are encouraged to upgrade as we are unable to devote resources to fix issues with these releases. 
+The last 2.7 release is [[2.7.6|https://tracker.iplocation.net/jqdp/]]. Refer to [V2.7.6 Release notes](https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V2.7.6)
 
-The last 2.6 release is [[2.6.3|https://tracker.iplocation.net/jqdp/]]. 
+The last 2.6 release is [[2.6.3|https://tracker.iplocation.net/jqdp/]]. Refer to [V2.6.3 Release notes](https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V2.6.3)
 
-The last 2.5 release is [[2.5.5|https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V2.5.5]]. 
+The last 2.5 release is [[2.5.5|https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V2.5.5]]. Refer to [V2.5.0 Release notes](https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V2.5.5) 
 
 The last 2.4 release is [[2.4.5|https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V2.4.5]]. 
 
