@@ -24,9 +24,9 @@ https://github.com/nfs-ganesha/nfs-ganesha/blob/next/src/doc/man/ganesha-vfs-con
 
 https://github.com/nfs-ganesha/nfs-ganesha/blob/next/src/doc/man/ganesha-xfs-config.rst 
 
-== Export Tricks ==
+## Export Tricks
 
-=== Fencing Portions of the PseudoFS ===
+### Fencing Portions of the PseudoFS
 
 In Ganesha configurations where there are variety of "customers" of the server, one might have exports like:
 
