@@ -1,6 +1,10 @@
 == Latest Head ==
 
-Currently the head for Ganesha V4 is V4.4 in the V4_stable branch.
+Currently the head for Ganesha V4 is V4.4.1 in the V4_stable branch.
+
+== Additional Areas of Fixes in V4.4.1 ==
+* Use FSAL_O_ANY for commit operations to avoid opening the global fd if not already open
+* Return correct error code for setattr for FSAL_CEPH in one error path
 
 == Additional Features in V4.4 ==
 
