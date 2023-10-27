@@ -14,6 +14,21 @@ The following file system types have been tested to some degree:
 
 A recent issue has been raised with EFS which can generate handles larger than 64 bytes all by itself without NFS Ganesha expanding the handle so EFS exports are not currently supported.
 
+The following additional filesystems may work in that they provide the encode_fh function that is necessary for name_to_handle_at to function. You can check any other filesystem that may have been introduced since this documentation was written by looking for an implementation of encode_fh in the kernel code. Any filesystem that does not provide this function can not be exported with FSAL_VFS. Note also that the detection of filesystems may exclude some of the following.
+
+* FAT (but not EXFAT)
+* FUSE
+* GFS2
+* ISOFS
+* KERNFS
+* NFS (however, this is not advised, use PROXY_V3 or PRPXY_V4 instead)
+* NILFS2
+* ORANGEFS
+* OVERLAYFS
+* REISERFS
+* UDF
+* SHMEM
+
 == FreeBSD Support ==
 
 FSAL_VFS is in theory usable with FreeBSD however, NFS Ganesha for FreeBSD is very much a work in progress.
