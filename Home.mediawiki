@@ -11,7 +11,7 @@ NFS-Ganesha has support infrastructure for pNFS but efforts in this area have no
 == Release Status ==
 Releases occur more often than updates to this section. To get the most up to date release information, browse the NFS-Ganesha GitHub [[Releases|https://tracker.iplocation.net/jqdp/]] history.
 
-Version 5.0 is the current supported release. [[ReleaseNotes_5|Release Notes]]
+Version 5.7 is the current supported release. [[ReleaseNotes_5|Release Notes]]
 
 Users of the following older releases are urged to upgrade as we are unable to devote resources to fix issues with these releases. There are no collated release notes for most of these older releases, the tag information for the latest update for each is listed, if you really need the full release history, also explore the tags from V3.0 to V3.4 or V2.x.0 to V2.x.y).
 
