@@ -35,3 +35,7 @@ The NFS Ganesha option is NSM_Use_Caller_Name in the NFS_CORE_PARAM block. It de
 On the Linux client, there is a parameter: /proc/sys/fs/nfs/nsm_use_hostnames which can be set to 1 or 0.
 
 Note that you will need to use NFS Ganesha V4.0+ for this to all work properly, though with earlier versions it may appear to work until there is a server or client reboot.
+
+== Kerberos Setup ==
+
+Some documentation on setting up NFS-Ganesha and Kerberos: [[Kerberos-setup-for-NFS-Ganesha-in-Ceph]]
