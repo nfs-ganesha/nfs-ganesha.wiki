@@ -16,31 +16,30 @@ developer community.  The server is also being embedded in commercial products.
 As a result, our process is becoming more formal.
 
 # The submitter writes some new code or fix some old code...
-# Send a pull request to nfs-ganesha-devel@lists.sourceforge.net The mailing list.
-# The maintainer(s) for the particular subsystem reviews the change.
-## The maintainer works with the submitter to get a correct and appropriate change.
-## Once the change meets the maintainers approval, the maintainer cherry-picks the commit to their push list and adds their Sign-off-By.
+# Submit the patch to gerrithub (see src/CONTRIBUTING_HOWTO.txt)
+# The release manager (Frank Filz) and/or the subsystem maintainer(s) and/or other community members review the change.
+## subsystem maintainers and other community members may give a +1 review
+## The release manager will give a +2 review to indicate the patch has been accepted for merging
+## The reviewers work with the submitter to get a correct and appropriate change.
 # The release manager pulls the accumulated changes and merges an update to the source tree.
-# The release manager pushes periodic updates to the master repository on Github.
+# The release manager pushes periodic updates to the next branch in the repository on Github.
 ## Every update push has a named, annotated tag which contains a comment describing the total merge.
-## Both the branch and tag are pushed to the master repository.
-## An announcement containing the short log and annotation comment along with more detailed comments (as appropriate) is sent to the nfs-ganesha-devel@lists.sourceforge.net Mailing List
+## Both the branch and tag are pushed to the repository.
+## An announcement containing the short log and annotation comment along with more detailed comments (as appropriate) is sent to the devel@lists.nfs-ganesha.org Mailing List
 # Rinse and Repeat.
 
 Consult [[DevPolicy|Development Policies]] for the details.
 
-== Subsystem Maintainers ==
-Subsystem maintainers are a key part of the process.  Their job is to provide
-review feedback to submitters, make the changes from multiple contributors all fit together,
-and to aggregate submissions into a coherent whole for clean merge into the tree.
+== Release Manager ==
+The nfs-ganesha project titles the overall maintainer as release manager. The current release manager is Frank Filz (ffilzlnx at mindspring.com).
+In part, this title came about when the project was growing larger than Deniel Philippe's capacity to manage it, but we didn't want to usurp his position, so the title became release manager rather than maintainer.
 
-== Why Maintainers? ==
-A maintainer is not in the process to just get in the way or add overhead and
-this does not prevent submitters from requesting a pull directly to the release manager when
-a change is small, isolated, and obvious in its correctness.
-However, it is more likely that a pull request will make it into the tree if it first goes
-through the appropriate maintainer(s) simply because they are closer to what is going on in
-and around that subsystem.
+Past release managers are:
+Jim Lieb (first to hold the title of release manager).
+Deniel Philippe (originator of the project)
+
+== Subsystem Maintainers ==
+These people are experts in the various nfs-ganesha subsystems.
 
 == Maintainer List ==
 
@@ -54,12 +53,12 @@ particular areas.  Their review and suggestions are important.
 ! Email
 |-
 | MDCACHE
-| Daniel Gryniewicz
-| dang at redhat.com
+| Daniel Gryniewicz or Frank Filz
+| dang1 at ibm.com or ffilzlnx at mindspring.com
 |-
 | CEPH FSAL
-| Frank Filz or Jeff Layton
-| ffilz at redhat.com or jlayton at redhat.com
+| Frank Filz
+| ffilzlnx at mindspring.com
 |-
 | DRC/TIRPC
 | Daniel Gryniewicz or Matt Benjamin
@@ -67,34 +66,18 @@ particular areas.  Their review and suggestions are important.
 |-
 | RGW FSAL
 | Matt Benjamin
-| mbenjamin at redhat.com
+| mbenjami at ibm.com
 |-
 | SAL/locks
 | Frank Filz
-| ffilz at redhat.com
+| ffilzlnx at mindspring.com
 |-
 | VFS FSAL
 | Frank Filz
-| ffilz at redhat.com
-|-
-| V2.8.x and V3.x Stable Versions
-| Daniel Gryniewicz
-| dang at redhat.com
-|-
-| 9P protocol, LUSTRE FSAL, ZFS FSAL
-| Philippe Deniel
-| philippe.deniel at cea.fr
-|-
-| pNFS
-|-
-| GPFS FSAL
-| Yogendra 
-| yogendra858 at yahoo.com
-|-
-| GLUSTER FSAL
-| Kaleb Keithley
-| kkeithley at redhat.com
+| ffilzlnx at mindspring.com
 |}
+
+Note that this is not exhaustive but highlights some of the major areas of contribution that have current acknowledged experts.
 
 The people in this table have been chosen based on their past contributions in those particular areas.  It is not a closed list.  We also and always need reviewers and backup maintainers.  Volunteers are encouraged.
 
@@ -102,19 +85,18 @@ The people in this table have been chosen based on their past contributions in t
 Everything developer that does not fit a category all its own ends up here...
 
 == Phone Conferences's minutes ==
-A weekly phone conference takes place every Tuesday at 7:30AM Pacific Local time (15:30 UTC during the summer, 16:30 UTC during the winter). 
+A weekly phone conference takes place every Tuesday at 7:00 AM Pacific Local time (15:00 UTC during the summer, 16:00 UTC during the winter). 
 
 Here are the call in details:
 
-* To join the Meeting: https://bluejeans.com/373354489/
-* To join via Browser: https://bluejeans.com/373354489/6397/browser
-* To join with Lync: https://bluejeans.com/373354489/6397/lync
-* To join via Phone:
-** Dial:
-*** +1 800 451 8679
-*** +1 212 729 5016
-*** (see all numbers - https://www.intercallonline.com/listNumbersByCode.action?confCode=5695731261)
-** Enter Conference ID: 5695731261
+* Ganesha community call
+* Tuesday, November 7 · 7:00 – 8:00am
+* Time zone: America/Los_Angeles
+* Google Meet joining info
+* Video call link: https://meet.google.com/mkh-ctnj-tqz
+* Or dial: ‪(US) +1 401-702-0462‬ PIN: ‪495 972 631‬#
+* More phone numbers: https://tel.meet/mkh-ctnj-tqz?pin=2844708468265
+* Or join via SIP: sip:2844708468265@gmeet.redhat.com
 
 Developers involved in the Ganesha community meet at this time and
 discuss about development's status and futures features.
