@@ -32,4 +32,4 @@ To perform your mount command:
 
 Remember: when a user traverse a kerberized mount point, they must have a valid kerberos ticket (basically, they used kinit to generate it), otherwise they will receive an EPERM error.
 
-
+Additional documentation on setting up NFS-Ganesha and Kerberos: [[Kerberos-setup-for-NFS-Ganesha-in-Ceph]]
