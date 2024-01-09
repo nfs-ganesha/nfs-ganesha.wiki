@@ -12,6 +12,7 @@
    * [Kanban style board](https://github.com/orgs/nfs-ganesha/projects)
    * [How to contribute](https://github.com/nfs-ganesha/nfs-ganesha/wiki/DevPolicy)  
    * [Compiling](https://github.com/nfs-ganesha/nfs-ganesha/wiki/Compiling)
+   * [Debug logging](https://github.com/nfs-ganesha/nfs-ganesha/wiki/NFS-Ganesha-Debug-Logging)
 5. [Continuous Integration](https://github.com/nfs-ganesha/nfs-ganesha/wiki/Continuous-Integration)
 6. [Static Analysis](https://github.com/nfs-ganesha/nfs-ganesha/wiki/Coverity)
 7. [Configuration Files](https://github.com/nfs-ganesha/nfs-ganesha/tree/next/src/doc/man)
