@@ -1,4 +1,4 @@
-The FSAL_VFS allows you to export VFS based filesystems with NFS-Ganesha. It relies on new system calls introduced in kernel 2.6.39. So, to use this feature, make sure you have a recent enough kernel and that "CONFIG_FHANDLE=y" is set in your .config file. If not, using the related system calls will result in error ENOSYS.
+The FSAL_VFS allows you to export VFS based filesystems with NFS-Ganesha. It relies on new system calls introduced in kernel 2.6.39. So, to use this feature, make sure you have a recent enough kernel and that "CONFIG_FHANDLE=y" is set in your .config file. If not, using the related system calls will result in error ENOSYS. Note also that this requires CAP_DAC_READ_SEARCH. If Ganesha is to be used in a container, this requires some privilege be granted using SEFCAP.
 
 
 == File System Support on Linux ==
