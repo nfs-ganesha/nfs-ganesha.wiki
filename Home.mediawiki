@@ -9,7 +9,7 @@ This Wiki is the primary location for all current information about the project 
 NFS-Ganesha has support infrastructure for pNFS but efforts in this area have not been active for many years and pNFS is not currently supported by the active community.
 
 == Release Status ==
-Releases occur more often than updates to this section. To get the most up to date release information, browse the NFS-Ganesha GitHub [[Releases|https://tracker.iplocation.net/jqdp/]] history.
+Releases occur more often than updates to this section. To get the most up to date release information, browse the NFS-Ganesha GitHub [[Releases|https://github.com/nfs-ganesha/nfs-ganesha/releases]] history.
 
 Version 5.7 is the current supported release. [[ReleaseNotes_5|Release Notes]]
 
