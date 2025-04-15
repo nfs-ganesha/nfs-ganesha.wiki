@@ -19,25 +19,25 @@ The last Version 6 release is [[6.5|https://github.com/nfs-ganesha/nfs-ganesha/r
 
 The last Version 5 release is [[5.9|https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V5.9]]. [[ReleaseNotes_5|Release Notes]] 
 
-The last Version 4 release is [[4.4.1|https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V4.4.1]]. [[ReleaseNotes_4|Release Notes]] 
+The last Version 4 release (deprecated) is [[4.4.1|https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V4.4.1]]. [[ReleaseNotes_4|Release Notes]] 
 
-The last Version 3 release is [[3.5|https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V3.5]].
+The last Version 3 release (deprecated) is [[3.5|https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V3.5]].
 
-The last Version 2.8 release is [[2.8.4|https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V2.8.4]].
+The last Version 2.8 release (deprecated) is [[2.8.4|https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V2.8.4]].
 
-The last 2.7 release is [[2.7.6|https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V2.7.6]].
+The last 2.7 release (deprecated) is [[2.7.6|https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V2.7.6]].
 
-The last 2.6 release is [[2.6.3|https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V2.6.3]].
+The last 2.6 release (deprecated) is [[2.6.3|https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V2.6.3]].
 
-The last 2.5 release is [[2.5.5|https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V2.5.5]].
+The last 2.5 release (deprecated) is [[2.5.5|https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V2.5.5]].
 
-The last 2.4 release is [[2.4.5|https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V2.4.5]]. 
+The last 2.4 release (deprecated) is [[2.4.5|https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V2.4.5]]. 
 
-The last 2.3 release was [[2.3.3|https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V2.3.3]]. 
+The last 2.3 release (deprecated) was [[2.3.3|https://github.com/nfs-ganesha/nfs-ganesha/releases/tag/V2.3.3]]. 
 
-The last 2.2 release was [[Version22|Version 2.2]].  This is a significant update that supports delegations.  It also improves stability and protocol correctness.  See the [[ReleaseNotes_2.2|Release Notes V2.2]] for details. 
+The last 2.2 release (deprecated) was [[Version22|Version 2.2]].  This is a significant update that supports delegations.  It also improves stability and protocol correctness.  See the [[ReleaseNotes_2.2|Release Notes V2.2]] for details. 
 
-Our previous releases are [[Version21|Version 2.1]] (see the [[ReleaseNotes_2.1|Release Notes V2.1]] for details), [[Version20|Version 2.0]] (see the [[ReleaseNotes_2.0|Release Notes V2.0]] for details) and [[Version15|Version 1.5]]
+Our previous releases (deprecated) are [[Version21|Version 2.1]] (see the [[ReleaseNotes_2.1|Release Notes V2.1]] for details), [[Version20|Version 2.0]] (see the [[ReleaseNotes_2.0|Release Notes V2.0]] for details) and [[Version15|Version 1.5]]
 
 == Source Code Availability ==
 Our supported releases since 2.3 are available as source code tarball downloads provided via the Release Status history URL above. Git provides access to the most recent development or (if you select) stable branches at [[Github nfs-ganesha|https://github.com/nfs-ganesha/nfs-ganesha.git]].
