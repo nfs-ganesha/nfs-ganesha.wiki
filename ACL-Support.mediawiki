@@ -50,8 +50,8 @@ NFS Ganesha supports ACLs with specific FSALs. From the client side, NFS Ganesha
 |none
 |-
 |FSAL_VFS
-|none (1)
-|none (1)
+|POSIX
+|V5.5.3+
 |-
 |FSAL_XFS
 |none (1)
