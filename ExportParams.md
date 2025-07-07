@@ -89,7 +89,7 @@ EXPORT
 	Access_Type = None;
 	FSAL
 	{
-		Name = PSEUDO;
+		Name = GPFS;
 	}
 	CLIENT
 	{
