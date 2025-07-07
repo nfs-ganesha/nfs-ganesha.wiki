@@ -78,3 +78,26 @@ EXPORT
 ```
 
 Additional options such as sectype may be desirable. Of course those could all derive from EXPORT_DEFAULTS.
+
+To restrict nfs clients to mount only with certain protocol (either NFsv3 or NFSv4) protocols option can be used in CLIENT block
+```
+EXPORT
+{
+	Export_Id = 65531;
+	Path = /a/b;
+	Pseudo = /a/b;
+	Access_Type = None;
+	FSAL
+	{
+		Name = PSEUDO;
+	}
+	CLIENT
+	{
+		Clients=192.168.1.0/8;
+		Access_Type = RW;
+	        Protocols = 4;
+
+	}
+}
+```
+This will allow these clients to mount export /a/b using only v4.
