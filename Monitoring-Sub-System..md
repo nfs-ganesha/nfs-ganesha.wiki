@@ -873,15 +873,6 @@ The `nfs_request_size_bytes` metric is a histogram representing the distribution
 
 ---
 
-# 2) nfs_response_size_bytes
-
-The `nfs_response_size_bytes` metric is a histogram that captures the distribution of sizes (in bytes) of NFS responses.
-
-**Example Metrics:**  
-
-
----
-
 # Histogram
 
 # 1) nfs_request_size_bytes
