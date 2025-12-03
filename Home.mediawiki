@@ -80,8 +80,7 @@ Install git hook to run checkpatch.pl: https://github.com/nfs-ganesha/nfs-ganesh
 The checkpatch.pl script: https://github.com/nfs-ganesha/nfs-ganesha/blob/next/src/scripts/checkpatch.pl
 
 == Contacting Us ==
-The community maintains an active, open IRC channel on [https://libera.chat Libera #ganesha].  Most of
-our developers keep in touch on this channel.
+We have a new community chat set up. You may be able to get directly to it with https://app.element.io/#/room/#devel:nfs-ganesha.org or sign on to matrix.org. Channels are #devel:nfs-ganesha.org, #support, and #ntirpc
 
 We also maintain an email list on [https://lists.nfs-ganesha.org/archives/list/devel@lists.nfs-ganesha.org/].  Release
 announcements, technical discussions, and user questions are handled here.
@@ -90,6 +89,13 @@ We have a weekly 30 minute video conference call on Tuesdays at 7:00 AM PST/PDT 
   https://meet.google.com/mkh-ctnj-tqz
   phone (US) +1 401-702-0462 (PIN: 495972631)
   other phone numbers at https://meet.google.com/mkh-ctnj-tqz
+
+There is a second video conference call on Tuesdays at 4:00 PM PST/PDT:
+
+Alternate NFS Ganesha Community Meeting
+  https://meet.google.com/kct-xfvw-yan
+  phone ‪(US) +1 347-508-5969‬ (PIN: ‪576 193 000‬)
+  other phone numbers: https://tel.meet/kct-xfvw-yan?pin=2004287696818
 
 == Other Useful Links ==
 *[https://lists.nfs-ganesha.org/archives/list/devel@lists.nfs-ganesha.org/ NFS-Ganesha devel mailing list]
