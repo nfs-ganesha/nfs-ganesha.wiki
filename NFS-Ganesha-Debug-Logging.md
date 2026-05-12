@@ -7,6 +7,7 @@ NFS Ganesha supports various levels of debug logging for its components. This he
 |----------------|-------------|
 | ALL | Setting this turns on debug for all log components, it generates a lot of log messages and has a huge performance impact |
 | LOG | Useful for debugging logging related issues
+| RECOVERY | Useful for debugging/tracking activity during GRACE period
 | MEM_ALLOC | Useful for tracking memory allocations
 | MEMLEAKS / LEAKS | Useful for debugging/tracking memory leaks
 | EXPORT | Useful for debugging export configuration issues and problems with client access to exports
