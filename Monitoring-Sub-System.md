@@ -46,7 +46,31 @@ This document outlines the available Prometheus metrics exposed by NFS-Ganesha a
 
 To enable Prometheus metrics in NFS-Ganesha:
 
-1. Ensure the `NFS_CORE_PARAM` block in the Ganesha config includes the following configurations:
+### 0. Build-time options (monitoring submodule)
+
+When building NFS-Ganesha from source, two CMake options control monitoring:
+
+| CMake option | Default | Effect |
+|--------------|---------|--------|
+| `-DUSE_MONITORING=ON/OFF` | ON | **ON**: compile and link the Prometheus monitoring stack. **OFF**: monitoring is not built into the binary. |
+| `-DLEGACY_METRICS=ON/OFF` | ON | Controls the **metric names** exposed on the HTTP `/metrics` endpoint (only applies when `USE_MONITORING=ON`). |
+
+**`LEGACY_METRICS` naming behavior:**
+
+- **`ON` (default, legacy/internal names):** metrics use the names registered in code, e.g. `rpcs_received_total`, `mdcache_cache_hits_total`, `clients__confirmed_count`, `nfsv4__op_count`.
+- **`OFF` (new/public names):** names are transformed at scrape time:
+  - `nfs_` prefix is added
+  - double underscores (`__`) become single (`_`)
+  - `mdcache_cache` → `mdcache`
+  - `nfsv4` → `v4`
+
+  Example: `mdcache_cache_hits_total` → `nfs_mdcache_hits_total`; `rpcs_received_total` → `nfs_rpcs_received_total`.
+
+**Important:** The metric names documented below use the **new nomenclature**. To see those names at `http://<ganesha-host>:9587`, build with:
+
+                                
+
+### 1. Ensure the `NFS_CORE_PARAM` block in the Ganesha config includes the following configurations:
 
 ```
 NFS_CORE_PARAM {
@@ -58,7 +82,7 @@ enable_FULLV4STATS = true;
 ```
 
 
-2. Check the firewall settings for port 9587 by running the following commands:
+### 2. Check the firewall settings for port 9587 by running the following commands:
 
 ```
 sudo firewall-cmd --zone=public --add-port=9587/tcp --permanent
@@ -66,7 +90,7 @@ sudo firewall-cmd --reload
 sudo firewall-cmd --list-all
 ```
 
-3. Restart Ganesha to expose metrics at:  
+### 3. Restart Ganesha to expose metrics at:  
 `http://<ganesha-host>:9587`
 
 ---
